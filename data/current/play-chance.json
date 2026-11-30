@@ -1,20 +1,8 @@
 {
  "source": "FantasyPros Are They Playing?",
  "url": "https://www.fantasypros.com/nfl/myplaybook/are-they-playing.php",
- "fetchedAt": "2026-11-30T15:09:32.117Z",
+ "fetchedAt": "2026-11-30T21:21:36.048Z",
  "players": [
-  {
-   "name": "Jaxon Smith-Njigba",
-   "team": "SEA",
-   "position": "WR",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Limit",
-    "Limit",
-    "Full"
-   ]
-  },
   {
    "name": "Christian McCaffrey",
    "team": "SF",
@@ -28,6 +16,18 @@
    ]
   },
   {
+   "name": "Jaxon Smith-Njigba",
+   "team": "SEA",
+   "position": "WR",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Limit",
+    "Limit",
+    "Full"
+   ]
+  },
+  {
    "name": "Kenneth Walker III",
    "team": "KC",
    "position": "RB",
@@ -35,30 +35,6 @@
    "chance": 0,
    "practices": [
     "DNP",
-    "Limit",
-    "DNP"
-   ]
-  },
-  {
-   "name": "Tee Higgins",
-   "team": "CIN",
-   "position": "WR",
-   "status": "O",
-   "chance": 0.61554,
-   "practices": [
-    "--",
-    "--",
-    "DNP"
-   ]
-  },
-  {
-   "name": "Parker Washington",
-   "team": "JAC",
-   "position": "WR",
-   "status": "O",
-   "chance": 0,
-   "practices": [
-    "--",
     "Limit",
     "DNP"
    ]
@@ -76,15 +52,27 @@
    ]
   },
   {
-   "name": "Kyren Williams",
-   "team": "LAR",
+   "name": "Tee Higgins",
+   "team": "CIN",
+   "position": "WR",
+   "status": "O",
+   "chance": 0.61554,
+   "practices": [
+    "--",
+    "--",
+    "DNP"
+   ]
+  },
+  {
+   "name": "Tony Pollard",
+   "team": "TEN",
    "position": "RB",
    "status": "",
-   "chance": 1,
+   "chance": 0.999,
    "practices": [
-    "Full",
-    "Full",
-    "Limit"
+    "--",
+    "DNP",
+    "Full"
    ]
   },
   {
@@ -112,6 +100,18 @@
    ]
   },
   {
+   "name": "Kyren Williams",
+   "team": "LAR",
+   "position": "RB",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Full",
+    "Full",
+    "Limit"
+   ]
+  },
+  {
    "name": "Zay Flowers",
    "team": "BAL",
    "position": "WR",
@@ -124,39 +124,15 @@
    ]
   },
   {
-   "name": "Brock Purdy",
-   "team": "SF",
-   "position": "QB",
+   "name": "Parker Washington",
+   "team": "JAC",
+   "position": "WR",
    "status": "O",
    "chance": 0,
    "practices": [
-    "DNP",
-    "DNP",
-    "DNP"
-   ]
-  },
-  {
-   "name": "Tony Pollard",
-   "team": "TEN",
-   "position": "RB",
-   "status": "",
-   "chance": 0.999,
-   "practices": [
     "--",
-    "DNP",
-    "Full"
-   ]
-  },
-  {
-   "name": "Tetairoa McMillan",
-   "team": "CAR",
-   "position": "WR",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "DNP",
     "Limit",
-    "Limit"
+    "DNP"
    ]
   },
   {
@@ -172,9 +148,57 @@
    ]
   },
   {
+   "name": "Tetairoa McMillan",
+   "team": "CAR",
+   "position": "WR",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "DNP",
+    "Limit",
+    "Limit"
+   ]
+  },
+  {
+   "name": "Brock Purdy",
+   "team": "SF",
+   "position": "QB",
+   "status": "O",
+   "chance": 0,
+   "practices": [
+    "DNP",
+    "DNP",
+    "DNP"
+   ]
+  },
+  {
    "name": "Carnell Tate",
    "team": "TEN",
    "position": "WR",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Full",
+    "Full",
+    "Full"
+   ]
+  },
+  {
+   "name": "DeVonta Smith",
+   "team": "PHI",
+   "position": "WR",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Full",
+    "Full",
+    "Full"
+   ]
+  },
+  {
+   "name": "Dak Prescott",
+   "team": "DAL",
+   "position": "QB",
    "status": "",
    "chance": 1,
    "practices": [
@@ -208,30 +232,6 @@
    ]
   },
   {
-   "name": "Saquon Barkley",
-   "team": "PHI",
-   "position": "RB",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Limit",
-    "Full",
-    "Full"
-   ]
-  },
-  {
-   "name": "DeVonta Smith",
-   "team": "PHI",
-   "position": "WR",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Full",
-    "Full",
-    "Full"
-   ]
-  },
-  {
    "name": "Patrick Mahomes II",
    "team": "KC",
    "position": "QB",
@@ -241,6 +241,42 @@
     "Full",
     "Full",
     "Full"
+   ]
+  },
+  {
+   "name": "Josh Jacobs",
+   "team": "GB",
+   "position": "RB",
+   "status": "O",
+   "chance": 0.65354,
+   "practices": [
+    "Limit",
+    "Limit",
+    "Limit"
+   ]
+  },
+  {
+   "name": "Jakobi Meyers",
+   "team": "JAC",
+   "position": "WR",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Limit",
+    "Limit",
+    "Full"
+   ]
+  },
+  {
+   "name": "Denzel Boston",
+   "team": "CLE",
+   "position": "WR",
+   "status": "O",
+   "chance": 0.21775,
+   "practices": [
+    "DNP",
+    "DNP",
+    "DNP"
    ]
   },
   {
@@ -256,13 +292,13 @@
    ]
   },
   {
-   "name": "Dak Prescott",
-   "team": "DAL",
-   "position": "QB",
+   "name": "Saquon Barkley",
+   "team": "PHI",
+   "position": "RB",
    "status": "",
    "chance": 1,
    "practices": [
-    "Full",
+    "Limit",
     "Full",
     "Full"
    ]
@@ -280,38 +316,14 @@
    ]
   },
   {
-   "name": "Josh Jacobs",
-   "team": "GB",
-   "position": "RB",
-   "status": "O",
-   "chance": 0.65354,
-   "practices": [
-    "Limit",
-    "Limit",
-    "Limit"
-   ]
-  },
-  {
-   "name": "Denzel Boston",
-   "team": "CLE",
-   "position": "WR",
-   "status": "O",
-   "chance": 0.21775,
-   "practices": [
-    "DNP",
-    "DNP",
-    "DNP"
-   ]
-  },
-  {
-   "name": "Jakobi Meyers",
-   "team": "JAC",
-   "position": "WR",
+   "name": "Sam LaPorta",
+   "team": "DET",
+   "position": "TE",
    "status": "",
    "chance": 1,
    "practices": [
     "Limit",
-    "Limit",
+    "Full",
     "Full"
    ]
   },
@@ -340,18 +352,6 @@
    ]
   },
   {
-   "name": "Keenan Allen",
-   "team": "SF",
-   "position": "WR",
-   "status": "",
-   "chance": 0.999,
-   "practices": [
-    "Limit",
-    "Full",
-    "Full"
-   ]
-  },
-  {
    "name": "Omar Cooper Jr.",
    "team": "NYJ",
    "position": "WR",
@@ -361,6 +361,18 @@
     "DNP",
     "DNP",
     "DNP"
+   ]
+  },
+  {
+   "name": "Keenan Allen",
+   "team": "SF",
+   "position": "WR",
+   "status": "",
+   "chance": 0.999,
+   "practices": [
+    "Limit",
+    "Full",
+    "Full"
    ]
   },
   {
@@ -376,20 +388,8 @@
    ]
   },
   {
-   "name": "Sam LaPorta",
-   "team": "DET",
-   "position": "TE",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Limit",
-    "Full",
-    "Full"
-   ]
-  },
-  {
-   "name": "A.J. Brown",
-   "team": "NE",
+   "name": "Jordan Addison",
+   "team": "MIN",
    "position": "WR",
    "status": "O",
    "chance": 0,
@@ -421,18 +421,6 @@
     "Full",
     "Full",
     "Full"
-   ]
-  },
-  {
-   "name": "Jordan Addison",
-   "team": "MIN",
-   "position": "WR",
-   "status": "O",
-   "chance": 0,
-   "practices": [
-    "DNP",
-    "DNP",
-    "DNP"
    ]
   },
   {
@@ -472,11 +460,11 @@
    ]
   },
   {
-   "name": "Rachaad White",
-   "team": "WAS",
-   "position": "RB",
+   "name": "Pat Bryant",
+   "team": "DEN",
+   "position": "WR",
    "status": "",
-   "chance": 1,
+   "chance": 0.98894,
    "practices": [
     "Full",
     "Full",
@@ -496,23 +484,59 @@
    ]
   },
   {
-   "name": "Jeremiyah Love",
-   "team": "ARI",
-   "position": "RB",
-   "status": "IR",
-   "chance": null,
+   "name": "Marvin Harrison Jr.",
+   "team": "HOU",
+   "position": "WR",
+   "status": "",
+   "chance": 1,
    "practices": [
-    null,
-    null,
-    null
+    "Limit",
+    "Full",
+    "Full"
    ]
   },
   {
-   "name": "Pat Bryant",
-   "team": "DEN",
+   "name": "A.J. Brown",
+   "team": "NE",
    "position": "WR",
+   "status": "O",
+   "chance": 0,
+   "practices": [
+    "DNP",
+    "DNP",
+    "DNP"
+   ]
+  },
+  {
+   "name": "Romeo Doubs",
+   "team": "NE",
+   "position": "WR",
+   "status": "O",
+   "chance": 0,
+   "practices": [
+    "Limit",
+    "Limit",
+    "Limit"
+   ]
+  },
+  {
+   "name": "Darren Waller",
+   "team": "CAR",
+   "position": "TE",
    "status": "",
-   "chance": 0.98894,
+   "chance": 1,
+   "practices": [
+    "Limit",
+    "Limit",
+    "Limit"
+   ]
+  },
+  {
+   "name": "Michael Mayer",
+   "team": "LV",
+   "position": "TE",
+   "status": "",
+   "chance": 1,
    "practices": [
     "Full",
     "Full",
@@ -520,9 +544,33 @@
    ]
   },
   {
-   "name": "Sam Darnold",
-   "team": "SEA",
-   "position": "QB",
+   "name": "Rachaad White",
+   "team": "WAS",
+   "position": "RB",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Full",
+    "Full",
+    "Full"
+   ]
+  },
+  {
+   "name": "Dalton Schultz",
+   "team": "HOU",
+   "position": "TE",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "--",
+    "Limit",
+    "Full"
+   ]
+  },
+  {
+   "name": "Michael Pittman Jr.",
+   "team": "PIT",
+   "position": "WR",
    "status": "",
    "chance": 1,
    "practices": [
@@ -544,80 +592,8 @@
    ]
   },
   {
-   "name": "Tyler Higbee",
+   "name": "Colby Parkinson",
    "team": "LAR",
-   "position": "TE",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "DNP",
-    "Full",
-    "--"
-   ]
-  },
-  {
-   "name": "Marvin Harrison Jr.",
-   "team": "HOU",
-   "position": "WR",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Limit",
-    "Full",
-    "Full"
-   ]
-  },
-  {
-   "name": "Darren Waller",
-   "team": "CAR",
-   "position": "TE",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Limit",
-    "Limit",
-    "Limit"
-   ]
-  },
-  {
-   "name": "Romeo Doubs",
-   "team": "NE",
-   "position": "WR",
-   "status": "O",
-   "chance": 0,
-   "practices": [
-    "Limit",
-    "Limit",
-    "Limit"
-   ]
-  },
-  {
-   "name": "Rashod Bateman",
-   "team": "BAL",
-   "position": "WR",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Limit",
-    "Full",
-    "Full"
-   ]
-  },
-  {
-   "name": "Justin Herbert",
-   "team": "LAC",
-   "position": "QB",
-   "status": "O",
-   "chance": 0,
-   "practices": [
-    "DNP",
-    "DNP",
-    "DNP"
-   ]
-  },
-  {
-   "name": "Michael Mayer",
-   "team": "LV",
    "position": "TE",
    "status": "",
    "chance": 1,
@@ -640,92 +616,44 @@
    ]
   },
   {
-   "name": "Baker Mayfield",
-   "team": "TB",
-   "position": "QB",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Full",
-    "Full",
-    "Full"
-   ]
-  },
-  {
-   "name": "Michael Pittman Jr.",
-   "team": "PIT",
-   "position": "WR",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Full",
-    "Full",
-    "Full"
-   ]
-  },
-  {
-   "name": "Dalton Schultz",
-   "team": "HOU",
-   "position": "TE",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "--",
-    "Limit",
-    "Full"
-   ]
-  },
-  {
-   "name": "Colby Parkinson",
+   "name": "Tyler Higbee",
    "team": "LAR",
    "position": "TE",
    "status": "",
    "chance": 1,
    "practices": [
+    "DNP",
     "Full",
+    "--"
+   ]
+  },
+  {
+   "name": "Jeremiyah Love",
+   "team": "ARI",
+   "position": "RB",
+   "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Rashod Bateman",
+   "team": "BAL",
+   "position": "WR",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Limit",
     "Full",
     "Full"
    ]
   },
   {
-   "name": "Seth McGowan",
-   "team": "IND",
-   "position": "RB",
-   "status": "O",
-   "chance": 0,
-   "practices": [
-    "DNP",
-    "DNP",
-    "DNP"
-   ]
-  },
-  {
    "name": "RJ Harvey",
    "team": "DEN",
-   "position": "RB",
-   "status": "IR",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "name": "Brian Robinson Jr.",
-   "team": "ATL",
-   "position": "RB",
-   "status": "IR",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "name": "TreVeyon Henderson",
-   "team": "NE",
    "position": "RB",
    "status": "IR",
    "chance": null,
@@ -748,6 +676,18 @@
    ]
   },
   {
+   "name": "Will Shipley",
+   "team": "PHI",
+   "position": "RB",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Limit",
+    "Limit",
+    "Limit"
+   ]
+  },
+  {
    "name": "Dontayvion Wicks",
    "team": "PHI",
    "position": "WR",
@@ -760,9 +700,21 @@
    ]
   },
   {
-   "name": "Kayshon Boutte",
-   "team": "HOU",
-   "position": "WR",
+   "name": "Seth McGowan",
+   "team": "IND",
+   "position": "RB",
+   "status": "O",
+   "chance": 0,
+   "practices": [
+    "DNP",
+    "DNP",
+    "DNP"
+   ]
+  },
+  {
+   "name": "Justin Herbert",
+   "team": "LAC",
+   "position": "QB",
    "status": "O",
    "chance": 0,
    "practices": [
@@ -784,15 +736,39 @@
    ]
   },
   {
-   "name": "Cade Otton",
-   "team": "TB",
-   "position": "TE",
+   "name": "Sam Darnold",
+   "team": "SEA",
+   "position": "QB",
    "status": "",
    "chance": 1,
    "practices": [
     "Full",
     "Full",
     "Full"
+   ]
+  },
+  {
+   "name": "Baker Mayfield",
+   "team": "TB",
+   "position": "QB",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Full",
+    "Full",
+    "Full"
+   ]
+  },
+  {
+   "name": "Brian Robinson Jr.",
+   "team": "ATL",
+   "position": "RB",
+   "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
    ]
   },
   {
@@ -808,9 +784,9 @@
    ]
   },
   {
-   "name": "Jake Ferguson",
-   "team": "DAL",
-   "position": "TE",
+   "name": "Kayshon Boutte",
+   "team": "HOU",
+   "position": "WR",
    "status": "O",
    "chance": 0,
    "practices": [
@@ -820,27 +796,27 @@
    ]
   },
   {
-   "name": "Will Shipley",
-   "team": "PHI",
+   "name": "TreVeyon Henderson",
+   "team": "NE",
    "position": "RB",
-   "status": "",
-   "chance": 1,
+   "status": "IR",
+   "chance": null,
    "practices": [
-    "Limit",
-    "Limit",
-    "Limit"
+    null,
+    null,
+    null
    ]
   },
   {
-   "name": "Jonathon Brooks",
-   "team": "CAR",
-   "position": "RB",
-   "status": "Q",
-   "chance": 0.58646,
+   "name": "Jake Ferguson",
+   "team": "DAL",
+   "position": "TE",
+   "status": "O",
+   "chance": 0,
    "practices": [
-    "Full",
-    "Full",
-    "Full"
+    "DNP",
+    "DNP",
+    "DNP"
    ]
   },
   {
@@ -856,10 +832,46 @@
    ]
   },
   {
+   "name": "Cade Otton",
+   "team": "TB",
+   "position": "TE",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Full",
+    "Full",
+    "Full"
+   ]
+  },
+  {
+   "name": "Jonathon Brooks",
+   "team": "CAR",
+   "position": "RB",
+   "status": "Q",
+   "chance": 0.58646,
+   "practices": [
+    "Full",
+    "Full",
+    "Full"
+   ]
+  },
+  {
    "name": "Emanuel Wilson",
    "team": "SEA",
    "position": "RB",
    "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Tyrone Tracy Jr.",
+   "team": "NYG",
+   "position": "RB",
+   "status": "IR",
    "chance": null,
    "practices": [
     null,
@@ -880,44 +892,8 @@
    ]
   },
   {
-   "name": "Jalen McMillan",
-   "team": "TB",
-   "position": "WR",
-   "status": "Q",
-   "chance": 0.44487,
-   "practices": [
-    "Full",
-    "Limit",
-    "Limit"
-   ]
-  },
-  {
-   "name": "Darnell Mooney",
-   "team": "NYG",
-   "position": "WR",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "--",
-    "Full",
-    "Full"
-   ]
-  },
-  {
-   "name": "Jahan Dotson",
-   "team": "ATL",
-   "position": "WR",
-   "status": "O",
-   "chance": 0,
-   "practices": [
-    "DNP",
-    "DNP",
-    "DNP"
-   ]
-  },
-  {
-   "name": "Tyrone Tracy Jr.",
-   "team": "NYG",
+   "name": "Tank Bigsby",
+   "team": "PHI",
    "position": "RB",
    "status": "IR",
    "chance": null,
@@ -928,15 +904,15 @@
    ]
   },
   {
-   "name": "David Njoku",
-   "team": "LAC",
-   "position": "TE",
-   "status": "Q",
-   "chance": 0.59769,
+   "name": "Drake Maye",
+   "team": "NE",
+   "position": "QB",
+   "status": "O",
+   "chance": 0,
    "practices": [
     "DNP",
     "DNP",
-    "Limit"
+    "DNP"
    ]
   },
   {
@@ -952,9 +928,9 @@
    ]
   },
   {
-   "name": "Drake Maye",
-   "team": "NE",
-   "position": "QB",
+   "name": "Jahan Dotson",
+   "team": "ATL",
+   "position": "WR",
    "status": "O",
    "chance": 0,
    "practices": [
@@ -976,135 +952,27 @@
    ]
   },
   {
-   "name": "Alec Pierce",
-   "team": "IND",
+   "name": "Darnell Mooney",
+   "team": "NYG",
    "position": "WR",
-   "status": "IR",
-   "chance": null,
+   "status": "",
+   "chance": 1,
    "practices": [
     "--",
-    "--",
-    "--"
+    "Full",
+    "Full"
    ]
   },
   {
-   "name": "Zachariah Branch",
-   "team": "ATL",
+   "name": "Jalen McMillan",
+   "team": "TB",
    "position": "WR",
-   "status": "O",
-   "chance": 0,
-   "practices": [
-    "DNP",
-    "DNP",
-    "DNP"
-   ]
-  },
-  {
-   "name": "George Holani",
-   "team": "SEA",
-   "position": "RB",
-   "status": "IR",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "name": "Noah Fant",
-   "team": "NO",
-   "position": "TE",
    "status": "Q",
-   "chance": 0.78659,
+   "chance": 0.44487,
    "practices": [
-    "--",
-    "--",
-    "Limit"
-   ]
-  },
-  {
-   "name": "Carson Beck",
-   "team": "ARI",
-   "position": "QB",
-   "status": "O",
-   "chance": 0,
-   "practices": [
-    "DNP",
-    "DNP",
-    "DNP"
-   ]
-  },
-  {
-   "name": "Malik Willis",
-   "team": "MIA",
-   "position": "QB",
-   "status": "IR",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "name": "Tank Bigsby",
-   "team": "PHI",
-   "position": "RB",
-   "status": "IR",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "name": "Drew Lock",
-   "team": "SEA",
-   "position": "QB",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Limit",
+    "Full",
     "Limit",
     "Limit"
-   ]
-  },
-  {
-   "name": "Elijah Sarratt",
-   "team": "BAL",
-   "position": "WR",
-   "status": "O",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "name": "Tommy Tremble",
-   "team": "CAR",
-   "position": "TE",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Limit",
-    "Limit",
-    "Limit"
-   ]
-  },
-  {
-   "name": "Lamar Jackson",
-   "team": "BAL",
-   "position": "QB",
-   "status": "IR",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1120,15 +988,39 @@
    ]
   },
   {
-   "name": "Kyler Murray",
-   "team": "MIN",
-   "position": "QB",
-   "status": "",
-   "chance": 1,
+   "name": "Adam Randall",
+   "team": "BAL",
+   "position": "RB",
+   "status": "O",
+   "chance": null,
    "practices": [
-    "Limit",
-    "Limit",
-    "Full"
+    "--",
+    "--",
+    "--"
+   ]
+  },
+  {
+   "name": "David Njoku",
+   "team": "LAC",
+   "position": "TE",
+   "status": "Q",
+   "chance": 0.59769,
+   "practices": [
+    "DNP",
+    "DNP",
+    "Limit"
+   ]
+  },
+  {
+   "name": "Noah Fant",
+   "team": "NO",
+   "position": "TE",
+   "status": "Q",
+   "chance": 0.78659,
+   "practices": [
+    "--",
+    "--",
+    "Limit"
    ]
   },
   {
@@ -1144,6 +1036,78 @@
    ]
   },
   {
+   "name": "George Holani",
+   "team": "SEA",
+   "position": "RB",
+   "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Zachariah Branch",
+   "team": "ATL",
+   "position": "WR",
+   "status": "O",
+   "chance": 0,
+   "practices": [
+    "DNP",
+    "DNP",
+    "DNP"
+   ]
+  },
+  {
+   "name": "Alec Pierce",
+   "team": "IND",
+   "position": "WR",
+   "status": "IR",
+   "chance": null,
+   "practices": [
+    "--",
+    "--",
+    "--"
+   ]
+  },
+  {
+   "name": "Christian Kirk",
+   "team": "SF",
+   "position": "WR",
+   "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Carson Beck",
+   "team": "ARI",
+   "position": "QB",
+   "status": "O",
+   "chance": 0,
+   "practices": [
+    "DNP",
+    "DNP",
+    "DNP"
+   ]
+  },
+  {
+   "name": "CJ Donaldson",
+   "team": "NO",
+   "position": "RB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Theo Johnson",
    "team": "NYG",
    "position": "TE",
@@ -1156,32 +1120,8 @@
    ]
   },
   {
-   "name": "Davis Allen",
-   "team": "LAR",
-   "position": "TE",
-   "status": "IR",
-   "chance": 1,
-   "practices": [
-    "Full",
-    "Full",
-    "Full"
-   ]
-  },
-  {
-   "name": "Tanner McKee",
-   "team": "PHI",
-   "position": "QB",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Limit",
-    "Full",
-    "Full"
-   ]
-  },
-  {
-   "name": "Skyler Bell",
-   "team": "BUF",
+   "name": "Elijah Sarratt",
+   "team": "BAL",
    "position": "WR",
    "status": "O",
    "chance": null,
@@ -1192,21 +1132,57 @@
    ]
   },
   {
-   "name": "Adam Randall",
-   "team": "BAL",
-   "position": "RB",
-   "status": "O",
-   "chance": null,
+   "name": "Tai Felton",
+   "team": "MIN",
+   "position": "WR",
+   "status": "",
+   "chance": 1,
    "practices": [
-    "--",
-    "--",
-    "--"
+    "Limit",
+    "Full",
+    "Full"
    ]
   },
   {
-   "name": "Puka Nacua",
-   "team": "LAR",
-   "position": "WR",
+   "name": "Tommy Tremble",
+   "team": "CAR",
+   "position": "TE",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Limit",
+    "Limit",
+    "Limit"
+   ]
+  },
+  {
+   "name": "Drew Lock",
+   "team": "SEA",
+   "position": "QB",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Limit",
+    "Limit",
+    "Limit"
+   ]
+  },
+  {
+   "name": "Mitchell Evans",
+   "team": "CAR",
+   "position": "TE",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "DNP",
+    "Limit",
+    "Limit"
+   ]
+  },
+  {
+   "name": "Malik Willis",
+   "team": "MIA",
+   "position": "QB",
    "status": "IR",
    "chance": null,
    "practices": [
@@ -1228,18 +1204,6 @@
    ]
   },
   {
-   "name": "CJ Donaldson",
-   "team": "NO",
-   "position": "RB",
-   "status": "O",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
-   ]
-  },
-  {
    "name": "Raheim Sanders",
    "team": "CLE",
    "position": "RB",
@@ -1249,54 +1213,6 @@
     "Limit",
     "Limit",
     "Limit"
-   ]
-  },
-  {
-   "name": "Tai Felton",
-   "team": "MIN",
-   "position": "WR",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "Limit",
-    "Full",
-    "Full"
-   ]
-  },
-  {
-   "name": "Mitchell Evans",
-   "team": "CAR",
-   "position": "TE",
-   "status": "",
-   "chance": 1,
-   "practices": [
-    "DNP",
-    "Limit",
-    "Limit"
-   ]
-  },
-  {
-   "name": "Joshua Palmer",
-   "team": "BUF",
-   "position": "WR",
-   "status": "IR",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "name": "Christian Kirk",
-   "team": "SF",
-   "position": "WR",
-   "status": "IR",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1321,30 +1237,6 @@
     "--",
     "DNP",
     "Full"
-   ]
-  },
-  {
-   "name": "Justin Joly",
-   "team": "MIA",
-   "position": "TE",
-   "status": "O",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "name": "Eli Heidenreich",
-   "team": "PIT",
-   "position": "RB",
-   "status": "O",
-   "chance": null,
-   "practices": [
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1411,6 +1303,18 @@
    "name": "Kendrick Bourne",
    "team": "ARI",
    "position": "WR",
+   "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Lamar Jackson",
+   "team": "BAL",
+   "position": "QB",
    "status": "IR",
    "chance": null,
    "practices": [
@@ -1513,6 +1417,18 @@
     null,
     null,
     null
+   ]
+  },
+  {
+   "name": "Kyler Murray",
+   "team": "MIN",
+   "position": "QB",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Limit",
+    "Limit",
+    "Full"
    ]
   },
   {
@@ -1792,6 +1708,18 @@
    ]
   },
   {
+   "name": "Joshua Palmer",
+   "team": "BUF",
+   "position": "WR",
+   "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Jalen Milroe",
    "team": "SEA",
    "position": "QB",
@@ -1972,6 +1900,18 @@
    ]
   },
   {
+   "name": "Puka Nacua",
+   "team": "LAR",
+   "position": "WR",
+   "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Graham Mertz",
    "team": "HOU",
    "position": "QB",
@@ -2005,6 +1945,18 @@
     null,
     null,
     null
+   ]
+  },
+  {
+   "name": "Davis Allen",
+   "team": "LAR",
+   "position": "TE",
+   "status": "IR",
+   "chance": 1,
+   "practices": [
+    "Full",
+    "Full",
+    "Full"
    ]
   },
   {
@@ -2200,6 +2152,18 @@
    ]
   },
   {
+   "name": "Tanner McKee",
+   "team": "PHI",
+   "position": "QB",
+   "status": "",
+   "chance": 1,
+   "practices": [
+    "Limit",
+    "Full",
+    "Full"
+   ]
+  },
+  {
    "name": "Jake Tonges",
    "team": "SF",
    "position": "TE",
@@ -2372,6 +2336,18 @@
    "team": "SF",
    "position": "WR",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Malik Washington",
+   "team": "MIA",
+   "position": "WR",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -2656,6 +2632,18 @@
    ]
   },
   {
+   "name": "Justin Joly",
+   "team": "MIA",
+   "position": "TE",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Taylen Green",
    "team": "CLE",
    "position": "QB",
@@ -2704,6 +2692,18 @@
    ]
   },
   {
+   "name": "Skyler Bell",
+   "team": "BUF",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Brenen Thompson",
    "team": "LAC",
    "position": "WR",
@@ -2732,6 +2732,18 @@
    "team": "TEN",
    "position": "TE",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Eli Heidenreich",
+   "team": "PIT",
+   "position": "RB",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
