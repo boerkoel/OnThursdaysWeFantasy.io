@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "currentWeek": 12,
+  "currentWeek": 13,
   "weeks": [
     {
       "week": 1,
@@ -1628,6 +1628,150 @@
         "winnerScore": 134.6,
         "loserScore": 82.86,
         "margin": 51.74
+      }
+    },
+    {
+      "week": 12,
+      "recap": [
+        {
+          "type": "HIGH SCORE",
+          "text": "🔥 Gibb it to Me Baby dropped 184.72 points — the week's highest score."
+        },
+        {
+          "type": "CLOSEST MATCHUP",
+          "text": "⚔️ Kyle Tucker edged 49er Faith-Fool by just 1.66 points."
+        },
+        {
+          "type": "INSTANT REGRET",
+          "text": "🤦 49er Faith-Fool would have won by starting Jalen Coker (29.20) over KC Concepcion (11.30)."
+        },
+        {
+          "type": "BIGGEST REGRET",
+          "text": "🪑 Brock You Like a Hurricane left 29.50 points on the bench with Blake Corum."
+        },
+        {
+          "type": "TOUGH LUCK",
+          "text": "😬 Ruffing the Passer scored 177.12 and still took the L."
+        },
+        {
+          "type": "BLOWOUT",
+          "text": "💥 Gibb it to Me Baby beat Kirbo Crushers 184.72-98.82 (85.90 points)."
+        }
+      ],
+      "regrets": [
+        {
+          "teamId": 5,
+          "team": "49er Faith-Fool",
+          "matchupId": 70,
+          "benchPlayer": "Jalen Coker",
+          "benchPoints": 29.2,
+          "starter": "KC Concepcion",
+          "starterPoints": 11.3,
+          "gain": 17.9,
+          "flips": [
+            "win"
+          ]
+        },
+        {
+          "teamId": 7,
+          "team": "Ruffing the Passer",
+          "matchupId": 72,
+          "benchPlayer": "Bryce Young",
+          "benchPoints": 21.16,
+          "starter": "Jordan Love",
+          "starterPoints": 8.62,
+          "gain": 12.54,
+          "flips": [
+            "win"
+          ]
+        }
+      ],
+      "matchups": [
+        {
+          "id": 67,
+          "week": 12,
+          "homeTeamId": 12,
+          "awayTeamId": 8,
+          "homeScore": 73.94,
+          "awayScore": 112.8,
+          "margin": 38.86,
+          "winner": "AWAY",
+          "completed": true
+        },
+        {
+          "id": 68,
+          "week": 12,
+          "homeTeamId": 11,
+          "awayTeamId": 2,
+          "homeScore": 127.72,
+          "awayScore": 118.6,
+          "margin": 9.120000000000005,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 69,
+          "week": 12,
+          "homeTeamId": 6,
+          "awayTeamId": 9,
+          "homeScore": 97.54,
+          "awayScore": 109.26,
+          "margin": 11.719999999999999,
+          "winner": "AWAY",
+          "completed": true
+        },
+        {
+          "id": 70,
+          "week": 12,
+          "homeTeamId": 3,
+          "awayTeamId": 5,
+          "homeScore": 155.5,
+          "awayScore": 153.84,
+          "margin": 1.6599999999999966,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 71,
+          "week": 12,
+          "homeTeamId": 4,
+          "awayTeamId": 10,
+          "homeScore": 98.82,
+          "awayScore": 184.72,
+          "margin": 85.9,
+          "winner": "AWAY",
+          "completed": true
+        },
+        {
+          "id": 72,
+          "week": 12,
+          "homeTeamId": 7,
+          "awayTeamId": 1,
+          "homeScore": 177.12,
+          "awayScore": 180.94,
+          "margin": 3.819999999999993,
+          "winner": "AWAY",
+          "completed": true
+        }
+      ],
+      "highestScore": {
+        "week": 12,
+        "teamId": 10,
+        "team": "Gibb it to Me Baby",
+        "opponentId": 4,
+        "opponent": "Kirbo Crushers",
+        "score": 184.72,
+        "result": "W"
+      },
+      "largestBlowout": {
+        "week": 12,
+        "winnerTeamId": 10,
+        "winner": "Gibb it to Me Baby",
+        "loserTeamId": 4,
+        "loser": "Kirbo Crushers",
+        "winnerScore": 184.72,
+        "loserScore": 98.82,
+        "margin": 85.9
       }
     }
   ]
