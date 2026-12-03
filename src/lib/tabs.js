@@ -14,7 +14,8 @@ export const TABS = [
   { id: "death-watch", label: "Death Watch", short: "Chop", icon: "🪓", archived: true },
   { id: "league", label: "League", icon: "📚" },
   { id: "teams", label: "Teams", icon: "👥" },
-  { id: "survivor", label: "Survivor", icon: "🛡️" }
+  // Archived (Jim, 2026-12-03): the pool is down to one entry; #survivor and its section links open it (League card).
+  { id: "survivor", label: "Survivor", icon: "🛡️", archived: true }
 ];
 // Sections within each tab, for the phone section strip (ids on the page).
 export const TAB_SECTIONS = {

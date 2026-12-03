@@ -29,6 +29,7 @@ import Notifications, { useFollowedTeams } from "./components/Notifications.jsx"
 import { seriesLine } from "./lib/recordBook.js";
 import { cupHolder, cupImage, isCupGame } from "./lib/glassboroCup.js";
 import GuillotineArchive from "./components/GuillotineArchive.jsx";
+import SurvivorArchive from "./components/SurvivorArchive.jsx";
 import { useMyTeam, useTabs } from "./lib/tabs.js";
 import managerLinks from "./data/manager-links.json";
 import { BackToTop, SectionNav, TabBar } from "./components/Navigation.jsx";
@@ -921,7 +922,8 @@ function App() {
           <RushField seasonOdds={live.seasonOdds} logos={teamLogos} weekStarted={(scoreboard.nflGames || []).some(g => g.state !== "pre")} />
         </div> : null}
         {/* The survivor panel last on the League view too (Jim, 2026-11-26), for everyone, while the pool is down to its last few. */}
-        {dashMode === "league" ? <div className="tv my-surv dash-surv"><SurvivorLive feed={survivorFeed} games={scoreboard.nflGames || []} week={Number(scoreboard.week)} logos={teamLogos} /></div> : null}
+        {/* Off once the pool is down to one entry (Jim, 2026-12-03): it lives on the League tab's Survivor card. */}
+        {dashMode === "league" && (survivorFeed?.entries || []).filter(e => e.alive).length > 1 ? <div className="tv my-surv dash-surv"><SurvivorLive feed={survivorFeed} games={scoreboard.nflGames || []} week={Number(scoreboard.week)} logos={teamLogos} /></div> : null}
       </section> : null}
 
       {tab === "live" ? <>
@@ -1084,6 +1086,7 @@ function App() {
 
       {tab === "league" ? <>
       <GuillotineArchive guillotine={guillotine} />
+      <SurvivorArchive feed={survivorFeed} teams={teamsData.teams || []} />
       <ReportCards cards={reportCards} logos={teamLogos} />
       <section id="history" className="section">
         <div className="section-heading">
