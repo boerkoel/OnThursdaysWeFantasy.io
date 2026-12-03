@@ -261,6 +261,12 @@ if (liveWeek) {
 
 // Once the regular season is over, results are exact.
 const odds = count => remainingWeeks.length ? possibleOdds(count) : round(count / SIMULATIONS * 100);
+// Sure things read 100 or 0 (Jim, 2026-12-03: "these can be 100 / 0 once we're mathematically in / eliminated"):
+// the smoothing above keeps open odds inside 0.5–99.5, so a math clinch or elimination (lib/clinch.js, from the
+// results locked so far) overrides it, for a playoff spot and for a bye.
+const sureOf = spots => mathStatus({ teams: teamIds.map(id => ({ teamId: id, wins: base.get(id).wins, open: 0 })), gamesLeft: 2 * remainingWeeks.length, spots });
+const sure = { playoffs: sureOf(playoffTeamCount), bye: sureOf(byeCount) };
+const settled = (kind, id, pct) => sure[kind].get(id)?.clinched ? 100 : sure[kind].get(id)?.eliminated ? 0 : pct;
 const teams = teamIds.map(id => {
   const c = counts.get(id);
   return {
@@ -269,8 +275,8 @@ const teams = teamIds.map(id => {
     pointsFor: round(base.get(id).pointsFor),
     projectedPointsFor: round(c.pointsSum / SIMULATIONS),
     averageSeed: round(c.seedSum / SIMULATIONS),
-    playoffOdds: odds(c.playoffs),
-    byeOdds: odds(c.bye),
+    playoffOdds: settled("playoffs", id, odds(c.playoffs)),
+    byeOdds: settled("bye", id, odds(c.bye)),
     topSeedOdds: odds(c.top),
     lastSeedOdds: odds(c.last),
     // Share of simulations each team ends as champion / Ultimate Loser; each
@@ -508,7 +514,7 @@ await writeFile("data/current/season-odds.json", JSON.stringify({
     ? { chance: round(b.n / SIMULATIONS * 100), playoffOdds: round(b.playoffs / b.n * 100), byeOdds: round(b.bye / b.n * 100) } : null)])) : null,
   // This week frozen at the points so far (null between weeks).
   asItStands: standsCounts ? Object.fromEntries([...standsCounts].map(([id, c]) => [String(id), {
-    playoffOdds: odds(c.playoffs), byeOdds: odds(c.bye), averageSeed: round(c.seedSum / SIMULATIONS), projectedPointsFor: round(c.pointsSum / SIMULATIONS),
+    playoffOdds: settled("playoffs", id, odds(c.playoffs)), byeOdds: settled("bye", id, odds(c.bye)), averageSeed: round(c.seedSum / SIMULATIONS), projectedPointsFor: round(c.pointsSum / SIMULATIONS),
     titleOdds: bracketFits ? round(c.title / SIMULATIONS * 100) : null, ultimateLoserOdds: bracketFits ? round(c.ultimateLoser / SIMULATIONS * 100) : null,
     raffleOdds: round(c.raffle / SIMULATIONS * 100) }])) : null,
   // Playoff odds for both teams in each of this week's games, by who wins.
