@@ -1465,3 +1465,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wi-reach td{padding:5px 6px;border-top:1px solid #242620;text-align:right;font-variant-numeric:tabular-nums}
 .wi-reach th:first-child,.wi-reach td:first-child{text-align:left;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wi-reach tr.me td:first-child{color:#e6c85c;font-weight:800}
+.wi .bracket{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wi-slot,.wi-opt{min-width:0}
+@media(max-width:800px){.wi .bracket{grid-template-columns:minmax(0,1fr)}}

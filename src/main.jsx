@@ -964,7 +964,7 @@ function App() {
       <section id="playoffs" className="section">
         <div className="section-heading">
           <div><span className="section-kicker">ROAD TO THE TITLE</span><h2>2026 Playoffs <ShareLink section="playoffs" /></h2></div>
-          <span className="record-count">{playoffs.status === "ACTIVE" ? "PLAYOFFS ACTIVE" : "PROJECTED FROM CURRENT STANDINGS"}</span>
+          <span className="record-count">{playoffs.status === "ACTIVE" ? "PLAYOFFS ACTIVE" : live.seasonOdds?.dice?.post ? "WHAT IF · TAP TO PENCIL IN" : "PROJECTED FROM CURRENT STANDINGS"}</span>
         </div>
         <Explain className="playoff-intro" lead="Six teams qualify; the top two get byes.">Seeding goes by record (head-to-head plus median wins), with total points breaking ties. Teams are reseeded after the quarterfinals: the #1 seed plays the lowest remaining seed (dashed lines).</Explain>
         {/* The what-if bracket (Jim, 2026-12-03); the plain projected bracket if the model isn't there. */}
