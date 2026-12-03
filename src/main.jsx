@@ -20,6 +20,7 @@ import { DeathWatch } from "./components/DeathWatch.jsx";
 import SwingChart, { tippingPoint } from "./components/SwingChart.jsx";
 import MatchupLineup, { LiveToggle, VsLineups, useLiveOnly } from "./components/MatchupLineup.jsx";
 import RafflePodium from "./components/RafflePodium.jsx";
+import WhatIfBracket from "./components/WhatIfBracket.jsx";
 import PrimetimeWatch, { loneNightGame, nightPeeks, nightStakes, syncPeeks } from "./components/PrimetimeWatch.jsx";
 import Sheet from "./components/Sheet.jsx";
 import SurvivorTab, { survivorModel, useSurvivorFeed } from "./components/SurvivorTab.jsx";
@@ -966,6 +967,8 @@ function App() {
           <span className="record-count">{playoffs.status === "ACTIVE" ? "PLAYOFFS ACTIVE" : "PROJECTED FROM CURRENT STANDINGS"}</span>
         </div>
         <Explain className="playoff-intro" lead="Six teams qualify; the top two get byes.">Seeding goes by record (head-to-head plus median wins), with total points breaking ties. Teams are reseeded after the quarterfinals: the #1 seed plays the lowest remaining seed (dashed lines).</Explain>
+        {/* The what-if bracket (Jim, 2026-12-03); the plain projected bracket if the model isn't there. */}
+        {live.seasonOdds?.dice?.post ? <WhatIfBracket seasonOdds={live.seasonOdds} logos={teamLogos} myTeamId={myTeamId} /> : <>
         <div className="bracket">
           <div className="bracket-round reseed-next">
             <div className="bracket-round-title">WEEK 15 · QUARTERFINALS</div>
@@ -998,6 +1001,7 @@ function App() {
             </div>
           </div>
         </div>
+        </>}
         <div className="bracket-footer">
           <div>
             <div className="bracket-round-title">WEEK 17 · THIRD PLACE</div>

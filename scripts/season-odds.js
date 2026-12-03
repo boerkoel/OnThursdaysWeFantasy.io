@@ -507,7 +507,17 @@ await writeFile("data/current/season-odds.json", JSON.stringify({
     base: teamIds.map(id => [base.get(id).wins, round(base.get(id).pointsFor)]),
     mean: remainingWeeks.map(w => teamIds.map(id => round(weekMean(id, w)))),
     sd: remainingWeeks.map(w => round(weekSd(w))),
-    live: liveWeek ? teamIds.map(id => { const l = liveWeek.get(id); return l ? [round(l.mean), round(l.sd), round(l.floor)] : null; }) : null
+    live: liveWeek ? teamIds.map(id => { const l = liveWeek.get(id); return l ? [round(l.mean), round(l.sd), round(l.floor)] : null; }) : null,
+    // The playoff weeks, for the what-if bracket (Jim, 2026-12-03): each week's expected score and spread, scores
+    // already final on ESPN, and the week in progress live ([mean, sd, floor], as above).
+    post: bracketFits ? (() => {
+      const pw = [1, 2, 3].map(k => regularSeasonWeeks + k);
+      const postLive = scoreboard && Number(scoreboard.week) === currentWeek && pw.includes(currentWeek)
+        ? new Map((scoreboard.scores || []).map(s => [Number(s.teamId), [round(Number(s.projectionAverage ?? s.score)), round(Number(s.projectionSd || 0)), round(Number(s.score))]])) : null;
+      return { weeks: pw, mean: pw.map(w => teamIds.map(id => round(weekMean(id, w)))), sd: pw.map(w => round(weekSd(w))),
+        actual: pw.map(w => teamIds.map(id => actualScores.get(`${w}-${id}`) ?? null)),
+        live: pw.map(w => w === currentWeek && postLive ? teamIds.map(id => postLive.get(id) || null) : null) };
+    })() : null
   },
   // Odds by wins this week: [0, 1, 2] wins → {playoffOdds, byeOdds, chance}; null where the sims rarely land (<1%).
   byWins: thisWeekGames.length ? Object.fromEntries([...byWins].map(([id, list]) => [String(id), list.map(b => b.n >= SIMULATIONS / 100
