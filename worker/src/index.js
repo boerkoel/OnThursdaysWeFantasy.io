@@ -13,7 +13,7 @@
 //   every 30 minutes also saves this week's betting lines (lines.js, /lines)
 //   and checks the Splash login (reminders before it ends, splash.js).
 //
-// KV (SUBS): "vapid" (this service's own key pair, created on first use),
+// KV (SUBS): "vapid" (this service's own key pair, created on first use), "lab-sub" (Roster Lab's encrypted phone subscription),
 // "sub:<id>" (one per phone), "refresh-requested" (when /refresh last started a
 // workflow run). The alert "state" (what was already seen and sent) and the
 // survivor feed cache change every run, so they live in the LiveStore Durable
@@ -123,6 +123,19 @@ export default {
       if (request.method === "GET" && pathname === "/usage.json") return json(await (await usageStore(env).fetch("https://usage/usage/summary")).json(), 200, origin);
       if (request.method === "GET" && pathname === "/usage") {
         return new Response(usagePage(await (await usageStore(env).fetch("https://usage/usage/summary")).json()), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+      }
+      // Roster Lab phone app (Jim, 2026-12-04): the phone's push subscription, encrypted with the Lab's passphrase
+      // (AES-GCM, so a forged one won't open), kept here for the Lab's Mac to read; the Mac sends the alerts itself.
+      if (pathname === "/lab/sub" && request.method === "GET") {
+        const blob = await env.SUBS.get("lab-sub", "json");
+        return blob ? json(blob, 200, origin) : json({ error: "Not set" }, 404, origin);
+      }
+      if (pathname === "/lab/sub" && request.method === "POST") {
+        const b = await request.json().catch(() => null);
+        const ok = b && b.v === 1 && [b.iv, b.data].every(s => typeof s === "string" && /^[A-Za-z0-9+/=]+$/.test(s)) && b.data.length < 8000;
+        if (!ok) return json({ error: "Bad blob" }, 400, origin);
+        await env.SUBS.put("lab-sub", JSON.stringify({ v: 1, iv: b.iv, data: b.data, at: new Date().toISOString() }));
+        return json({ ok: true }, 200, origin);
       }
       if (request.method !== "POST") return json({ error: "Not found" }, 404, origin);
       if (pathname === "/hit") {
