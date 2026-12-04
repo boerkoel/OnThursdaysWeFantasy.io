@@ -339,6 +339,48 @@
           "partners": [],
           "targets": [
             {
+              "playerId": 4430539,
+              "player": "Brenton Strange",
+              "position": "TE",
+              "startRate": 25,
+              "rosteredWeeks": 12,
+              "startedWeeks": 3,
+              "boost": 26.8,
+              "teamId": 6,
+              "team": "Claremont In Yo Stace!",
+              "h2hWinsAdded": 0,
+              "medianWinsAdded": 2,
+              "winsAdded": 2,
+              "mutualTrade": {
+                "playerId": 3126486,
+                "player": "Deebo Samuel Sr.",
+                "position": "WR",
+                "startRate": 50,
+                "boost": 34,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 0,
+                "winsAdded": 0
+              },
+              "otherNeeds": [
+                {
+                  "position": "DST",
+                  "percent": -36.51
+                },
+                {
+                  "position": "RB",
+                  "percent": -26.51
+                },
+                {
+                  "position": "TE",
+                  "percent": -15.45
+                }
+              ],
+              "needsMatch": [
+                "DST",
+                "TE"
+              ]
+            },
+            {
               "playerId": 4688813,
               "player": "Josh Downs",
               "position": "WR",
@@ -410,39 +452,6 @@
               ],
               "needsMatch": [
                 "DST"
-              ]
-            },
-            {
-              "playerId": 14880,
-              "player": "Kirk Cousins",
-              "position": "QB",
-              "startRate": 0,
-              "rosteredWeeks": 5,
-              "startedWeeks": 0,
-              "boost": 8.9,
-              "teamId": 2,
-              "team": "TDsMaGee",
-              "h2hWinsAdded": 0,
-              "medianWinsAdded": 1,
-              "winsAdded": 1,
-              "mutualTrade": {
-                "playerId": 4686422,
-                "player": "Xavier Hutchinson",
-                "position": "WR",
-                "startRate": 50,
-                "boost": 7,
-                "h2hWinsAdded": 0,
-                "medianWinsAdded": 2,
-                "winsAdded": 2
-              },
-              "otherNeeds": [
-                {
-                  "position": "TE",
-                  "percent": -72.14
-                }
-              ],
-              "needsMatch": [
-                "TE"
               ]
             }
           ]
@@ -1329,16 +1338,7 @@
               "h2hWinsAdded": 0,
               "medianWinsAdded": 1,
               "winsAdded": 1,
-              "mutualTrade": {
-                "playerId": 4362619,
-                "player": "Chris Rodriguez Jr.",
-                "position": "RB",
-                "startRate": 0,
-                "boost": 7.8,
-                "h2hWinsAdded": 0,
-                "medianWinsAdded": 0,
-                "winsAdded": 0
-              },
+              "mutualTrade": null,
               "otherNeeds": [],
               "needsMatch": []
             },
@@ -1356,14 +1356,14 @@
               "medianWinsAdded": 0,
               "winsAdded": 0,
               "mutualTrade": {
-                "playerId": 4362619,
-                "player": "Chris Rodriguez Jr.",
-                "position": "RB",
+                "playerId": 14880,
+                "player": "Kirk Cousins",
+                "position": "QB",
                 "startRate": 0,
-                "boost": 15.5,
+                "boost": 23.88,
                 "h2hWinsAdded": 0,
-                "medianWinsAdded": 1,
-                "winsAdded": 1
+                "medianWinsAdded": 0,
+                "winsAdded": 0
               },
               "otherNeeds": [
                 {
@@ -1512,20 +1512,6 @@
             "points": 20.74,
             "h2hWins": 1,
             "medianWins": 0,
-            "winsAdded": 1
-          },
-          {
-            "playerId": 4362619,
-            "player": "Chris Rodriguez Jr.",
-            "position": "RB",
-            "startedWeeks": 0,
-            "rosteredWeeks": 1,
-            "weeks": [
-              12
-            ],
-            "points": 8,
-            "h2hWins": 0,
-            "medianWins": 1,
             "winsAdded": 1
           }
         ],
@@ -3243,23 +3229,40 @@
               "needsMatch": []
             },
             {
-              "playerId": 5083754,
-              "player": "Ryan Flournoy",
-              "position": "WR",
-              "startRate": 33.33,
-              "rosteredWeeks": 6,
-              "startedWeeks": 2,
-              "boost": 21.1,
-              "teamId": 9,
-              "team": "The Mahomies",
+              "playerId": 4430539,
+              "player": "Brenton Strange",
+              "position": "TE",
+              "startRate": 25,
+              "rosteredWeeks": 12,
+              "startedWeeks": 3,
+              "boost": 22.4,
+              "teamId": 6,
+              "team": "Claremont In Yo Stace!",
               "h2hWinsAdded": 0,
               "medianWinsAdded": 0,
               "winsAdded": 0,
-              "mutualTrade": null,
+              "mutualTrade": {
+                "playerId": 4688813,
+                "player": "Josh Downs",
+                "position": "WR",
+                "startRate": 33.33,
+                "boost": 32.5,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 0,
+                "winsAdded": 0
+              },
               "otherNeeds": [
                 {
                   "position": "DST",
-                  "percent": -29.05
+                  "percent": -36.51
+                },
+                {
+                  "position": "RB",
+                  "percent": -26.51
+                },
+                {
+                  "position": "TE",
+                  "percent": -15.45
                 }
               ],
               "needsMatch": []
@@ -4898,7 +4901,16 @@
               "h2hWinsAdded": 1,
               "medianWinsAdded": 0,
               "winsAdded": 1,
-              "mutualTrade": null,
+              "mutualTrade": {
+                "playerId": 4696981,
+                "player": "Cam Skattebo",
+                "position": "RB",
+                "startRate": 66.67,
+                "boost": 37.4,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 0,
+                "winsAdded": 0
+              },
               "otherNeeds": [],
               "needsMatch": []
             },
@@ -4915,7 +4927,16 @@
               "h2hWinsAdded": 0,
               "medianWinsAdded": 0,
               "winsAdded": 0,
-              "mutualTrade": null,
+              "mutualTrade": {
+                "playerId": 4696981,
+                "player": "Cam Skattebo",
+                "position": "RB",
+                "startRate": 66.67,
+                "boost": 36,
+                "h2hWinsAdded": 2,
+                "medianWinsAdded": 2,
+                "winsAdded": 4
+              },
               "otherNeeds": [
                 {
                   "position": "DST",
@@ -4945,7 +4966,16 @@
               "h2hWinsAdded": 1,
               "medianWinsAdded": 0,
               "winsAdded": 1,
-              "mutualTrade": null,
+              "mutualTrade": {
+                "playerId": 4696981,
+                "player": "Cam Skattebo",
+                "position": "RB",
+                "startRate": 66.67,
+                "boost": 23.5,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 0,
+                "winsAdded": 0
+              },
               "otherNeeds": [],
               "needsMatch": []
             }
@@ -5103,7 +5133,23 @@
             "perspective": "A"
           }
         ],
-        "longTermRegrets": [],
+        "longTermRegrets": [
+          {
+            "playerId": 4696981,
+            "player": "Cam Skattebo",
+            "position": "RB",
+            "startedWeeks": 8,
+            "rosteredWeeks": 12,
+            "weeks": [
+              7,
+              10
+            ],
+            "points": 45.7,
+            "h2hWins": 0,
+            "medianWins": 1,
+            "winsAdded": 1
+          }
+        ],
         "recentLineups": [
           {
             "week": 11,
@@ -5783,6 +5829,47 @@
           "partners": [],
           "targets": [
             {
+              "playerId": 4430539,
+              "player": "Brenton Strange",
+              "position": "TE",
+              "startRate": 25,
+              "rosteredWeeks": 12,
+              "startedWeeks": 3,
+              "boost": 22.5,
+              "teamId": 6,
+              "team": "Claremont In Yo Stace!",
+              "h2hWinsAdded": 0,
+              "medianWinsAdded": 0,
+              "winsAdded": 0,
+              "mutualTrade": {
+                "playerId": 15818,
+                "player": "Keenan Allen",
+                "position": "WR",
+                "startRate": 18.18,
+                "boost": 25.6,
+                "h2hWinsAdded": 1,
+                "medianWinsAdded": 1,
+                "winsAdded": 2
+              },
+              "otherNeeds": [
+                {
+                  "position": "DST",
+                  "percent": -36.51
+                },
+                {
+                  "position": "RB",
+                  "percent": -26.51
+                },
+                {
+                  "position": "TE",
+                  "percent": -15.45
+                }
+              ],
+              "needsMatch": [
+                "TE"
+              ]
+            },
+            {
               "playerId": 4429059,
               "player": "Woody Marks",
               "position": "RB",
@@ -5832,39 +5919,6 @@
               "h2hWinsAdded": 0,
               "medianWinsAdded": 1,
               "winsAdded": 1,
-              "mutualTrade": {
-                "playerId": 15818,
-                "player": "Keenan Allen",
-                "position": "WR",
-                "startRate": 18.18,
-                "boost": 21.12,
-                "h2hWinsAdded": 0,
-                "medianWinsAdded": 0,
-                "winsAdded": 0
-              },
-              "otherNeeds": [
-                {
-                  "position": "TE",
-                  "percent": -72.14
-                }
-              ],
-              "needsMatch": [
-                "TE"
-              ]
-            },
-            {
-              "playerId": 4362619,
-              "player": "Chris Rodriguez Jr.",
-              "position": "RB",
-              "startRate": 0,
-              "rosteredWeeks": 1,
-              "startedWeeks": 0,
-              "boost": 6.3,
-              "teamId": 2,
-              "team": "TDsMaGee",
-              "h2hWinsAdded": 0,
-              "medianWinsAdded": 0,
-              "winsAdded": 0,
               "mutualTrade": {
                 "playerId": 15818,
                 "player": "Keenan Allen",
@@ -7719,6 +7773,47 @@
           ],
           "targets": [
             {
+              "playerId": 4430539,
+              "player": "Brenton Strange",
+              "position": "TE",
+              "startRate": 25,
+              "rosteredWeeks": 12,
+              "startedWeeks": 3,
+              "boost": 24.1,
+              "teamId": 6,
+              "team": "Claremont In Yo Stace!",
+              "h2hWinsAdded": 1,
+              "medianWinsAdded": 1,
+              "winsAdded": 2,
+              "mutualTrade": {
+                "playerId": 5083754,
+                "player": "Ryan Flournoy",
+                "position": "WR",
+                "startRate": 33.33,
+                "boost": 28.6,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 0,
+                "winsAdded": 0
+              },
+              "otherNeeds": [
+                {
+                  "position": "DST",
+                  "percent": -36.51
+                },
+                {
+                  "position": "RB",
+                  "percent": -26.51
+                },
+                {
+                  "position": "TE",
+                  "percent": -15.45
+                }
+              ],
+              "needsMatch": [
+                "TE"
+              ]
+            },
+            {
               "playerId": 4429059,
               "player": "Woody Marks",
               "position": "RB",
@@ -7749,39 +7844,6 @@
                 {
                   "position": "TE",
                   "percent": -17.12
-                }
-              ],
-              "needsMatch": [
-                "TE"
-              ]
-            },
-            {
-              "playerId": 4362619,
-              "player": "Chris Rodriguez Jr.",
-              "position": "RB",
-              "startRate": 0,
-              "rosteredWeeks": 1,
-              "startedWeeks": 0,
-              "boost": 14.6,
-              "teamId": 2,
-              "team": "TDsMaGee",
-              "h2hWinsAdded": 0,
-              "medianWinsAdded": 1,
-              "winsAdded": 1,
-              "mutualTrade": {
-                "playerId": 5083754,
-                "player": "Ryan Flournoy",
-                "position": "WR",
-                "startRate": 33.33,
-                "boost": 19.4,
-                "h2hWinsAdded": 0,
-                "medianWinsAdded": 1,
-                "winsAdded": 1
-              },
-              "otherNeeds": [
-                {
-                  "position": "TE",
-                  "percent": -72.14
                 }
               ],
               "needsMatch": [
@@ -8623,6 +8685,48 @@
           "partners": [],
           "targets": [
             {
+              "playerId": 4430539,
+              "player": "Brenton Strange",
+              "position": "TE",
+              "startRate": 25,
+              "rosteredWeeks": 12,
+              "startedWeeks": 3,
+              "boost": 24.9,
+              "teamId": 6,
+              "team": "Claremont In Yo Stace!",
+              "h2hWinsAdded": 0,
+              "medianWinsAdded": 0,
+              "winsAdded": 0,
+              "mutualTrade": {
+                "playerId": 4373626,
+                "player": "Tyler Allgeier",
+                "position": "RB",
+                "startRate": 25,
+                "boost": 52,
+                "h2hWinsAdded": 1,
+                "medianWinsAdded": 1,
+                "winsAdded": 2
+              },
+              "otherNeeds": [
+                {
+                  "position": "DST",
+                  "percent": -36.51
+                },
+                {
+                  "position": "RB",
+                  "percent": -26.51
+                },
+                {
+                  "position": "TE",
+                  "percent": -15.45
+                }
+              ],
+              "needsMatch": [
+                "RB",
+                "TE"
+              ]
+            },
+            {
               "playerId": 4688813,
               "player": "Josh Downs",
               "position": "WR",
@@ -8636,14 +8740,14 @@
               "medianWinsAdded": 0,
               "winsAdded": 0,
               "mutualTrade": {
-                "playerId": 4361741,
-                "player": "Brock Purdy",
-                "position": "QB",
-                "startRate": 33.33,
-                "boost": 57.12,
+                "playerId": 4685702,
+                "player": "Quinshon Judkins",
+                "position": "RB",
+                "startRate": 83.33,
+                "boost": 17.5,
                 "h2hWinsAdded": 1,
-                "medianWinsAdded": 0,
-                "winsAdded": 1
+                "medianWinsAdded": 1,
+                "winsAdded": 2
               },
               "otherNeeds": [
                 {
@@ -8677,56 +8781,19 @@
               "medianWinsAdded": 0,
               "winsAdded": 0,
               "mutualTrade": {
-                "playerId": 4373626,
-                "player": "Tyler Allgeier",
+                "playerId": 4685702,
+                "player": "Quinshon Judkins",
                 "position": "RB",
-                "startRate": 25,
-                "boost": 27.4,
+                "startRate": 83.33,
+                "boost": 15.4,
                 "h2hWinsAdded": 0,
-                "medianWinsAdded": 0,
-                "winsAdded": 0
+                "medianWinsAdded": 1,
+                "winsAdded": 1
               },
               "otherNeeds": [
                 {
                   "position": "TE",
                   "percent": -72.14
-                }
-              ],
-              "needsMatch": [
-                "TE"
-              ]
-            },
-            {
-              "playerId": 4429059,
-              "player": "Woody Marks",
-              "position": "RB",
-              "startRate": 33.33,
-              "rosteredWeeks": 12,
-              "startedWeeks": 4,
-              "boost": 11.4,
-              "teamId": 12,
-              "team": "Beautiful Dark Twisted Fantasy",
-              "h2hWinsAdded": 0,
-              "medianWinsAdded": 0,
-              "winsAdded": 0,
-              "mutualTrade": {
-                "playerId": 2976212,
-                "player": "Stefon Diggs",
-                "position": "WR",
-                "startRate": 58.33,
-                "boost": 27.6,
-                "h2hWinsAdded": 1,
-                "medianWinsAdded": 0,
-                "winsAdded": 1
-              },
-              "otherNeeds": [
-                {
-                  "position": "WR",
-                  "percent": -27.62
-                },
-                {
-                  "position": "TE",
-                  "percent": -17.12
                 }
               ],
               "needsMatch": [
@@ -8893,6 +8960,20 @@
               9
             ],
             "points": 36.56,
+            "h2hWins": 0,
+            "medianWins": 1,
+            "winsAdded": 1
+          },
+          {
+            "playerId": 4685702,
+            "player": "Quinshon Judkins",
+            "position": "RB",
+            "startedWeeks": 10,
+            "rosteredWeeks": 12,
+            "weeks": [
+              7
+            ],
+            "points": 15.5,
             "h2hWins": 0,
             "medianWins": 1,
             "winsAdded": 1
@@ -9577,6 +9658,49 @@
           "partners": [],
           "targets": [
             {
+              "playerId": 4430539,
+              "player": "Brenton Strange",
+              "position": "TE",
+              "startRate": 25,
+              "rosteredWeeks": 12,
+              "startedWeeks": 3,
+              "boost": 18.8,
+              "teamId": 6,
+              "team": "Claremont In Yo Stace!",
+              "h2hWinsAdded": 0,
+              "medianWinsAdded": 0,
+              "winsAdded": 0,
+              "mutualTrade": {
+                "playerId": 4870795,
+                "player": "Makai Lemon",
+                "position": "WR",
+                "startRate": 0,
+                "boost": 29.1,
+                "h2hWinsAdded": 1,
+                "medianWinsAdded": 0,
+                "winsAdded": 1
+              },
+              "otherNeeds": [
+                {
+                  "position": "DST",
+                  "percent": -36.51
+                },
+                {
+                  "position": "RB",
+                  "percent": -26.51
+                },
+                {
+                  "position": "TE",
+                  "percent": -15.45
+                }
+              ],
+              "needsMatch": [
+                "DST",
+                "RB",
+                "TE"
+              ]
+            },
+            {
               "playerId": 4688813,
               "player": "Josh Downs",
               "position": "WR",
@@ -9649,39 +9773,6 @@
               ],
               "needsMatch": [
                 "DST"
-              ]
-            },
-            {
-              "playerId": 4426338,
-              "player": "Bo Nix",
-              "position": "QB",
-              "startRate": 16.67,
-              "rosteredWeeks": 12,
-              "startedWeeks": 2,
-              "boost": 12.32,
-              "teamId": 1,
-              "team": "Ramosverse",
-              "h2hWinsAdded": 0,
-              "medianWinsAdded": 0,
-              "winsAdded": 0,
-              "mutualTrade": {
-                "playerId": 4832955,
-                "player": "Emmett Johnson",
-                "position": "RB",
-                "startRate": 37.5,
-                "boost": 29.8,
-                "h2hWinsAdded": 1,
-                "medianWinsAdded": 1,
-                "winsAdded": 2
-              },
-              "otherNeeds": [
-                {
-                  "position": "RB",
-                  "percent": -30.42
-                }
-              ],
-              "needsMatch": [
-                "RB"
               ]
             }
           ]
