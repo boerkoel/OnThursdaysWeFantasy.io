@@ -22,6 +22,7 @@ import MatchupLineup, { LiveToggle, VsLineups, useLiveOnly } from "./components/
 import RafflePodium from "./components/RafflePodium.jsx";
 import WhatIfBracket from "./components/WhatIfBracket.jsx";
 import SeedGrid from "./components/SeedGrid.jsx";
+import PlayoffPath from "./components/PlayoffPath.jsx";
 import PrimetimeWatch, { loneNightGame, nightPeeks, nightStakes, syncPeeks } from "./components/PrimetimeWatch.jsx";
 import Sheet from "./components/Sheet.jsx";
 import SurvivorTab, { survivorModel, useSurvivorFeed } from "./components/SurvivorTab.jsx";
@@ -917,7 +918,7 @@ function App() {
           <ShareLink section="dashboard" />
           <button type="button" className="dash-full" onClick={() => dashMode === "league" ? setTv(true) : openGameday()} disabled={dashMode === "manager" && !myScore} title="Full screen">⛶</button>
         </div>
-        {dashMode === "manager" ? <>{renderMyTeam({ gamedayButton: false })}{renderGameday()}</>
+        {dashMode === "manager" ? <>{renderMyTeam({ gamedayButton: false })}{myScore ? <PlayoffPath key={myTeamId} seasonOdds={live.seasonOdds} myTeamId={myTeamId} /> : null}{renderGameday()}</>
           : <TvView forks={{ win: winFork, median: medianFork, ticket: ticketFork }} peeks={watchPeeks} scoreboard={scoreboard} guillotine={guillotine} livePlays={livePlayFeed} marquee={live.marquee} survivorFeed={survivorFeed} logos={teamLogos} inline onOpenMatchup={setOpenMatchup} onOpenStat={setStatSheet} catchup={catchup} />}
         {dashMode === "league" ? <div className="rush-dash" id="rush">
           <div className="section-heading"><div><span className="section-kicker">RACE TO THE PLAYOFFS</span><h2>The 100-Yard Rush <ShareLink section="rush" /></h2></div></div>

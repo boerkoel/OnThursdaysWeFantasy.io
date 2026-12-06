@@ -9,14 +9,14 @@ export const SLOTS = ["seed1", "seed2", "seed3", "seed4", "seed5", "seed6", "sem
 export const SIMS = 10000;
 
 // Seeded, so the same model gives the same bracket on every render and every phone.
-function rng(seed) {
+export function seeded(seed) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
 export function simulateBrackets(m, sims = SIMS) {
   const T = m.ids.length, post = m.post, W = m.weeks.length;
-  const r = rng(20261203);
+  const r = seeded(20261203);
   const z = () => Math.sqrt(-2 * Math.log(Math.max(r(), 1e-12))) * Math.cos(2 * Math.PI * r());
   const at = new Map(m.ids.map((id, j) => [id, j]));
   const games = W ? m.games[0].map(([h, a]) => [at.get(h), at.get(a)]) : [];
