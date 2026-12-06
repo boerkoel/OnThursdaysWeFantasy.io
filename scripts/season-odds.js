@@ -116,7 +116,7 @@ function addWeek(table, weekGames, scoreByTeam) {
 
 const rng = seededRng([currentWeek, [...base.values()], scoreboard?.lastUpdated || null]);
 const normal = () => Math.sqrt(-2 * Math.log(Math.max(rng(), 1e-12))) * Math.cos(2 * Math.PI * rng());
-const counts = new Map(teamIds.map(id => [id, { playoffs: 0, bye: 0, top: 0, last: 0, seedSum: 0, pointsSum: 0, raffle: 0, title: 0, second: 0, third: 0, ultimateLoser: 0 }]));
+const counts = new Map(teamIds.map(id => [id, { playoffs: 0, bye: 0, top: 0, last: 0, seedSum: 0, seeds: teamIds.map(() => 0), pointsSum: 0, raffle: 0, title: 0, second: 0, third: 0, ultimateLoser: 0 }]));
 
 // Postseason, simulated in full each run. Championship: #3v#6 and #4v#5 in
 // week 15, then #1 plays the lowest remaining seed and #2 the other, final in
@@ -190,6 +190,7 @@ for (let sim = 0; sim < SIMULATIONS; sim++) {
     if (index === 0) c.top++;
     if (index === order.length - 1) c.last++;
     c.seedSum += index + 1;
+    c.seeds[index]++;
     c.pointsSum += row.pointsFor;
   });
   if (thisWeek) {
@@ -275,6 +276,8 @@ const teams = teamIds.map(id => {
     pointsFor: round(base.get(id).pointsFor),
     projectedPointsFor: round(c.pointsSum / SIMULATIONS),
     averageSeed: round(c.seedSum / SIMULATIONS),
+    // Share of simulations at each seed, #1 first, for Seeds in Play (Jim, 2026-12-06); 0 = never came up.
+    seedOdds: c.seeds.map(n => round(n / SIMULATIONS * 100)),
     playoffOdds: settled("playoffs", id, odds(c.playoffs)),
     byeOdds: settled("bye", id, odds(c.bye)),
     topSeedOdds: odds(c.top),

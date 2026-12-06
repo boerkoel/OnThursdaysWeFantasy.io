@@ -1468,3 +1468,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wi .bracket{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wi-slot,.wi-opt{min-width:0}
 @media(max-width:800px){.wi .bracket{grid-template-columns:minmax(0,1fr)}}
+/* Seeds in Play (Jim, 2026-12-06): team × seed heat grid on Standings; lines after the byes and the last playoff spot. */
+.seeds{margin-top:28px}
+.seeds-row{display:grid;grid-template-columns:minmax(0,200px) repeat(var(--seeds),minmax(0,1fr));align-items:stretch;width:100%}
+.seeds-zones b,.seeds-nums b{color:#8b8e86;font-size:10px;font-weight:800;text-align:center;padding:2px 0;font-variant-numeric:tabular-nums}
+.seeds-zones b{letter-spacing:.06em}
+.seeds .cut{border-left:2px solid #6b7460}
+button.seeds-row{padding:0;border:0;background:none;color:#dfe5d5;font:inherit;text-align:left;cursor:pointer}
+.seeds-name{align-self:center;padding-right:8px;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seeds-cell{height:30px;padding:1px}
+.seeds-cell i{display:block;height:100%;border-radius:4px;background:#ffffff06}
+button.seeds-row:hover .seeds-name{text-decoration:underline}
+.seeds-team.me .seeds-name{color:#e6c85c}
+.seeds-team p{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 10px;color:#aeb1a9;font-size:12px;font-variant-numeric:tabular-nums}
+.seeds-team p b{color:#f7f7f2}
+@media (max-width:760px){.seeds-row{grid-template-columns:104px repeat(var(--seeds),minmax(0,1fr))}.seeds-name{font-size:12px}}

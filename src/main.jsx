@@ -21,6 +21,7 @@ import SwingChart, { tippingPoint } from "./components/SwingChart.jsx";
 import MatchupLineup, { LiveToggle, VsLineups, useLiveOnly } from "./components/MatchupLineup.jsx";
 import RafflePodium from "./components/RafflePodium.jsx";
 import WhatIfBracket from "./components/WhatIfBracket.jsx";
+import SeedGrid from "./components/SeedGrid.jsx";
 import PrimetimeWatch, { loneNightGame, nightPeeks, nightStakes, syncPeeks } from "./components/PrimetimeWatch.jsx";
 import Sheet from "./components/Sheet.jsx";
 import SurvivorTab, { survivorModel, useSurvivorFeed } from "./components/SurvivorTab.jsx";
@@ -960,6 +961,7 @@ function App() {
         <h3 className="survival-heading">The 100-Yard Rush</h3>
         <RushField seasonOdds={live.seasonOdds} logos={teamLogos} weekStarted={(scoreboard.nflGames || []).some(g => g.state !== "pre")} />
         <StandingsTable seasonOdds={live.seasonOdds} logos={teamLogos} liveScores={scores} week={scoreboard.week} />
+        <SeedGrid seasonOdds={live.seasonOdds} myTeamId={myTeamId} />
       </section>
       <section id="playoffs" className="section">
         <div className="section-heading">
