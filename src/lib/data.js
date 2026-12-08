@@ -42,9 +42,16 @@ export async function fetchData(file) {
 // live update); GitHub Pages, redeployed now and then, is the fallback. Every
 // few polls both are checked and the newer copy wins, in case publishing to
 // the service has stalled.
-let livePolls = 0;
+let livePolls = 0, newestLive = null;
 const updatedAt = live => Date.parse(live?.scoreboard?.lastUpdated || "") || 0;
+// Never step back to an older copy (2026-12-08): between games the daily update reaches only Pages, so the polls that
+// skip Pages flipped the site back to last week.
 export async function fetchLive() {
+  const next = await fetchLatestLive();
+  if (updatedAt(next) >= updatedAt(newestLive)) newestLive = next;
+  return newestLive;
+}
+async function fetchLatestLive() {
   const service = fetch(`${NOTIFY_SERVICE}/live?ts=${Date.now()}`, { cache: "no-store" })
     .then(r => r.ok ? r.json() : null).catch(() => null);
   const checkPages = livePolls++ % 4 === 0;
