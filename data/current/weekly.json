@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "currentWeek": 13,
+  "currentWeek": 14,
   "weeks": [
     {
       "week": 1,
@@ -1772,6 +1772,177 @@
         "winnerScore": 184.72,
         "loserScore": 98.82,
         "margin": 85.9
+      }
+    },
+    {
+      "week": 13,
+      "recap": [
+        {
+          "type": "HIGH SCORE",
+          "text": "🔥 Ruffing the Passer dropped 171.06 points — the week's highest score."
+        },
+        {
+          "type": "CLOSEST MATCHUP",
+          "text": "⚔️ Mr. Action Jackson edged Claremont In Yo Stace! by just 0.32 points."
+        },
+        {
+          "type": "INSTANT REGRET",
+          "text": "🤦 Ramosverse would have won and finished above the median by starting Bo Nix (22.42) over C.J. Stroud (12.82)."
+        },
+        {
+          "type": "BIGGEST REGRET",
+          "text": "🪑 49er Faith-Fool left 32.50 points on the bench with Pat Bryant."
+        },
+        {
+          "type": "TOUGH LUCK",
+          "text": "😬 Beautiful Dark Twisted Fantasy scored 118.74 and still took the L."
+        },
+        {
+          "type": "BLOWOUT",
+          "text": "💥 Ruffing the Passer beat 49er Faith-Fool 171.06-104.62 (66.44 points)."
+        }
+      ],
+      "regrets": [
+        {
+          "teamId": 12,
+          "team": "Beautiful Dark Twisted Fantasy",
+          "matchupId": 73,
+          "benchPlayer": "Woody Marks",
+          "benchPoints": 7.9,
+          "starter": "Courtland Sutton",
+          "starterPoints": 0,
+          "gain": 7.9,
+          "flips": [
+            "win"
+          ]
+        },
+        {
+          "teamId": 2,
+          "team": "TDsMaGee",
+          "matchupId": 75,
+          "benchPlayer": "Kirk Cousins",
+          "benchPoints": 22.68,
+          "starter": "Jayden Daniels",
+          "starterPoints": 0.4,
+          "gain": 22.28,
+          "flips": [
+            "median"
+          ]
+        },
+        {
+          "teamId": 5,
+          "team": "49er Faith-Fool",
+          "matchupId": 77,
+          "benchPlayer": "Pat Bryant",
+          "benchPoints": 32.5,
+          "starter": "Jalen Coker",
+          "starterPoints": 2,
+          "gain": 30.5,
+          "flips": [
+            "median"
+          ]
+        },
+        {
+          "teamId": 1,
+          "team": "Ramosverse",
+          "matchupId": 78,
+          "benchPlayer": "Bo Nix",
+          "benchPoints": 22.42,
+          "starter": "C.J. Stroud",
+          "starterPoints": 12.82,
+          "gain": 9.6,
+          "flips": [
+            "win",
+            "median"
+          ]
+        }
+      ],
+      "matchups": [
+        {
+          "id": 73,
+          "week": 13,
+          "homeTeamId": 11,
+          "awayTeamId": 12,
+          "homeScore": 119.86,
+          "awayScore": 118.74,
+          "margin": 1.1200000000000045,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 74,
+          "week": 13,
+          "homeTeamId": 8,
+          "awayTeamId": 6,
+          "homeScore": 98.3,
+          "awayScore": 97.98,
+          "margin": 0.3199999999999932,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 75,
+          "week": 13,
+          "homeTeamId": 2,
+          "awayTeamId": 3,
+          "homeScore": 98.6,
+          "awayScore": 94.16,
+          "margin": 4.439999999999998,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 76,
+          "week": 13,
+          "homeTeamId": 9,
+          "awayTeamId": 4,
+          "homeScore": 136.8,
+          "awayScore": 113.98,
+          "margin": 22.820000000000007,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 77,
+          "week": 13,
+          "homeTeamId": 5,
+          "awayTeamId": 7,
+          "homeScore": 104.62,
+          "awayScore": 171.06,
+          "margin": 66.44,
+          "winner": "AWAY",
+          "completed": true
+        },
+        {
+          "id": 78,
+          "week": 13,
+          "homeTeamId": 10,
+          "awayTeamId": 1,
+          "homeScore": 108.92,
+          "awayScore": 106.12,
+          "margin": 2.799999999999997,
+          "winner": "HOME",
+          "completed": true
+        }
+      ],
+      "highestScore": {
+        "week": 13,
+        "teamId": 7,
+        "team": "Ruffing the Passer",
+        "opponentId": 5,
+        "opponent": "49er Faith-Fool",
+        "score": 171.06,
+        "result": "W"
+      },
+      "largestBlowout": {
+        "week": 13,
+        "winnerTeamId": 7,
+        "winner": "Ruffing the Passer",
+        "loserTeamId": 5,
+        "loser": "49er Faith-Fool",
+        "winnerScore": 171.06,
+        "loserScore": 104.62,
+        "margin": 66.44
       }
     }
   ]
