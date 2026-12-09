@@ -12,6 +12,7 @@ const settings = await readJson("data/current/mSettings.json");
 const teamData = await readJson("data/current/mTeam.json");
 const matchupData = await readJson("data/current/mMatchup.json");
 const scoreboard = await readJson("data/current/scoreboard.json").catch(() => null);
+const playoffProjections = await readJson("data/current/playoff-projections.json").catch(() => null);
 
 const schedule = settings.settings?.scheduleSettings || {};
 const regularSeasonWeeks = Number(schedule.matchupPeriodCount || 14);
@@ -76,7 +77,19 @@ const retention = id => {
   const share = teamIds.length > 1 ? (waiverRank.get(id) - 1) / (teamIds.length - 1) : 1; // 0 = first priority
   return RETENTION_BEST_PRIORITY + (RETENTION_WORST_PRIORITY - RETENTION_BEST_PRIORITY) * Math.min(1, Math.max(0, share));
 };
-const weekMean = (id, week) => leagueMean + (teamMean(id) - leagueMean) * retention(id) ** Math.max(0, week - currentWeek);
+const formMean = (id, week) => leagueMean + (teamMean(id) - leagueMean) * retention(id) ** Math.max(0, week - currentWeek);
+// Playoff weeks lean on rosters (Jim, 2026-12-09): each team's best lineup from ESPN's player projections for that
+// week (fetch-playoff-projections.js: byes, matchups, injury returns), blended with its season form, which carries
+// what projections miss (streaming, a manager's knack). Regular-season weeks use form alone.
+const ROSTER_WEIGHT = 0.7;
+const rosterPoints = (id, week) => {
+  const p = week > regularSeasonWeeks && playoffProjections?.season === Number(settings.seasonId) ? playoffProjections.weeks?.[week]?.[id]?.points : null;
+  return Number(p) > 0 ? Number(p) : null;
+};
+const weekMean = (id, week) => {
+  const roster = rosterPoints(id, week);
+  return roster == null ? formMean(id, week) : ROSTER_WEIGHT * roster + (1 - ROSTER_WEIGHT) * formMean(id, week);
+};
 const weekSd = week => weeklySd * BYES_AND_INJURIES_SD * (week >= 17 ? RESTING_STARTERS_SD : 1);
 const simulateScore = (id, week) => weekMean(id, week) + weekSd(week) * normal();
 
@@ -512,6 +525,13 @@ await writeFile("data/current/season-odds.json", JSON.stringify({
   weekTrail,
   lastWeekTrail,
   seasonPath,
+  // Playoff weeks by roster (Jim, 2026-12-09), for Path to the Title: per week, each team's best-lineup projection
+  // from ESPN's player projections and its top three starters ([name, points]). The sims use weekMean (blended).
+  rosterProjections: playoffProjections?.season === Number(settings.seasonId) ? {
+    updatedAt: playoffProjections.updatedAt,
+    weeks: Object.fromEntries(Object.entries(playoffProjections.weeks || {}).map(([w, teams]) => [w, Object.fromEntries(Object.entries(teams)
+      .map(([id, t]) => [id, { points: round(t.points), top: (t.starters || []).slice(0, 3).map(([n, , pts]) => [n, round(pts)]) }]))]))
+  } : null,
   // The model in small, for the field's dice (Jim, 2026-11-24): each press rolls one more remaining week in the browser.
   // Per team (in `ids` order): wins and points so far; each week's expected score; this week's live [mean, sd, floor].
   dice: {

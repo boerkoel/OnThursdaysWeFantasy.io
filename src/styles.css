@@ -1447,6 +1447,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wi-opt:hover{border-color:#4a533e}
 .wi-opt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wi-opt b{flex:0 0 auto;color:#b8c69b;font-variant-numeric:tabular-nums}
+.wi-opt i{flex:0 0 auto;color:#8b8e86;font-size:11px;font-style:normal;font-variant-numeric:tabular-nums}
 .wi-opt img{flex:0 0 auto;width:18px;height:18px;border-radius:50%;object-fit:cover}
 .wi-opt.picked{border-color:#e6c85c;background:#2a2514}
 .wi-opt.me span{color:#e6c85c;font-weight:800}
@@ -1499,3 +1500,13 @@ button.path-cell{cursor:pointer}button.path-cell:hover{border-color:#6b7460}butt
 .path-week{display:flex;justify-content:space-between;margin-top:10px;color:#8b8e86;font-size:10px;font-weight:800;letter-spacing:.06em}
 .path-roots p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding:6px 0;border-top:1px solid #242a20;color:#c7c9c1;font-size:13px}
 .path-roots p b{color:#f7f7f2}.path-roots p em{flex:0 0 auto;font-style:normal;font-variant-numeric:tabular-nums}
+/* Path to the Title (Jim, 2026-12-09) */
+.tp-round{max-width:560px;margin:14px 0 6px}
+.tp-me{display:flex;justify-content:space-between;margin:6px 0 2px;color:#c7c9c1;font-size:13px}.tp-me b{color:#e6c85c}.tp-me em{font-style:normal;font-weight:800;color:#f7f7f2;font-variant-numeric:tabular-nums}
+.tp-row{display:grid;grid-template-columns:minmax(0,1fr) 44px 40px 44px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #242a20;color:#c7c9c1;font-size:13px;font-variant-numeric:tabular-nums}
+.tp-row>span:not(:first-child){text-align:right}
+.tp-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f7f7f2}
+.tp-row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8b8e86;font-size:11px}
+.tp-row .good{color:#b8c69b;font-weight:800}.tp-row .bad{color:#e39a9a;font-weight:800}
+.tp-cols{border-top:0;padding-bottom:0;color:#8b8e86;font-size:10px;font-weight:800;letter-spacing:.06em}
+.tp-others{color:#8b8e86;font-size:12px}

@@ -8,7 +8,7 @@ const share = p => p <= 0 ? "–" : p >= 1 ? "100%" : p < 0.005 ? "<1%" : p > 0.
 const SLOT_LABEL = { seed1: "#1 · BYE", seed2: "#2 · BYE", seed3: "#3", seed4: "#4", seed5: "#5", seed6: "#6",
   semiA: "Lowest seed left", semiB: "Other QF winner", finalA: "#1's side", finalB: "#2's side", champion: "🏆 Champion" };
 
-function Slot({ k, odds, picks, onPick, name, logo, me }) {
+function Slot({ k, odds, picks, onPick, name, logo, me, proj }) {
   const picked = picks[k];
   const all = odds[k] || [];
   const list = picked != null ? all.filter(([j]) => j === picked) : all.slice(0, 3);
@@ -20,7 +20,7 @@ function Slot({ k, odds, picks, onPick, name, logo, me }) {
         <button key={j} type="button" className={"wi-opt" + (picked === j ? " picked" : "") + (j === me ? " me" : "")}
           style={picked === j ? undefined : { "--p": `${Math.round(p * 100)}%` }}
           title={picked === j ? "Tap to erase" : `Pencil in ${name(j)}`} onClick={() => onPick(k, j)}>
-          {logo(j) ? <img src={logo(j)} alt="" /> : null}<span>{name(j)}</span><b>{picked === j ? "✏️" : share(p)}</b>
+          {logo(j) ? <img src={logo(j)} alt="" /> : null}<span>{name(j)}</span>{proj(k, j) != null ? <i title="Projected score that week">{Math.round(proj(k, j))}</i> : null}<b>{picked === j ? "✏️" : share(p)}</b>
         </button>
       )) : <em>no season gets here</em>}
       {rest >= 0.005 ? <em>others {share(rest)}</em> : null}
@@ -63,13 +63,18 @@ export default function WhatIfBracket({ seasonOdds, logos = {}, myTeamId }) {
     }
     return next;
   });
-  const slot = k => <Slot k={k} odds={odds} picks={picks} onPick={onPick} name={name} logo={logo} me={me} />;
+  // Each team's projected score in the week it would play from that slot (Jim, 2026-12-09): final if played, live
+  // if under way, else the sims' projection (roster-based for playoff weeks).
+  const ROUND_OF = { seed3: 0, seed4: 0, seed5: 0, seed6: 0, seed1: 1, seed2: 1, semiA: 1, semiB: 1, finalA: 2, finalB: 2 };
+  const post = m.post;
+  const proj = (k, j) => { const r = ROUND_OF[k]; return r == null ? null : post.actual[r]?.[j] ?? post.live[r]?.[j]?.[0] ?? post.mean[r]?.[j] ?? null; };
+  const slot = k => <Slot k={k} odds={odds} picks={picks} onPick={onPick} name={name} logo={logo} me={me} proj={proj} />;
   const game = (a, b) => <div className="bracket-game wi-game">{slot(a)}{slot(b)}</div>;
   const n = keep.length;
 
   return (
     <div className="wi">
-      <Explain className="playoff-intro" lead={`${SIMS.toLocaleString()} simulated seasons, played to the final.`}>Each slot lists the teams most likely to land there. Tap a team to pencil it in: everything else updates to only the seasons where that happens. Tap it again to erase. The shaded bar is the chance.</Explain>
+      <Explain className="playoff-intro" lead={`${SIMS.toLocaleString()} simulated seasons, played to the final.`}>Each slot lists the teams most likely to land there, with each one's projected score that week. Tap a team to pencil it in: everything else updates to only the seasons where that happens. Tap it again to erase. The shaded bar is the chance.</Explain>
       {picked ? (
         <div className="wi-picks">
           {Object.entries(picks).map(([k, j]) => <button key={k} type="button" className="wi-chip" onClick={() => onPick(k, j)}>✏️ {name(j)} · {SLOT_LABEL[k]} ✕</button>)}
