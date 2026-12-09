@@ -116,13 +116,14 @@ function addWeek(table, weekGames, scoreByTeam) {
 
 const rng = seededRng([currentWeek, [...base.values()], scoreboard?.lastUpdated || null]);
 const normal = () => Math.sqrt(-2 * Math.log(Math.max(rng(), 1e-12))) * Math.cos(2 * Math.PI * rng());
-const counts = new Map(teamIds.map(id => [id, { playoffs: 0, bye: 0, top: 0, last: 0, seedSum: 0, seeds: teamIds.map(() => 0), pointsSum: 0, raffle: 0, title: 0, second: 0, third: 0, ultimateLoser: 0 }]));
+const counts = new Map(teamIds.map(id => [id, { playoffs: 0, bye: 0, top: 0, last: 0, seedSum: 0, seeds: teamIds.map(() => 0), pointsSum: 0, raffle: 0, title: 0, second: 0, third: 0, ultimateLoser: 0, losersCup: 0 }]));
 
 // Postseason, simulated in full each run. Championship: #3v#6 and #4v#5 in
 // week 15, then #1 plays the lowest remaining seed and #2 the other, final in
 // week 17. Ultimate Loser (lower score advances): non-playoff seeds 12..7 as
 // #1-#6, the lower-ranked week-15 loser #7 and the higher-ranked #8; 1v8, 2v7,
 // 3v6, 4v5 in week 16, reseeded semifinals in week 17, final in week 18.
+// Losers' Cup ($100, Jim 2026-12-09): the week-16 winners play the same way, higher score advancing.
 // Scores already played on ESPN are used as-is. Only for the league's shape:
 // 12 teams, 6 in the playoffs.
 const bracketFits = teamIds.length === 12 && playoffTeamCount === 6;
@@ -152,12 +153,18 @@ function simulatePostseason(seedOrder) {
   const ultimate = [...seedOrder.slice(6).reverse(), ...playoffLosers];
   const ultimateSeed = id => ultimate.indexOf(id) + 1;
   const ulWeek = qfWeek + 1;
-  const quarterfinals = [[0, 7], [1, 6], [2, 5], [3, 4]].map(([a, b]) => play(ultimate[a], ultimate[b], ulWeek, true)[0]);
-  const reseeded = quarterfinals.sort((a, b) => ultimateSeed(a) - ultimateSeed(b));
-  const [semi1] = play(reseeded[0], reseeded[3], ulWeek + 1, true);
-  const [semi2] = play(reseeded[1], reseeded[2], ulWeek + 1, true);
-  const [ultimateLoser] = play(semi1, semi2, ulWeek + 2, true);
-  return { champion, runnerUp, third, ultimateLoser };
+  const quarterfinals = [[0, 7], [1, 6], [2, 5], [3, 4]].map(([a, b]) => play(ultimate[a], ultimate[b], ulWeek, true));
+  // Ties go to the first team: the worse seed on the Ultimate Loser side, the better one on the Losers' Cup side.
+  const side = (teams, lowerAdvances) => {
+    const order = list => list.sort((a, b) => lowerAdvances ? ultimateSeed(a) - ultimateSeed(b) : ultimateSeed(b) - ultimateSeed(a));
+    const reseeded = order(teams);
+    const [semi1] = play(reseeded[0], reseeded[3], ulWeek + 1, lowerAdvances);
+    const [semi2] = play(reseeded[1], reseeded[2], ulWeek + 1, lowerAdvances);
+    return play(...order([semi1, semi2]), ulWeek + 2, lowerAdvances)[0];
+  };
+  const ultimateLoser = side(quarterfinals.map(q => q[0]), true);
+  const losersCup = side(quarterfinals.map(q => q[1]), false);
+  return { champion, runnerUp, third, ultimateLoser, losersCup };
 }
 
 // This week's matchups, for the League Wire's PLAYOFF SWING: each team's
@@ -222,11 +229,12 @@ for (let sim = 0; sim < SIMULATIONS; sim++) {
   const totalTickets = [...table.values()].reduce((a, r) => a + r.tickets, 0);
   if (totalTickets) for (const [id, row] of table) counts.get(id).raffle += row.tickets / totalTickets;
   if (bracketFits) {
-    const { champion, runnerUp, third, ultimateLoser } = simulatePostseason(order.map(([id]) => id));
+    const { champion, runnerUp, third, ultimateLoser, losersCup } = simulatePostseason(order.map(([id]) => id));
     counts.get(champion).title++;
     counts.get(runnerUp).second++;
     counts.get(third).third++;
     counts.get(ultimateLoser).ultimateLoser++;
+    counts.get(losersCup).losersCup++;
   }
 }
 
@@ -235,7 +243,7 @@ for (let sim = 0; sim < SIMULATIONS; sim++) {
 // view shows these odds; "Live" shows the ones above (projected finals).
 let standsCounts = null;
 if (liveWeek) {
-  standsCounts = new Map(teamIds.map(id => [id, { playoffs: 0, bye: 0, title: 0, ultimateLoser: 0, raffle: 0, seedSum: 0, pointsSum: 0 }]));
+  standsCounts = new Map(teamIds.map(id => [id, { playoffs: 0, bye: 0, title: 0, ultimateLoser: 0, losersCup: 0, raffle: 0, seedSum: 0, pointsSum: 0 }]));
   for (let sim = 0; sim < SIMULATIONS; sim++) {
     const table = new Map([...base].map(([id, row]) => [id, { ...row }]));
     for (const week of remainingWeeks) {
@@ -253,9 +261,10 @@ if (liveWeek) {
     const totalTickets = [...table.values()].reduce((a, r) => a + r.tickets, 0);
     if (totalTickets) for (const [id, row] of table) standsCounts.get(id).raffle += row.tickets / totalTickets;
     if (bracketFits) {
-      const { champion, ultimateLoser } = simulatePostseason(order.map(([id]) => id));
+      const { champion, ultimateLoser, losersCup } = simulatePostseason(order.map(([id]) => id));
       standsCounts.get(champion).title++;
       standsCounts.get(ultimateLoser).ultimateLoser++;
+      standsCounts.get(losersCup).losersCup++;
     }
   }
 }
@@ -289,6 +298,7 @@ const teams = teamIds.map(id => {
     secondOdds: bracketFits ? round(c.second / SIMULATIONS * 100) : null,
     thirdOdds: bracketFits ? round(c.third / SIMULATIONS * 100) : null,
     ultimateLoserOdds: bracketFits ? round(c.ultimateLoser / SIMULATIONS * 100) : null,
+    losersCupOdds: bracketFits ? round(c.losersCup / SIMULATIONS * 100) : null,
     raffleOdds: round(c.raffle / SIMULATIONS * 100)
   };
 }).sort((a, b) => b.playoffOdds - a.playoffOdds || a.averageSeed - b.averageSeed);
@@ -296,7 +306,7 @@ const teams = teamIds.map(id => {
 // Odds snapshots for the League Wire's STOCK REPORT: each team's odds at the
 // start of this week (carried through the week), and last week's start and
 // end (saved when the week rolls over).
-const snapshotOf = list => Object.fromEntries(list.map(t => [String(t.teamId), { playoffOdds: t.playoffOdds, titleOdds: t.titleOdds, ultimateLoserOdds: t.ultimateLoserOdds, byeOdds: t.byeOdds,
+const snapshotOf = list => Object.fromEntries(list.map(t => [String(t.teamId), { playoffOdds: t.playoffOdds, titleOdds: t.titleOdds, ultimateLoserOdds: t.ultimateLoserOdds, losersCupOdds: t.losersCupOdds, byeOdds: t.byeOdds,
   raffleOdds: t.raffleOdds, projectedPointsFor: t.projectedPointsFor, averageSeed: t.averageSeed }]));
 const previousOdds = await readFile("data/current/season-odds.json", "utf8").then(JSON.parse).catch(() => null);
 let weekStart, lastWeek = previousOdds?.lastWeek || null;
@@ -529,6 +539,7 @@ await writeFile("data/current/season-odds.json", JSON.stringify({
   asItStands: standsCounts ? Object.fromEntries([...standsCounts].map(([id, c]) => [String(id), {
     playoffOdds: settled("playoffs", id, odds(c.playoffs)), byeOdds: settled("bye", id, odds(c.bye)), averageSeed: round(c.seedSum / SIMULATIONS), projectedPointsFor: round(c.pointsSum / SIMULATIONS),
     titleOdds: bracketFits ? round(c.title / SIMULATIONS * 100) : null, ultimateLoserOdds: bracketFits ? round(c.ultimateLoser / SIMULATIONS * 100) : null,
+    losersCupOdds: bracketFits ? round(c.losersCup / SIMULATIONS * 100) : null,
     raffleOdds: round(c.raffle / SIMULATIONS * 100) }])) : null,
   // Playoff odds for both teams in each of this week's games, by who wins.
   matchupLeverage: thisWeekGames.map((g, i) => {
