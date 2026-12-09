@@ -14,7 +14,7 @@ The site for the fantasy league "On Thursdays We Watch Football": live matchups,
 - Match the surrounding code: comment density, naming, idiom. Comments often credit the request with a date, e.g. `(Jim, 2026-11-01)`.
 
 ## Leagues
-- Main league: ESPN 998599827. 12 teams, median scoring; 6-team playoffs seeded by record (head-to-head + median wins), total points as the tiebreaker, with reseeding. An 8-team "Ultimate Loser" bracket runs weeks 16–18.
+- Main league: ESPN 998599827. 12 teams, median scoring; 6-team playoffs seeded by record (head-to-head + median wins), total points as the tiebreaker, with reseeding. An 8-team losers' bracket runs weeks 16–18 in both directions: each Week 16 game sends its loser toward "Ultimate Loser" and its winner toward the "Losers' Cup" ($100); each side is reseeded, and ties go against the worse regular-season team.
 - Guillotine side league: ESPN 687798070 ("On Mondays Heads Will Roll", public). Powers the Death Watch tab; its week 1 chop was a dummy and is excluded.
 - History: `data/history/season-YYYY.json`; managers merged across accounts via `manager-aliases.json`. 2022–23 have no weekly lineups on ESPN (`sources-YYYY.json` marked `reliable: false`).
 
