@@ -158,7 +158,7 @@
     }
   ],
   "ultimateLoser": {
-    "format": "3-week single elimination",
+    "format": "3-week split bracket (Ultimate Loser + Losers' Cup)",
     "advancementRule": "LOWER_SCORE_ADVANCES",
     "currentWeek": 14,
     "status": "PROJECTED",
@@ -267,6 +267,13 @@
         "awayTeam": "Claremont In Yo Stace!"
       }
     ],
-    "note": "Six regular-season non-playoff teams enter as seeds 1-6; the lower-ranked Week 15 playoff loser enters as seed 7 and the higher-ranked Week 15 playoff loser enters as seed 8. The lower-scoring team advances each round, and the remaining teams are reseeded highest-vs-lowest before the next round."
+    "losersCup": {
+      "prize": 100,
+      "advancementRule": "HIGHER_SCORE_ADVANCES",
+      "schedule": [],
+      "champion": null
+    },
+    "ultimateLoserTeam": null,
+    "note": "Six regular-season non-playoff teams enter as seeds 1-6; the lower-ranked Week 15 playoff loser enters as seed 7 and the higher-ranked Week 15 playoff loser enters as seed 8. Every Week 16 game splits the field: the lower score heads for the Ultimate Loser, the higher score for the Losers' Cup ($100). Each side is reseeded highest-vs-lowest before the next round."
   }
 }
