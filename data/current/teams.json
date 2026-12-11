@@ -868,13 +868,18 @@
             "playerId": 3124679,
             "player": "Jason Sanders",
             "position": "K",
-            "boost": 43,
+            "boost": 47,
             "h2hWinsAdded": 1,
             "medianWinsAdded": 2,
             "weeks": [
               {
                 "week": 1,
                 "points": 14,
+                "gain": 4
+              },
+              {
+                "week": 4,
+                "points": 6,
                 "gain": 4
               },
               {
@@ -1364,16 +1369,7 @@
               "h2hWinsAdded": 0,
               "medianWinsAdded": 0,
               "winsAdded": 0,
-              "mutualTrade": {
-                "playerId": 14880,
-                "player": "Kirk Cousins",
-                "position": "QB",
-                "startRate": 0,
-                "boost": 19.14,
-                "h2hWinsAdded": 0,
-                "medianWinsAdded": 0,
-                "winsAdded": 0
-              },
+              "mutualTrade": null,
               "otherNeeds": [],
               "needsMatch": []
             },
@@ -1390,7 +1386,16 @@
               "h2hWinsAdded": 0,
               "medianWinsAdded": 1,
               "winsAdded": 1,
-              "mutualTrade": null,
+              "mutualTrade": {
+                "playerId": 4568490,
+                "player": "RJ Harvey",
+                "position": "RB",
+                "startRate": 7.69,
+                "boost": 20.6,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 0,
+                "winsAdded": 0
+              },
               "otherNeeds": [],
               "needsMatch": []
             },
@@ -1408,14 +1413,14 @@
               "medianWinsAdded": 0,
               "winsAdded": 0,
               "mutualTrade": {
-                "playerId": 14880,
-                "player": "Kirk Cousins",
+                "playerId": 4426348,
+                "player": "Jayden Daniels",
                 "position": "QB",
-                "startRate": 0,
-                "boost": 11.24,
-                "h2hWinsAdded": 0,
+                "startRate": 61.54,
+                "boost": 9.96,
+                "h2hWinsAdded": 1,
                 "medianWinsAdded": 1,
-                "winsAdded": 1
+                "winsAdded": 2
               },
               "otherNeeds": [],
               "needsMatch": []
@@ -1503,84 +1508,39 @@
               "lineup": "projected"
             },
             "perspective": "B"
-          },
-          {
-            "kind": "2-for-2",
-            "otherTeamId": 9,
-            "otherTeam": "The Mahomies",
-            "givePlayerId": "4360689+4568490",
-            "givePlayer": "Tyler Shough + RJ Harvey",
-            "givePosition": "QB/RB",
-            "giveRosRank": "305 + #145",
-            "givePlayers": [
-              "Tyler Shough",
-              "RJ Harvey"
-            ],
-            "givePlayerIds": [
-              4360689,
-              4568490
-            ],
-            "getPlayerIds": [
-              2576336,
-              4879194
-            ],
-            "getPlayerId": "2576336+4879194",
-            "getPlayer": "Ameer Abdullah + Josh Cameron",
-            "getPosition": "RB/WR",
-            "getRosRank": "314 + #144",
-            "getPlayers": [
-              "Ameer Abdullah",
-              "Josh Cameron"
-            ],
-            "yourBoost": 6.2,
-            "yourH2hWinsAdded": 0,
-            "yourMedianWinsAdded": 0,
-            "yourWinsAdded": 0,
-            "theirBoost": 8.7,
-            "theirH2hWinsAdded": 0,
-            "theirMedianWinsAdded": 0,
-            "theirWinsAdded": 0,
-            "weeksEvaluated": 1,
-            "fromWeek": 13,
-            "basis": {
-              "window": "season",
-              "lineup": "optimal"
-            },
-            "perspective": "A"
           }
         ],
         "longTermRegrets": [
           {
-            "playerId": 14880,
-            "player": "Kirk Cousins",
-            "position": "QB",
-            "startedWeeks": 0,
-            "rosteredWeeks": 6,
+            "playerId": 4568490,
+            "player": "RJ Harvey",
+            "position": "RB",
+            "startedWeeks": 1,
+            "rosteredWeeks": 13,
             "weeks": [
-              8,
-              10,
-              12,
-              13
+              1,
+              3,
+              4,
+              6
             ],
-            "points": 43.02,
+            "points": 27.5,
             "h2hWins": 1,
-            "medianWins": 1,
-            "winsAdded": 2
+            "medianWins": 2,
+            "winsAdded": 3
           },
           {
-            "playerId": 4360689,
-            "player": "Tyler Shough",
-            "position": "QB",
-            "startedWeeks": 5,
-            "rosteredWeeks": 11,
+            "playerId": 4362619,
+            "player": "Chris Rodriguez Jr.",
+            "position": "RB",
+            "startedWeeks": 1,
+            "rosteredWeeks": 2,
             "weeks": [
-              6,
               12
             ],
-            "points": 11.08,
+            "points": 8,
             "h2hWins": 0,
-            "medianWins": 2,
-            "winsAdded": 2
+            "medianWins": 1,
+            "winsAdded": 1
           }
         ],
         "recentLineups": [
@@ -5198,80 +5158,6 @@
           "partners": [],
           "targets": [
             {
-              "playerId": 4360689,
-              "player": "Tyler Shough",
-              "position": "QB",
-              "startRate": 45.45,
-              "rosteredWeeks": 11,
-              "startedWeeks": 5,
-              "boost": 19.46,
-              "teamId": 2,
-              "team": "TDsMaGee",
-              "h2hWinsAdded": 2,
-              "medianWinsAdded": 1,
-              "winsAdded": 3,
-              "mutualTrade": {
-                "playerId": 4696981,
-                "player": "Cam Skattebo",
-                "position": "RB",
-                "startRate": 61.54,
-                "boost": 35.3,
-                "h2hWinsAdded": 0,
-                "medianWinsAdded": 2,
-                "winsAdded": 2
-              },
-              "otherNeeds": [
-                {
-                  "position": "TE",
-                  "percent": -72.5
-                },
-                {
-                  "position": "K",
-                  "percent": -19.12
-                }
-              ],
-              "needsMatch": [
-                "K"
-              ]
-            },
-            {
-              "playerId": 14880,
-              "player": "Kirk Cousins",
-              "position": "QB",
-              "startRate": 0,
-              "rosteredWeeks": 6,
-              "startedWeeks": 0,
-              "boost": 7.32,
-              "teamId": 2,
-              "team": "TDsMaGee",
-              "h2hWinsAdded": 1,
-              "medianWinsAdded": 0,
-              "winsAdded": 1,
-              "mutualTrade": {
-                "playerId": 4696981,
-                "player": "Cam Skattebo",
-                "position": "RB",
-                "startRate": 61.54,
-                "boost": 35.3,
-                "h2hWinsAdded": 0,
-                "medianWinsAdded": 2,
-                "winsAdded": 2
-              },
-              "otherNeeds": [
-                {
-                  "position": "TE",
-                  "percent": -72.5
-                },
-                {
-                  "position": "K",
-                  "percent": -19.12
-                }
-              ],
-              "needsMatch": [
-                "K"
-              ]
-            },
-            {
               "playerId": 15818,
               "player": "Keenan Allen",
               "position": "WR",
@@ -5293,6 +5179,63 @@
                 "h2hWinsAdded": 1,
                 "medianWinsAdded": 1,
                 "winsAdded": 2
+              },
+              "otherNeeds": [],
+              "needsMatch": []
+            },
+            {
+              "playerId": 4832800,
+              "player": "Denzel Boston",
+              "position": "WR",
+              "startRate": 23.08,
+              "rosteredWeeks": 13,
+              "startedWeeks": 3,
+              "boost": 39.6,
+              "teamId": 3,
+              "team": "Kyle Tucker",
+              "h2hWinsAdded": 1,
+              "medianWinsAdded": 0,
+              "winsAdded": 1,
+              "mutualTrade": {
+                "playerId": 4696981,
+                "player": "Cam Skattebo",
+                "position": "RB",
+                "startRate": 61.54,
+                "boost": 37.4,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 0,
+                "winsAdded": 0
+              },
+              "otherNeeds": [
+                {
+                  "position": "TE",
+                  "percent": -18.82
+                }
+              ],
+              "needsMatch": []
+            },
+            {
+              "playerId": 4361741,
+              "player": "Brock Purdy",
+              "position": "QB",
+              "startRate": 30.77,
+              "rosteredWeeks": 13,
+              "startedWeeks": 4,
+              "boost": 34.98,
+              "teamId": 10,
+              "team": "Gibb it to Me Baby",
+              "h2hWinsAdded": 2,
+              "medianWinsAdded": 0,
+              "winsAdded": 2,
+              "mutualTrade": {
+                "playerId": 4696981,
+                "player": "Cam Skattebo",
+                "position": "RB",
+                "startRate": 61.54,
+                "boost": 33.4,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 0,
+                "winsAdded": 0
               },
               "otherNeeds": [],
               "needsMatch": []
@@ -6201,6 +6144,43 @@
               ]
             },
             {
+              "playerId": 4568490,
+              "player": "RJ Harvey",
+              "position": "RB",
+              "startRate": 7.69,
+              "rosteredWeeks": 13,
+              "startedWeeks": 1,
+              "boost": 27,
+              "teamId": 2,
+              "team": "TDsMaGee",
+              "h2hWinsAdded": 0,
+              "medianWinsAdded": 0,
+              "winsAdded": 0,
+              "mutualTrade": {
+                "playerId": 15818,
+                "player": "Keenan Allen",
+                "position": "WR",
+                "startRate": 16.67,
+                "boost": 40.82,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 0,
+                "winsAdded": 0
+              },
+              "otherNeeds": [
+                {
+                  "position": "TE",
+                  "percent": -72.5
+                },
+                {
+                  "position": "K",
+                  "percent": -19.12
+                }
+              ],
+              "needsMatch": [
+                "TE"
+              ]
+            },
+            {
               "playerId": 4430539,
               "player": "Brenton Strange",
               "position": "TE",
@@ -6235,43 +6215,6 @@
                 {
                   "position": "TE",
                   "percent": -16.26
-                }
-              ],
-              "needsMatch": [
-                "TE"
-              ]
-            },
-            {
-              "playerId": 4429059,
-              "player": "Woody Marks",
-              "position": "RB",
-              "startRate": 30.77,
-              "rosteredWeeks": 13,
-              "startedWeeks": 4,
-              "boost": 21.7,
-              "teamId": 12,
-              "team": "Beautiful Dark Twisted Fantasy",
-              "h2hWinsAdded": 0,
-              "medianWinsAdded": 0,
-              "winsAdded": 0,
-              "mutualTrade": {
-                "playerId": 15818,
-                "player": "Keenan Allen",
-                "position": "WR",
-                "startRate": 16.67,
-                "boost": 46.4,
-                "h2hWinsAdded": 0,
-                "medianWinsAdded": 1,
-                "winsAdded": 1
-              },
-              "otherNeeds": [
-                {
-                  "position": "WR",
-                  "percent": -30.31
-                },
-                {
-                  "position": "TE",
-                  "percent": -17.25
                 }
               ],
               "needsMatch": [
@@ -8191,18 +8134,18 @@
               ]
             },
             {
-              "playerId": 4360689,
-              "player": "Tyler Shough",
-              "position": "QB",
-              "startRate": 45.45,
-              "rosteredWeeks": 11,
-              "startedWeeks": 5,
-              "boost": 22.54,
+              "playerId": 4568490,
+              "player": "RJ Harvey",
+              "position": "RB",
+              "startRate": 7.69,
+              "rosteredWeeks": 13,
+              "startedWeeks": 1,
+              "boost": 20.5,
               "teamId": 2,
               "team": "TDsMaGee",
               "h2hWinsAdded": 0,
-              "medianWinsAdded": 1,
-              "winsAdded": 1,
+              "medianWinsAdded": 0,
+              "winsAdded": 0,
               "mutualTrade": null,
               "otherNeeds": [
                 {
@@ -10048,15 +9991,15 @@
               ]
             },
             {
-              "playerId": 4608686,
-              "player": "Kyle Monangai",
+              "playerId": 4568490,
+              "player": "RJ Harvey",
               "position": "RB",
-              "startRate": 30.77,
+              "startRate": 7.69,
               "rosteredWeeks": 13,
-              "startedWeeks": 4,
-              "boost": 20,
-              "teamId": 8,
-              "team": "Mr. Action Jackson",
+              "startedWeeks": 1,
+              "boost": 21.6,
+              "teamId": 2,
+              "team": "TDsMaGee",
               "h2hWinsAdded": 0,
               "medianWinsAdded": 0,
               "winsAdded": 0,
@@ -10065,23 +10008,23 @@
                 "player": "Trevor Lawrence",
                 "position": "QB",
                 "startRate": 61.54,
-                "boost": 52.96,
-                "h2hWinsAdded": 1,
-                "medianWinsAdded": 1,
-                "winsAdded": 2
+                "boost": 8.4,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 0,
+                "winsAdded": 0
               },
               "otherNeeds": [
                 {
-                  "position": "DST",
-                  "percent": -21.99
+                  "position": "TE",
+                  "percent": -72.5
                 },
                 {
-                  "position": "QB",
-                  "percent": -20.29
+                  "position": "K",
+                  "percent": -19.12
                 }
               ],
               "needsMatch": [
-                "DST"
+                "TE"
               ]
             }
           ]
