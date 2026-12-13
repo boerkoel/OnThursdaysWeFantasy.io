@@ -1,13 +1,13 @@
 {
  "source": "FantasyPros Are They Playing?",
  "url": "https://www.fantasypros.com/nfl/myplaybook/are-they-playing.php",
- "fetchedAt": "2026-12-12T23:59:57.071Z",
+ "fetchedAt": "2026-12-13T23:44:05.419Z",
  "players": [
   {
    "name": "Jahmyr Gibbs",
    "team": "DET",
    "position": "RB",
-   "status": "Q",
+   "status": "O",
    "chance": 0.60364,
    "practices": [
     "DNP",
@@ -103,7 +103,7 @@
    "name": "D'Andre Swift",
    "team": "CHI",
    "position": "RB",
-   "status": "Q",
+   "status": "O",
    "chance": 0.88806,
    "practices": [
     "Limit",
@@ -212,7 +212,7 @@
    "team": "SF",
    "position": "WR",
    "status": "Q",
-   "chance": 0.83442,
+   "chance": 0.95,
    "practices": [
     "DNP",
     "DNP",
@@ -224,7 +224,7 @@
    "team": "GB",
    "position": "RB",
    "status": "Q",
-   "chance": 0.83646,
+   "chance": 0.95,
    "practices": [
     "Limit",
     "Limit",
@@ -319,7 +319,7 @@
    "name": "Ollie Gordon II",
    "team": "MIA",
    "position": "RB",
-   "status": "D",
+   "status": "O",
    "chance": 0.01,
    "practices": [
     "DNP",
@@ -440,7 +440,7 @@
    "team": "SF",
    "position": "WR",
    "status": "Q",
-   "chance": 0.73813,
+   "chance": 0.95,
    "practices": [
     "DNP",
     "Limit",
@@ -500,7 +500,7 @@
    "team": "HOU",
    "position": "WR",
    "status": "Q",
-   "chance": 0.78485,
+   "chance": 0.95,
    "practices": [
     "DNP",
     "Limit",
@@ -583,7 +583,7 @@
    "name": "Tre' Harris",
    "team": "LAC",
    "position": "WR",
-   "status": "Q",
+   "status": "O",
    "chance": 0.42777,
    "practices": [
     "DNP",
@@ -596,7 +596,7 @@
    "team": "ATL",
    "position": "TE",
    "status": "Q",
-   "chance": 0.78964,
+   "chance": 0.95,
    "practices": [
     "Limit",
     "DNP",
@@ -607,7 +607,7 @@
    "name": "Darren Waller",
    "team": "CAR",
    "position": "TE",
-   "status": "Q",
+   "status": "O",
    "chance": 0.59981,
    "practices": [
     "DNP",
@@ -727,7 +727,7 @@
    "name": "Chris Godwin Jr.",
    "team": "TB",
    "position": "WR",
-   "status": "Q",
+   "status": "O",
    "chance": 0.97393,
    "practices": [
     "DNP",
@@ -763,7 +763,7 @@
    "name": "Rashod Bateman",
    "team": "BAL",
    "position": "WR",
-   "status": "D",
+   "status": "O",
    "chance": 0.02314,
    "practices": [
     "DNP",
@@ -956,7 +956,7 @@
    "team": "ATL",
    "position": "WR",
    "status": "",
-   "chance": 0.64452,
+   "chance": 1,
    "practices": [
     "Limit",
     "Limit",
@@ -967,7 +967,7 @@
    "name": "Malik Willis",
    "team": "MIA",
    "position": "QB",
-   "status": "Q",
+   "status": "O",
    "chance": 0,
    "practices": [
     "Limit",
@@ -1032,7 +1032,7 @@
    "practices": [
     "--",
     "--",
-    null
+    "--"
    ]
   },
   {
@@ -1052,11 +1052,23 @@
    "team": "DET",
    "position": "RB",
    "status": "Q",
-   "chance": 0.33689,
+   "chance": 0.95,
    "practices": [
     "Full",
     "Full",
     "Full"
+   ]
+  },
+  {
+   "name": "Bryce Lance",
+   "team": "NO",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
    ]
   },
   {
@@ -1072,11 +1084,23 @@
    ]
   },
   {
+   "name": "Adam Randall",
+   "team": "BAL",
+   "position": "RB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Zachariah Branch",
    "team": "ATL",
    "position": "WR",
    "status": "",
-   "chance": 0.91539,
+   "chance": 1,
    "practices": [
     "Limit",
     "Limit",
@@ -1168,15 +1192,51 @@
    ]
   },
   {
-   "name": "DeAndre Carter",
-   "team": "DET",
-   "position": "WR",
-   "status": "Q",
+   "name": "Jaleel McLaughlin",
+   "team": "LAC",
+   "position": "RB",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
     null,
     null
+   ]
+  },
+  {
+   "name": "Case Keenum",
+   "team": "CHI",
+   "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Brandin Cooks",
+   "team": "SF",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "DeAndre Carter",
+   "team": "DET",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    "--",
+    "--",
+    "--"
    ]
   },
   {
@@ -1240,10 +1300,34 @@
    ]
   },
   {
+   "name": "Tim Patrick",
+   "team": "NYJ",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Mo Alie-Cox",
    "team": "IND",
    "position": "TE",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Nick Mullens",
+   "team": "SEA",
+   "position": "QB",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -1324,6 +1408,18 @@
    ]
   },
   {
+   "name": "Easton Stick",
+   "team": "TB",
+   "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Terry McLaurin",
    "team": "WAS",
    "position": "WR",
@@ -1340,6 +1436,18 @@
    "team": "MIN",
    "position": "TE",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Jake Browning",
+   "team": "LAC",
+   "position": "QB",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -1444,6 +1552,18 @@
    ]
   },
   {
+   "name": "Shane Buechele",
+   "team": "IND",
+   "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Trey Sermon",
    "team": "ATL",
    "position": "RB",
@@ -1460,6 +1580,18 @@
    "team": "NO",
    "position": "RB",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Sam Ehlinger",
+   "team": "DEN",
+   "position": "QB",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -1531,7 +1663,7 @@
    "name": "Brevin Jordan",
    "team": "HOU",
    "position": "TE",
-   "status": "",
+   "status": "O",
    "chance": 1,
    "practices": [
     "Full",
@@ -1636,6 +1768,18 @@
    ]
   },
   {
+   "name": "Garrett Nussmeier",
+   "team": "KC",
+   "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Elijah Arroyo",
    "team": "SEA",
    "position": "TE",
@@ -1687,7 +1831,7 @@
    "name": "Theo Johnson",
    "team": "NYG",
    "position": "TE",
-   "status": "",
+   "status": "O",
    "chance": null,
    "practices": [
     "--",
@@ -1712,6 +1856,18 @@
    "team": "MIA",
    "position": "RB",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Haynes King",
+   "team": "CAR",
+   "position": "QB",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -1816,6 +1972,18 @@
    ]
   },
   {
+   "name": "Jelani Woods",
+   "team": "NYJ",
+   "position": "TE",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Erick All Jr.",
    "team": "CIN",
    "position": "TE",
@@ -1897,6 +2065,30 @@
     "Full",
     "Full",
     "Full"
+   ]
+  },
+  {
+   "name": "Mitch Tinsley",
+   "team": "CIN",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Isaiah Bond",
+   "team": "CLE",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
    ]
   },
   {
@@ -1984,6 +2176,18 @@
    ]
   },
   {
+   "name": "Jacob Cowing",
+   "team": "SF",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Johnny Wilson",
    "team": "PHI",
    "position": "WR",
@@ -2024,6 +2228,18 @@
    "team": "SEA",
    "position": "WR",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Ty Simpson",
+   "team": "LAR",
+   "position": "QB",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -2132,6 +2348,18 @@
    "team": "DAL",
    "position": "TE",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Malik Benson",
+   "team": "LV",
+   "position": "WR",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -2320,10 +2548,34 @@
    ]
   },
   {
+   "name": "Kurtis Rourke",
+   "team": "SF",
+   "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Brashard Smith",
    "team": "KC",
    "position": "RB",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Dont'e Thornton Jr.",
+   "team": "LV",
+   "position": "WR",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -2380,10 +2632,34 @@
    ]
   },
   {
+   "name": "Carter Runyon",
+   "team": "LV",
+   "position": "TE",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Robbie Ouzts",
    "team": "SEA",
    "position": "TE",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Josh Kelly",
+   "team": "HOU",
+   "position": "WR",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -2407,6 +2683,18 @@
    "name": "Max Brosmer",
    "team": "MIN",
    "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Brennan Presley",
+   "team": "LAR",
+   "position": "WR",
    "status": "O",
    "chance": null,
    "practices": [
@@ -2452,6 +2740,30 @@
    ]
   },
   {
+   "name": "Taylen Green",
+   "team": "CLE",
+   "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Athan Kaliakmanis",
+   "team": "WAS",
+   "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Dean Connors",
    "team": "LAR",
    "position": "RB",
@@ -2485,6 +2797,18 @@
     "--",
     "--",
     "--"
+   ]
+  },
+  {
+   "name": "Dillon Bell",
+   "team": "CLE",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
    ]
   },
   {
@@ -2536,10 +2860,46 @@
    ]
   },
   {
+   "name": "Dallen Bentley",
+   "team": "DEN",
+   "position": "TE",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Robert Henry Jr.",
+   "team": "WAS",
+   "position": "RB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Jeff Caldwell",
    "team": "KC",
    "position": "WR",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Jack Strand",
+   "team": "ATL",
+   "position": "QB",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
