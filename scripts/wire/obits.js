@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { clockNow, fit, guillotineData, money, nflGames, pickLine } from "./context.js";
+import { clockNow, currentWeek, fit, guillotineData, money, nflGames, pickLine } from "./context.js";
 
 // League Wire: FRESH OBITUARY. Once this week's chopped team has its
 // handwritten obituary in content/obituaries.md, the wire says so from the
@@ -13,7 +13,8 @@ const etDay = ms => new Date(ms).toLocaleDateString("en-US", { weekday: "short",
 export async function addObituaryStory(add) {
   const past = guillotineData?.chopped || [];
   const teams = guillotineData?.teams || [];
-  const locked = teams.find(t => t.chopProbability >= 100 && !past.some(c => c.teamId === t.teamId));
+  // Only while it's this week's chop: the last one of the season is never recorded as chopped, so it stayed "locked".
+  const locked = Number(guillotineData?.week) === currentWeek && teams.find(t => t.chopProbability >= 100 && !past.some(c => c.teamId === t.teamId));
   const now = clockNow();
   let chop;
   if (locked) {

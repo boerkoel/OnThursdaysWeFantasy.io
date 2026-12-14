@@ -1,4 +1,5 @@
 import { round } from "../lib/simulation.js";
+import { clinchableIds } from "./clinch-math.js";
 import { currentScores, currentWeek, fit, name, pct, pickLine, possessive, seasonOddsData, standingsData } from "./context.js";
 
 // League Wire: playoff odds movers.
@@ -104,43 +105,10 @@ export const LOCK = 99.5;
 // locked" there is 99.4%+. And a clinch story needs the game to matter (Jim, 2026-11-18: "100% with a win, 100% with
 // a loss" isn't a story): the win has to be worth 5+ points of those odds.
 const SETTLED = 99.4, MATTERS = 5;
-// Exact clinches (Jim, 2026-11-18: "the actual lock is worth a story"): from the standings and the weeks left (2
-// wins a week: head-to-head and the median), a team has clinched a spot when fewer teams than the spot allows can
-// still reach its win total. Worst case: every other team wins out (head-to-head games between them, and its own
-// win over them, ignored), and a tie counts against it (points for would break it), so "clinched" is always true.
-// Returns [{ id, what, k }]: k = 0 clinched, else wins this week that would clinch it (1 or 2).
-export function clinchMath() {
-  const rows = standingsData?.standings || [], left = (seasonOddsData?.remainingWeeks || []).length;
-  if (!rows.length || !left || Number(seasonOddsData?.week) !== currentWeek) return [];
-  const wins = new Map(rows.map(t => [t.id, Number(t.wins) || 0]));
-  const spots = [["#1 seed", 1], ["bye", 2], ["playoff spot", Number(seasonOddsData.playoffTeamCount) || 6]];
-  const out = [];
-  for (const t of rows) {
-    const threats = k => rows.filter(o => o.id !== t.id && wins.get(o.id) + 2 * left >= wins.get(t.id) + k).length;
-    for (const [what, n] of spots) {
-      const k = [0, 1, 2].find(k => threats(k) < n);
-      if (k != null) { out.push({ id: t.id, what, k }); break; }   // the best spot it has or can get this week
-    }
-  }
-  return out;
-}
-
 export function addClinchStory(add) {
-  if (Number(seasonOddsData?.week) !== currentWeek) return;
-  const opponent = id => { const s = currentScores.find(x => x.teamId === Number(id)); return s?.opponent || null; };
-  const label = what => what === "#1 seed" ? "the #1 seed and a bye" : what === "bye" ? "a first-round bye" : "a playoff spot";
-  const mathStories = [];
-  for (const c of clinchMath()) {
-    if (c.k === 0) mathStories.push({ score: c.what === "playoff spot" ? 85 : 87, text: `✅ CLINCHED: ${name(c.id)} has locked up ${label(c.what)}.` });
-    else {
-      const opp = opponent(c.id);
-      const how = c.k === 2 ? `by winning both this week (${opp ? `the matchup with ${opp}` : "the matchup"} and the median)` : `with one more win this week (${opp ? `over ${opp}` : "the matchup"} or the median)`;
-      mathStories.push({ score: 88, text: `🔒 CLINCH WATCH: ${name(c.id)} clinches ${label(c.what)} ${how}.` });
-    }
-  }
-  // An exact clinch beats the simulation's "can lock up": the two best go out, the sim's only for others.
-  const mathIds = new Set(clinchMath().map(c => c.id));
-  mathStories.sort((a, b) => b.score - a.score).slice(0, 2).forEach(x => add("CLINCH WATCH", x.text, x.score));
+  if (Number(seasonOddsData?.week) !== currentWeek || !seasonOddsData.remainingWeeks?.length) return;   // seeds are set in the playoffs
+  // Exact clinches (clinched, or can be this week) are told by clinch-math.js; the simulation's are for the others.
+  const mathIds = clinchableIds(), topIds = clinchableIds(1);
   const teams = new Map((seasonOddsData.teams || []).map(t => [t.teamId, t]));
   const open = id => { const s = currentScores.find(x => x.teamId === Number(id)); const p = Number(s?.winProbability); return !s || (p > 1 && p < 99); };
   const out = [];
@@ -168,7 +136,7 @@ export function addClinchStory(add) {
     }
   }
   for (const t of teams.values()) {
-    if (t.topSeedOdds >= SETTLED) out.push({ score: 70, text: `🔒 CLINCH WATCH: ${name(t.teamId)} has all but locked up the #1 seed (${pct(t.topSeedOdds)}).` });
+    if (t.topSeedOdds >= SETTLED && !topIds.has(t.teamId)) out.push({ score: 70, text: `🔒 CLINCH WATCH: ${name(t.teamId)} has all but locked up the #1 seed (${pct(t.topSeedOdds)}).` });
     if (t.lastSeedOdds >= SETTLED) out.push({ score: 68, text: `🪦 CLINCH WATCH: ${name(t.teamId)} is all but locked into last place (${pct(t.lastSeedOdds)}).` });
   }
   out.sort((a, b) => b.score - a.score).slice(0, 2).forEach(x => add("CLINCH WATCH", x.text, x.score));
