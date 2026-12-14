@@ -21,8 +21,8 @@ export function addMustWatchStory(add) {
   const head = live ? `🔥 MUST-WATCH NOW: ${game} (${r.away.score}-${r.home.score}, ${r.g.detail})` : `🔥 MUST-WATCH: ${game}, ${when(r.g.kickoff)}`;
   const [a, b] = r.reasons;
   add("MUST-WATCH", fit(
-    `${head}. ${[a, b].filter(Boolean).join(". ")}.`,
-    `${head}. ${a || ""}${a ? "." : ""}`,
+    [head, a, b].filter(Boolean).join(". ") + ".",
+    [head, a].filter(Boolean).join(". ") + ".",
     `${head}: drama ${r.drama}/100.`
   ), live ? Math.min(90, 70 + r.drama - LIVE_MIN) : 72);
 }
