@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T22:11:13.495Z",
+  "updatedAt": "2026-12-15T05:07:51.897Z",
   "throughWeek": 13,
   "weights": {
     "season": "scoring 35%, start/sit 20%, draft 15%, waivers 15%, record 15% (trades shown, not weighted)",
@@ -57,8 +57,8 @@
         "trades": {
           "grade": "C+",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +2 wins (a contender: little need to deal)",
-          "missedWins": 2,
+          "label": "no trades, but passed up a swap worth +1 win (a contender: little need to deal)",
+          "missedWins": 1,
           "need": 0
         },
         "record": {
@@ -542,7 +542,7 @@
       "teamId": 3,
       "team": "Kyle Tucker",
       "grade": "B+",
-      "score": 73.4,
+      "score": 72,
       "parts": {
         "scoring": {
           "grade": "B+",
@@ -571,7 +571,7 @@
           ]
         },
         "waivers": {
-          "grade": "B-",
+          "grade": "C+",
           "value": 21.57,
           "label": "pts / week started from pickups",
           "top": [
@@ -899,6 +899,190 @@
       ]
     },
     {
+      "teamId": 9,
+      "team": "The Mahomies",
+      "grade": "C+",
+      "score": 46.8,
+      "parts": {
+        "scoring": {
+          "grade": "B-",
+          "value": 124.69,
+          "label": "pts / week"
+        },
+        "startSit": {
+          "grade": "C-",
+          "value": 89.9,
+          "label": "% of the best lineup",
+          "pointsLeft": 181.5
+        },
+        "draft": {
+          "grade": "C+",
+          "value": 102.87,
+          "label": "pts / week started from draft picks",
+          "top": [
+            {
+              "player": "Ja'Marr Chase",
+              "points": 257.6
+            },
+            {
+              "player": "Patrick Mahomes",
+              "points": 241.64
+            }
+          ]
+        },
+        "waivers": {
+          "grade": "B-",
+          "value": 22.21,
+          "label": "pts / week started from pickups",
+          "top": [
+            {
+              "player": "Chris Boswell",
+              "points": 66
+            },
+            {
+              "player": "Devaughn Vele",
+              "points": 30.5
+            }
+          ]
+        },
+        "trades": {
+          "grade": "B+",
+          "value": 0.99,
+          "label": "pts / week started from trade acquisitions",
+          "top": [
+            {
+              "player": "Omar Cooper Jr.",
+              "points": 13.8
+            }
+          ]
+        },
+        "record": {
+          "grade": "C-",
+          "value": "12-14"
+        }
+      },
+      "luck": -1.45,
+      "weekly": [
+        {
+          "week": 1,
+          "grade": "D",
+          "score": 18,
+          "points": 103.86,
+          "efficiency": 83.31,
+          "pointsLeft": 20.8,
+          "lostToMistake": true
+        },
+        {
+          "week": 2,
+          "grade": "B",
+          "score": 63.6,
+          "points": 134.38,
+          "efficiency": 96.62,
+          "pointsLeft": 4.7,
+          "lostToMistake": false
+        },
+        {
+          "week": 3,
+          "grade": "B",
+          "score": 63.6,
+          "points": 139.84,
+          "efficiency": 91.61,
+          "pointsLeft": 12.8,
+          "lostToMistake": false
+        },
+        {
+          "week": 4,
+          "grade": "D-",
+          "score": 10.9,
+          "points": 106.1,
+          "efficiency": 69.08,
+          "pointsLeft": 47.5,
+          "lostToMistake": true
+        },
+        {
+          "week": 5,
+          "grade": "C+",
+          "score": 50.9,
+          "points": 126.68,
+          "efficiency": 94.83,
+          "pointsLeft": 6.9,
+          "lostToMistake": false
+        },
+        {
+          "week": 6,
+          "grade": "B",
+          "score": 67.3,
+          "points": 119.38,
+          "efficiency": 98.11,
+          "pointsLeft": 2.3,
+          "lostToMistake": false
+        },
+        {
+          "week": 7,
+          "grade": "C-",
+          "score": 36.4,
+          "points": 105.8,
+          "efficiency": 92.64,
+          "pointsLeft": 8.4,
+          "lostToMistake": false
+        },
+        {
+          "week": 8,
+          "grade": "C-",
+          "score": 36.4,
+          "points": 122.54,
+          "efficiency": 86.52,
+          "pointsLeft": 19.1,
+          "lostToMistake": true
+        },
+        {
+          "week": 9,
+          "grade": "A",
+          "score": 90.9,
+          "points": 160.38,
+          "efficiency": 100,
+          "pointsLeft": 0,
+          "lostToMistake": false
+        },
+        {
+          "week": 10,
+          "grade": "C+",
+          "score": 47.3,
+          "points": 134.52,
+          "efficiency": 87.45,
+          "pointsLeft": 19.3,
+          "lostToMistake": true
+        },
+        {
+          "week": 11,
+          "grade": "C-",
+          "score": 32.7,
+          "points": 121.46,
+          "efficiency": 83.16,
+          "pointsLeft": 24.6,
+          "lostToMistake": true
+        },
+        {
+          "week": 12,
+          "grade": "D+",
+          "score": 27.3,
+          "points": 109.26,
+          "efficiency": 88.79,
+          "pointsLeft": 13.8,
+          "lostToMistake": false
+        },
+        {
+          "week": 13,
+          "grade": "A",
+          "score": 87.3,
+          "points": 136.8,
+          "efficiency": 99.06,
+          "pointsLeft": 1.3,
+          "lostToMistake": false
+        }
+      ]
+    },
+    {
       "teamId": 5,
       "team": "49er Faith-Fool",
       "grade": "C+",
@@ -1079,194 +1263,10 @@
       ]
     },
     {
-      "teamId": 9,
-      "team": "The Mahomies",
-      "grade": "C+",
-      "score": 45.5,
-      "parts": {
-        "scoring": {
-          "grade": "B-",
-          "value": 124.69,
-          "label": "pts / week"
-        },
-        "startSit": {
-          "grade": "C-",
-          "value": 89.9,
-          "label": "% of the best lineup",
-          "pointsLeft": 181.5
-        },
-        "draft": {
-          "grade": "C+",
-          "value": 102,
-          "label": "pts / week started from draft picks",
-          "top": [
-            {
-              "player": "Ja'Marr Chase",
-              "points": 257.6
-            },
-            {
-              "player": "Patrick Mahomes",
-              "points": 241.64
-            }
-          ]
-        },
-        "waivers": {
-          "grade": "C+",
-          "value": 21.43,
-          "label": "pts / week started from pickups",
-          "top": [
-            {
-              "player": "Chris Boswell",
-              "points": 55
-            },
-            {
-              "player": "Devaughn Vele",
-              "points": 30.5
-            }
-          ]
-        },
-        "trades": {
-          "grade": "B+",
-          "value": 0.99,
-          "label": "pts / week started from trade acquisitions",
-          "top": [
-            {
-              "player": "Omar Cooper Jr.",
-              "points": 13.8
-            }
-          ]
-        },
-        "record": {
-          "grade": "C-",
-          "value": "12-14"
-        }
-      },
-      "luck": -1.45,
-      "weekly": [
-        {
-          "week": 1,
-          "grade": "D",
-          "score": 18,
-          "points": 103.86,
-          "efficiency": 83.31,
-          "pointsLeft": 20.8,
-          "lostToMistake": true
-        },
-        {
-          "week": 2,
-          "grade": "B",
-          "score": 63.6,
-          "points": 134.38,
-          "efficiency": 96.62,
-          "pointsLeft": 4.7,
-          "lostToMistake": false
-        },
-        {
-          "week": 3,
-          "grade": "B",
-          "score": 63.6,
-          "points": 139.84,
-          "efficiency": 91.61,
-          "pointsLeft": 12.8,
-          "lostToMistake": false
-        },
-        {
-          "week": 4,
-          "grade": "D-",
-          "score": 10.9,
-          "points": 106.1,
-          "efficiency": 69.08,
-          "pointsLeft": 47.5,
-          "lostToMistake": true
-        },
-        {
-          "week": 5,
-          "grade": "C+",
-          "score": 50.9,
-          "points": 126.68,
-          "efficiency": 94.83,
-          "pointsLeft": 6.9,
-          "lostToMistake": false
-        },
-        {
-          "week": 6,
-          "grade": "B",
-          "score": 67.3,
-          "points": 119.38,
-          "efficiency": 98.11,
-          "pointsLeft": 2.3,
-          "lostToMistake": false
-        },
-        {
-          "week": 7,
-          "grade": "C-",
-          "score": 36.4,
-          "points": 105.8,
-          "efficiency": 92.64,
-          "pointsLeft": 8.4,
-          "lostToMistake": false
-        },
-        {
-          "week": 8,
-          "grade": "C-",
-          "score": 36.4,
-          "points": 122.54,
-          "efficiency": 86.52,
-          "pointsLeft": 19.1,
-          "lostToMistake": true
-        },
-        {
-          "week": 9,
-          "grade": "A",
-          "score": 90.9,
-          "points": 160.38,
-          "efficiency": 100,
-          "pointsLeft": 0,
-          "lostToMistake": false
-        },
-        {
-          "week": 10,
-          "grade": "C+",
-          "score": 47.3,
-          "points": 134.52,
-          "efficiency": 87.45,
-          "pointsLeft": 19.3,
-          "lostToMistake": true
-        },
-        {
-          "week": 11,
-          "grade": "C-",
-          "score": 32.7,
-          "points": 121.46,
-          "efficiency": 83.16,
-          "pointsLeft": 24.6,
-          "lostToMistake": true
-        },
-        {
-          "week": 12,
-          "grade": "D+",
-          "score": 27.3,
-          "points": 109.26,
-          "efficiency": 88.79,
-          "pointsLeft": 13.8,
-          "lostToMistake": false
-        },
-        {
-          "week": 13,
-          "grade": "A",
-          "score": 87.3,
-          "points": 136.8,
-          "efficiency": 99.06,
-          "pointsLeft": 1.3,
-          "lostToMistake": false
-        }
-      ]
-    },
-    {
       "teamId": 2,
       "team": "TDsMaGee",
-      "grade": "C",
-      "score": 37.3,
+      "grade": "C-",
+      "score": 35.9,
       "parts": {
         "scoring": {
           "grade": "D+",
@@ -1280,7 +1280,7 @@
           "pointsLeft": 151.94
         },
         "draft": {
-          "grade": "D",
+          "grade": "D-",
           "value": 91.37,
           "label": "pts / week started from draft picks",
           "top": [
@@ -1461,7 +1461,7 @@
         },
         "draft": {
           "grade": "B",
-          "value": 108.07,
+          "value": 108.75,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -1476,12 +1476,12 @@
         },
         "waivers": {
           "grade": "F",
-          "value": 9.27,
+          "value": 9.91,
           "label": "pts / week started from pickups",
           "top": [
             {
               "player": "Cam Little",
-              "points": 41
+              "points": 50
             },
             {
               "player": "Audric Estime",
@@ -1492,9 +1492,9 @@
         "trades": {
           "grade": "F",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +4 wins (and needed the help)",
-          "missedWins": 4,
-          "need": 93.9
+          "label": "no trades, but passed up a swap worth +5 wins (and needed the help)",
+          "missedWins": 5,
+          "need": 99.5
         },
         "record": {
           "grade": "C-",
@@ -1641,7 +1641,7 @@
         },
         "draft": {
           "grade": "F",
-          "value": 75.92,
+          "value": 76.2,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -1986,7 +1986,7 @@
       "teamId": 4,
       "team": "Kirbo Crushers",
       "grade": "D",
-      "score": 14.5,
+      "score": 15.9,
       "parts": {
         "scoring": {
           "grade": "F",
@@ -2000,8 +2000,8 @@
           "pointsLeft": 190.7
         },
         "draft": {
-          "grade": "D-",
-          "value": 90.15,
+          "grade": "D",
+          "value": 91.85,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2016,7 +2016,7 @@
         },
         "waivers": {
           "grade": "B",
-          "value": 23.77,
+          "value": 24.49,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2241,7 +2241,7 @@
         "seasons": 3,
         "draft": {
           "grade": "A-",
-          "value": 108.58,
+          "value": 108.81,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2258,7 +2258,7 @@
         },
         "waivers": {
           "grade": "C-",
-          "value": 21.63,
+          "value": 21.85,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2292,7 +2292,7 @@
         "seasons": 3,
         "draft": {
           "grade": "B-",
-          "value": 104.66,
+          "value": 105.24,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2309,7 +2309,7 @@
         },
         "waivers": {
           "grade": "D",
-          "value": 20.31,
+          "value": 20.55,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2356,7 +2356,7 @@
         "seasons": 3,
         "draft": {
           "grade": "C",
-          "value": 102.04,
+          "value": 102.33,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2373,7 +2373,7 @@
         },
         "waivers": {
           "grade": "B+",
-          "value": 31.73,
+          "value": 32,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2525,7 +2525,7 @@
         "seasons": 3,
         "draft": {
           "grade": "D-",
-          "value": 91.74,
+          "value": 91.84,
           "label": "pts / week started from draft picks",
           "top": [
             {
