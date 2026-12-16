@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "currentWeek": 14,
+  "currentWeek": 15,
   "weeks": [
     {
       "week": 1,
@@ -1943,6 +1943,137 @@
         "winnerScore": 171.06,
         "loserScore": 104.62,
         "margin": 66.44
+      }
+    },
+    {
+      "week": 14,
+      "recap": [
+        {
+          "type": "HIGH SCORE",
+          "text": "🔥 Ruffing the Passer dropped 194.98 points — the week's highest score."
+        },
+        {
+          "type": "CLOSEST MATCHUP",
+          "text": "⚔️ Brock You Like a Hurricane edged Kyle Tucker by just 11.46 points."
+        },
+        {
+          "type": "INSTANT REGRET",
+          "text": "🤦 Beautiful Dark Twisted Fantasy would have won by starting Ted Hurst III (25.50) over Courtland Sutton (5.50)."
+        },
+        {
+          "type": "BIGGEST REGRET",
+          "text": "🪑 Ruffing the Passer left 29.18 points on the bench with Bryce Young."
+        },
+        {
+          "type": "TOUGH LUCK",
+          "text": "😬 49er Faith-Fool scored 142.10 and still took the L."
+        },
+        {
+          "type": "BLOWOUT",
+          "text": "💥 Ruffing the Passer beat TDsMaGee 194.98-111.04 (83.94 points)."
+        }
+      ],
+      "regrets": [
+        {
+          "teamId": 12,
+          "team": "Beautiful Dark Twisted Fantasy",
+          "matchupId": 79,
+          "benchPlayer": "Ted Hurst III",
+          "benchPoints": 25.5,
+          "starter": "Courtland Sutton",
+          "starterPoints": 5.5,
+          "gain": 20,
+          "flips": [
+            "win"
+          ]
+        }
+      ],
+      "matchups": [
+        {
+          "id": 79,
+          "week": 14,
+          "homeTeamId": 12,
+          "awayTeamId": 6,
+          "homeScore": 101.18,
+          "awayScore": 117.64,
+          "margin": 16.459999999999994,
+          "winner": "AWAY",
+          "completed": true
+        },
+        {
+          "id": 80,
+          "week": 14,
+          "homeTeamId": 3,
+          "awayTeamId": 11,
+          "homeScore": 119.88,
+          "awayScore": 131.34,
+          "margin": 11.460000000000008,
+          "winner": "AWAY",
+          "completed": true
+        },
+        {
+          "id": 81,
+          "week": 14,
+          "homeTeamId": 4,
+          "awayTeamId": 8,
+          "homeScore": 152.16,
+          "awayScore": 97.66,
+          "margin": 54.5,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 82,
+          "week": 14,
+          "homeTeamId": 7,
+          "awayTeamId": 2,
+          "homeScore": 194.98,
+          "awayScore": 111.04,
+          "margin": 83.93999999999998,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 83,
+          "week": 14,
+          "homeTeamId": 1,
+          "awayTeamId": 9,
+          "homeScore": 93.76,
+          "awayScore": 143.92,
+          "margin": 50.15999999999998,
+          "winner": "AWAY",
+          "completed": true
+        },
+        {
+          "id": 84,
+          "week": 14,
+          "homeTeamId": 10,
+          "awayTeamId": 5,
+          "homeScore": 158.54,
+          "awayScore": 142.1,
+          "margin": 16.439999999999998,
+          "winner": "HOME",
+          "completed": true
+        }
+      ],
+      "highestScore": {
+        "week": 14,
+        "teamId": 7,
+        "team": "Ruffing the Passer",
+        "opponentId": 2,
+        "opponent": "TDsMaGee",
+        "score": 194.98,
+        "result": "W"
+      },
+      "largestBlowout": {
+        "week": 14,
+        "winnerTeamId": 7,
+        "winner": "Ruffing the Passer",
+        "loserTeamId": 2,
+        "loser": "TDsMaGee",
+        "winnerScore": 194.98,
+        "loserScore": 111.04,
+        "margin": 83.94
       }
     }
   ]
