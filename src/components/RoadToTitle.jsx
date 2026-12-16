@@ -2,18 +2,42 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Explain, TeamLogo } from "./LiveBits.jsx";
 import { MiniNeedle } from "./Needle.jsx";
 import { pct } from "../lib/data.js";
-import { reach, simulateBrackets } from "../lib/bracketSim.js";
+import { cachedBrackets, loserReach, reach } from "../lib/bracketSim.js";
 
 // The Road to the Title (Jim, 2026-12-15: "replace the 100 yard dash with a cool road to the playoffs"): the 100-Yard
-// Rush's field, once the six are set, becomes a road. Each playoff team drives its own lane through the rounds
-// (QF → Semis → Final → 🏆); the car sits at how far it's expected to go (the chances of reaching each stop, added up),
-// the road behind it lights up, and each stop glows with the chance of getting there. The hollow marker is where the
-// week started. A team knocked out crashes (💥) and goes gray. Under it, needles for the top two in each race: the
-// title, the Losers' Cup and the Ultimate Loser (Jim, same day).
+// Rush's field, once the six are set, becomes a road. Each team drives its own lane through the rounds; the car sits
+// at how far it's expected to go (the chances of reaching each stop, added up), the road behind it lights up, and each
+// stop glows with the chance of getting there. The hollow marker is where the week started. A team knocked out
+// crashes (💥) and goes gray. Under it, needles for the top two in its race.
+// The same road for the losers' bracket (Jim, same day): the Road to Redemption (the Losers' Cup side) and the Road
+// to Humiliation (the Ultimate Loser side), where getting off the road means you're safe.
 // The chances come from the what-if bracket's simulations (bracketSim.js), live during games.
-const STOPS = ["QF", "SEMIS", "FINAL", "🏆"];
-const xOf = s => 5 + 90 * s / 3;                  // stage (0 QF … 3 title) to % across the lane
-const BURST_PTS = 3;                              // a title-odds move this big flashes the lane
+const xOf = s => 5 + 90 * s / 3;                  // stage (0 first round … 3 the end) to % across the lane
+const BURST_PTS = 3;                              // a move this big at the end of the road flashes the lane
+
+const ROADS = {
+  title: {
+    stops: [["QF", 15], ["SEMIS", 16], ["FINAL", 17], ["🏆"]], icon: "🏆", done: "🏆 CHAMPION", off: "OUT", crash: "💥", lanes: 6,
+    rows: B => reach(B, Array.from({ length: B.sims }, (_, s) => s)).map(r => ({ j: r.j, in: r.playoffs, s1: r.semis, s2: r.final, end: r.title })),
+    detail: ["Semis", "Final", "Title"], races: ["titleOdds"],
+    lead: "Each playoff team drives its own lane to the title. The car sits at how far it's expected to go; hollow marker: where the week started.",
+    more: "Week 15 quarterfinals (the top two have byes), Week 16 semifinals, Week 17 final."
+  },
+  redemption: {
+    stops: [["RD 1", 16], ["SEMIS", 17], ["FINAL", 18], ["🥄"]], icon: "🥄", done: "🥄 CUP WINNER", off: "OUT", crash: "💥", lanes: 10,
+    rows: B => loserReach(B).map(r => ({ j: r.j, in: r.entrant, s1: r.cupSemi, s2: r.cupFinal, end: r.losersCup })),
+    detail: ["Cup semis", "Cup final", "Cup"], races: ["losersCupOdds"],
+    lead: "The Losers' Cup side: win in Week 16 and you're on the road to $100 and a little redemption.",
+    more: "Week 16's first round sends each winner here; the Cup side is reseeded best vs worst for the Week 17 semifinals, and the Week 18 final's higher score takes the $100."
+  },
+  humiliation: {
+    stops: [["RD 1", 16], ["SEMIS", 17], ["FINAL", 18], ["🪦"]], icon: "🪦", done: "🪦 ULTIMATE LOSER", off: "SAFE", crash: "😮‍💨", lanes: 10,
+    rows: B => loserReach(B).map(r => ({ j: r.j, in: r.entrant, s1: r.ulSemi, s2: r.ulFinal, end: r.ultimateLoser })),
+    detail: ["UL semis", "UL final", "Ultimate Loser"], races: ["ultimateLoserOdds"],
+    lead: "The Ultimate Loser side: lose in Week 16 and you're on the road nobody wants to finish. Win a game to get off it.",
+    more: "Week 16's first round sends each loser here; the lower score keeps going, reseeded worst vs best for the Week 17 semifinals, and the Week 18 final's lower score is the Ultimate Loser."
+  }
+};
 
 // The model as it stood when the week began: no live scores, and only the rounds before this week played.
 function weekStartModel(m, week) {
@@ -28,13 +52,14 @@ const RACES = [
 ];
 
 // Top two in each race, as mini needles. scores: this week's scoreboard rows, so a needle quakes with its team's
-// players on the field.
-export function RaceNeedles({ seasonOdds, scores = [], games = [], myTeamId = null, compact = false }) {
+// players on the field. races: which ones (all three by default).
+export function RaceNeedles({ seasonOdds, scores = [], games = [], myTeamId = null, compact = false, races = null }) {
   const teams = seasonOdds?.teams || [];
   const byId = new Map(scores.map(s => [Number(s.teamId), s]));
-  const groups = RACES.map(r => ({ ...r, top: teams.filter(t => Number(t[r.key]) >= 0.5).sort((a, b) => b[r.key] - a[r.key]).slice(0, 2) })).filter(r => r.top.length);
+  const groups = RACES.filter(r => !races || races.includes(r.key))
+    .map(r => ({ ...r, top: teams.filter(t => Number(t[r.key]) >= 0.5).sort((a, b) => b[r.key] - a[r.key]).slice(0, 2) })).filter(r => r.top.length);
   if (!groups.length) return null;
-  return <div className={"road-races" + (compact ? " compact" : "")}>
+  return <div className={"road-races" + (compact ? " compact" : "") + (groups.length === 1 ? " one" : "")}>
     {groups.map(r => <div key={r.key} className="road-race">
       <small className="mini-needles-label">{r.label}</small>
       <div className="mini-needles road-pair">{r.top.map(t => {
@@ -47,20 +72,19 @@ export function RaceNeedles({ seasonOdds, scores = [], games = [], myTeamId = nu
   </div>;
 }
 
-export default function RoadToTitle({ seasonOdds, logos = {}, scores = [], games = [], week, myTeamId = null, compact = false }) {
+// kind: title, redemption or humiliation. needles: which races' needles go under it (its own by default).
+export function Road({ kind = "title", seasonOdds, logos = {}, scores = [], games = [], week, myTeamId = null, compact = false, needles = null }) {
+  const road = ROADS[kind];
   const m = seasonOdds?.dice;
-  const key = m?.post && Number(m.spots) === 6 ? JSON.stringify(m) : "";
+  const ok = Boolean(m?.post && Number(m.spots) === 6);
+  const key = ok ? JSON.stringify(m) : "";
   const now = useMemo(() => {
     if (!key) return null;
-    const B = simulateBrackets(m), all = Array.from({ length: B.sims }, (_, s) => s);
-    return { ids: B.ids, rows: reach(B, all) };
-  }, [key]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const startKey = key ? `${week}|${JSON.stringify(m.base)}|${JSON.stringify(m.post.actual)}` : "";
-  const start = useMemo(() => {
-    if (!startKey) return null;
-    const B = simulateBrackets(weekStartModel(m, Number(week))), all = Array.from({ length: B.sims }, (_, s) => s);
-    return reach(B, all);
-  }, [startKey]);   // eslint-disable-line react-hooks/exhaustive-deps
+    const B = cachedBrackets(m);
+    return { ids: B.ids, rows: road.rows(B) };
+  }, [key, kind]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const startKey = ok ? `${week}|${JSON.stringify(m.base)}|${JSON.stringify(m.post.actual)}` : "";
+  const start = useMemo(() => (startKey ? road.rows(cachedBrackets(weekStartModel(m, Number(week)))) : null), [startKey, kind]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [open, setOpen] = useState(null);
   // A flash on a big swing, as on the Rush.
   const prev = useRef(null);
@@ -68,59 +92,64 @@ export default function RoadToTitle({ seasonOdds, logos = {}, scores = [], games
   useEffect(() => {
     if (!now) return;
     const before = prev.current;
-    prev.current = Object.fromEntries(now.rows.map(r => [now.ids[r.j], r.title]));
+    prev.current = Object.fromEntries(now.rows.map(r => [now.ids[r.j], r.end]));
     if (!before) return;
-    const hits = Object.fromEntries(now.rows.map(r => [now.ids[r.j], Math.round(100 * (r.title - (before[now.ids[r.j]] ?? r.title)))])
+    const hits = Object.fromEntries(now.rows.map(r => [now.ids[r.j], Math.round(100 * (r.end - (before[now.ids[r.j]] ?? r.end)))])
       .filter(([, d]) => Math.abs(d) >= BURST_PTS).map(([id, d]) => [id, { d, key: Date.now() }]));
     if (Object.keys(hits).length) setBursts(b => ({ ...b, ...hits }));
   }, [now]);
   if (!now) return null;
 
   const names = new Map((seasonOdds.teams || []).map(t => [Number(t.teamId), t.team]));
-  const stage = r => r.semis + r.final + r.title;
-  const lanes = now.rows.filter(r => r.playoffs >= 0.5).sort((a, b) => b.title - a.title || stage(b) - stage(a)).slice(0, 6);
+  const stage = r => r.s1 + r.s2 + r.end;
+  // The title road: the six. The losers' roads: everyone who could still be in that bracket (until Week 15 is
+  // over, the four quarterfinalists who might drop into it ride along, dimmed).
+  const lanes = now.rows.filter(r => r.in >= (kind === "title" ? 0.5 : 0.01)).sort((a, b) => b.end - a.end || stage(b) - stage(a) || b.in - a.in).slice(0, road.lanes);
   if (!lanes.length) return null;
-  const startOf = j => start?.[j] || null;
-  // Where a knocked-out team crashed: the last stop it was sure to reach.
-  const crashAt = r => r.final >= 0.999 ? 2 : r.semis >= 0.999 ? 1 : 0;
+  // Where a team left the road: the last stop it was sure to reach.
+  const leftAt = r => r.s2 >= 0.999 ? 2 : r.s1 >= 0.999 ? 1 : 0;
+  const reachOf = (r, k) => k === 0 ? r.in : [r.s1, r.s2, r.end][k - 1];
 
   return (
-    <div className={"road" + (compact ? " compact" : "")}>
+    <div className={`road road-${kind}` + (compact ? " compact" : "")}>
       <div className="road-board">
         <div className="road-row road-stops" aria-hidden="true">
           <span className="road-name" />
-          <span className="road-track">{STOPS.map((s, k) => <b key={s} style={{ left: `${xOf(k)}%` }}>{s}{k < 3 ? <small> WK {15 + k}</small> : null}</b>)}</span>
+          <span className="road-track">{road.stops.map(([s, wk], k) => <b key={s} style={{ left: `${xOf(k)}%` }}>{s}{wk ? <small> WK {wk}</small> : null}</b>)}</span>
         </div>
         {lanes.map(r => {
-          const id = now.ids[r.j], s0 = startOf(r.j), out = r.title <= 0;
-          const x = xOf(out ? crashAt(r) : stage(r)), x0 = s0 ? xOf(stage(s0)) : null;
-          const d = s0 ? Math.round(100 * (r.title - s0.title)) : 0;
+          const id = now.ids[r.j], s0 = start?.[r.j] || null, off = r.end <= 0 && r.in >= 0.999, maybe = r.in < 0.999;
+          const x = xOf(off ? leftAt(r) : stage(r)), x0 = s0 ? xOf(stage(s0)) : null;
+          const d = s0 ? Math.round(100 * (r.end - s0.end)) : 0;
           const burst = bursts[id];
-          const reachOf = k => k === 0 ? 1 : [r.semis, r.final, r.title][k - 1];
-          return <div key={id} className={"road-lane" + (out ? " out" : "") + (open === id ? " open" : "") + (Number(id) === Number(myTeamId) ? " mine" : "")}>
+          return <div key={id} className={"road-lane" + (off ? " out" : "") + (maybe ? " maybe" : "") + (open === id ? " open" : "") + (Number(id) === Number(myTeamId) ? " mine" : "")}>
             <button type="button" className="road-row" onClick={compact ? undefined : () => setOpen(open === id ? null : id)}>
-              <span className="road-name"><b>{names.get(Number(id)) || `Team ${id}`}</b>
-                <small>{out ? "OUT" : r.title >= 0.999 ? "🏆 CHAMPION" : `🏆 ${pct(100 * r.title)}`}
-                  {d && !out ? <em className={d > 0 ? "up" : "down"}>{d > 0 ? ` ▲${d}` : ` ▼${-d}`}</em> : null}</small></span>
+              <span className="road-name" title={maybe && !off ? `Only if they lose in Week 15 (${pct(100 * r.in)})` : undefined}><b>{maybe && !off ? "* " : ""}{names.get(Number(id)) || `Team ${id}`}</b>
+                <small>{off ? road.off : r.end >= 0.999 ? road.done : `${road.icon} ${pct(100 * r.end)}`}
+                  {d && !off ? <em className={(kind === "humiliation" ? -d : d) > 0 ? "up" : "down"}>{d > 0 ? ` ▲${d}` : ` ▼${-d}`}</em> : null}</small></span>
               <span className="road-track">
                 <i className="road-lit" style={{ width: `${x}%` }} />
-                {STOPS.map((s, k) => <i key={s} className={"road-stop" + (k === 3 ? " trophy" : "")} style={{ left: `${xOf(k)}%`, opacity: out && k > crashAt(r) ? 0.15 : 0.25 + 0.75 * reachOf(k) }}
-                  title={`${s}: ${pct(100 * reachOf(k))}`} />)}
-                {x0 != null && !out ? <i className="road-ghost" style={{ left: `${x0}%` }} title="Where the week started" /> : null}
+                {road.stops.map(([s], k) => <i key={s} className={"road-stop" + (k === 3 ? " end" : "")} style={{ left: `${xOf(k)}%`, opacity: off && k > leftAt(r) ? 0.15 : 0.25 + 0.75 * reachOf(r, k) }}
+                  title={`${s}: ${pct(100 * reachOf(r, k))}`} />)}
+                {x0 != null && !off ? <i className="road-ghost" style={{ left: `${x0}%` }} title="Where the week started" /> : null}
                 {burst ? <i key={burst.key} className="rush-flash" /> : null}
-                <span className={"road-car" + (out ? " out" : r.title >= 0.999 ? " champ" : "")} style={{ left: `${x}%` }}>
-                  <TeamLogo src={logos[id]} />{out ? <em>💥</em> : null}
-                  {burst ? <b key={burst.key} className={"rush-burst " + (burst.d > 0 ? "up" : "down")}><span>{burst.d > 0 ? `+${burst.d}` : burst.d}</span></b> : null}
+                <span className={"road-car" + (off ? " out" : r.end >= 0.999 ? " champ" : "")} style={{ left: `${x}%` }}>
+                  <TeamLogo src={logos[id]} />{off ? <em>{road.crash}</em> : null}
+                  {burst ? <b key={burst.key} className={"rush-burst " + ((kind === "humiliation" ? -burst.d : burst.d) > 0 ? "up" : "down")}><span>{burst.d > 0 ? `+${burst.d}` : burst.d}</span></b> : null}
                 </span>
               </span>
             </button>
-            {open === id ? <p className="road-detail">Semis {pct(100 * r.semis)} · Final {pct(100 * r.final)} · Title {pct(100 * r.title)}
-              {s0 ? `. At the start of the week: semis ${pct(100 * s0.semis)}, final ${pct(100 * s0.final)}, title ${pct(100 * s0.title)}.` : "."}</p> : null}
+            {open === id ? <p className="road-detail">{maybe ? `In this bracket ${pct(100 * r.in)} · ` : ""}{road.detail.map((label, k) => `${label} ${pct(100 * [r.s1, r.s2, r.end][k])}`).join(" · ")}
+              {s0 ? `. At the start of the week: ${road.detail.map((label, k) => `${label.toLowerCase()} ${pct(100 * [s0.s1, s0.s2, s0.end][k])}`).join(", ")}.` : "."}</p> : null}
           </div>;
         })}
       </div>
-      <RaceNeedles seasonOdds={seasonOdds} scores={scores} games={games} myTeamId={myTeamId} compact={compact} />
-      {compact ? null : <Explain lead="Each playoff team drives its own lane to the title. The car sits at how far it's expected to go; hollow marker: where the week started.">Each stop glows with the chance of reaching it, from 10,000 simulated playoffs, updated during games: Week 15 quarterfinals (the top two have byes), Week 16 semifinals, Week 17 final. Lanes run by title odds, with the change since the week began. A team knocked out crashes. Tap a lane for its chances at each stop. Below, the two likeliest in each race: the title, the Losers' Cup and Ultimate Loser.</Explain>}
+      <RaceNeedles seasonOdds={seasonOdds} scores={scores} games={games} myTeamId={myTeamId} compact={compact} races={needles || road.races} />
+      {compact ? null : <Explain lead={road.lead}>{kind !== "title" && lanes.some(r => r.in < 0.999) ? "* Only if they lose their Week 15 quarterfinal. " : ""}Each stop glows with the chance of reaching it, from 10,000 simulated playoffs, updated during games. {road.more} Lanes run by the odds of reaching the end, with the change since the week began. Tap a lane for its chances at each stop.</Explain>}
     </div>
   );
+}
+
+export default function RoadToTitle(props) {
+  return <Road kind="title" {...props} />;
 }

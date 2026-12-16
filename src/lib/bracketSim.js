@@ -7,6 +7,20 @@
 // 4/5 and 3/6 winners: no reseeding, Jim 2026-12-15); finalA / finalB = the semifinal winners on #1's / #2's side; champion.
 export const SLOTS = ["seed1", "seed2", "seed3", "seed4", "seed5", "seed6", "semiA", "semiB", "finalA", "finalB", "champion"];
 export const SIMS = 10000;
+export const LOSER_STAGES = ["entrant", "cupSemi", "cupFinal", "losersCup", "ulSemi", "ulFinal", "ultimateLoser"];
+
+// Each team's chance of each losers'-bracket stage, over every simulated season: [{ j, entrant, cupSemi, … }].
+export function loserReach(B) {
+  return B.ids.map((id, j) => Object.fromEntries([["j", j], ...LOSER_STAGES.map(k => [k, B.losers[k][j] / B.sims])]));
+}
+
+// One simulation per model, shared by everything on the page that reads it (the three roads, two times each).
+const cache = new Map();
+export function cachedBrackets(m) {
+  const key = JSON.stringify(m);
+  if (!cache.has(key)) { if (cache.size >= 4) cache.delete(cache.keys().next().value); cache.set(key, simulateBrackets(m)); }
+  return cache.get(key);
+}
 
 // Seeded, so the same model gives the same bracket on every render and every phone.
 export function seeded(seed) {
@@ -21,9 +35,13 @@ export function simulateBrackets(m, sims = SIMS) {
   const at = new Map(m.ids.map((id, j) => [id, j]));
   const games = W ? m.games[0].map(([h, a]) => [at.get(h), at.get(a)]) : [];
   const out = Object.fromEntries(SLOTS.map(k => [k, new Int8Array(sims)]));
+  // The losers' brackets (Jim, 2026-12-15: Roads to Redemption and Humiliation), counted per team over all seasons.
+  const losers = Object.fromEntries(LOSER_STAGES.map(k => [k, new Float64Array(T)]));
   const homeWon = new Uint8Array(sims * games.length);   // this week's head-to-head games, for "root for"
   const wins = new Float64Array(T), pf = new Float64Array(T), scores = new Float64Array(T), order = Array.from({ length: T }, (_, j) => j);
+  // Week 18 (the losers' finals) is in models from 2026-12-15 on; an older one plays it on week 17's numbers.
   const postScore = (k, j) => {
+    if (k >= post.weeks.length) { const last = post.weeks.length - 1; return post.mean[last][j] + post.sd[last] * z(); }
     const fixed = post.actual[k]?.[j];
     if (fixed != null) return fixed;
     const live = post.live[k]?.[j];
@@ -50,13 +68,32 @@ export function simulateBrackets(m, sims = SIMS) {
     seed.forEach((j, k) => { out[`seed${k + 1}`][s] = j; });
     // Ties go to the higher seed, as in season-odds.js.
     const play = (a, b, k) => { const sa = postScore(k, a), sb = postScore(k, b); return sa >= sb ? [a, b] : [b, a]; };
-    const [w36] = play(seed[2], seed[5], 0), [w45] = play(seed[3], seed[4], 0);
+    const [w36, l36] = play(seed[2], seed[5], 0), [w45, l45] = play(seed[3], seed[4], 0);
     out.semiA[s] = w45; out.semiB[s] = w36;
     const [fa] = play(seed[0], w45, 1), [fb] = play(seed[1], w36, 1);
     out.finalA[s] = fa; out.finalB[s] = fb;
     out.champion[s] = play(fa, fb, 2)[0];
+    // As season-odds.js's simulatePostseason: the six non-playoff teams worst first as #1-#6, then the lower-ranked
+    // week-15 loser #7 and the higher-ranked #8; 1v8, 2v7, 3v6, 4v5 in week 16, the lower score to the Ultimate Loser
+    // side and the higher to the Losers' Cup; each side reseeded best vs worst for week 17, final in week 18. Ties go
+    // to the first team named: the worse seed on the Ultimate Loser side, the better on the Cup side.
+    const ul = [...order.slice(6).reverse(), ...(seed.indexOf(l36) > seed.indexOf(l45) ? [l36, l45] : [l45, l36])];
+    const ulSeed = j => ul.indexOf(j);
+    const lose = (a, b, k, lower) => { const sa = postScore(k, a), sb = postScore(k, b); return (lower ? sa <= sb : sa >= sb) ? [a, b] : [b, a]; };
+    const firstRound = [[0, 7], [1, 6], [2, 5], [3, 4]].map(([a, b]) => lose(ul[a], ul[b], 1, true));
+    const side = (teams, lower, semiKey, finalKey, endKey) => {
+      const sorted = list => list.sort((a, b) => lower ? ulSeed(a) - ulSeed(b) : ulSeed(b) - ulSeed(a));
+      const r = sorted(teams);
+      for (const j of r) losers[semiKey][j]++;
+      const [s1] = lose(r[0], r[3], 2, lower), [s2] = lose(r[1], r[2], 2, lower);
+      losers[finalKey][s1]++; losers[finalKey][s2]++;
+      losers[endKey][lose(...sorted([s1, s2]), 3, lower)[0]]++;
+    };
+    for (const j of ul) losers.entrant[j]++;
+    side(firstRound.map(g => g[0]), true, "ulSemi", "ulFinal", "ultimateLoser");
+    side(firstRound.map(g => g[1]), false, "cupSemi", "cupFinal", "losersCup");
   }
-  return { sims, ids: m.ids, slots: out, games: W ? m.games[0] : [], week: W ? m.weeks[0] : null, homeWon };
+  return { sims, ids: m.ids, slots: out, losers, games: W ? m.games[0] : [], week: W ? m.weeks[0] : null, homeWon };
 }
 
 // The seasons that match every penciled pick ({ slot: team index }).

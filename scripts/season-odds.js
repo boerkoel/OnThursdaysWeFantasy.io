@@ -145,6 +145,20 @@ for (const m of matchupData.schedule || []) {
   if (!(m.winner === "HOME" || m.winner === "AWAY")) continue;
   for (const side of [m.home, m.away]) if (side?.teamId) actualScores.set(`${m.matchupPeriodId}-${side.teamId}`, Number(side.totalPoints || 0));
 }
+// The losers' bracket games ESPN doesn't schedule (week 18 above all): their final scores from calculate-stats.js
+// (playoffs.json, as of its last run), for the Roads to Redemption and Humiliation (Jim, 2026-12-15).
+{
+  const playoffsFile = await readJson("data/current/playoffs.json").catch(() => null);
+  const idByTeamName = new Map([...teamName].map(([id, name]) => [name, id]));
+  const ul = playoffsFile?.ultimateLoser;
+  for (const g of [...(ul?.schedule || []), ...(ul?.losersCup?.schedule || [])]) {
+    if (!g.winner || g.homeScore == null || g.awayScore == null) continue;
+    for (const [team, score] of [[g.homeTeam, g.homeScore], [g.awayTeam, g.awayScore]]) {
+      const id = idByTeamName.get(String(team || "").trim()), k = `${g.week}-${id}`;
+      if (id != null && !actualScores.has(k)) actualScores.set(k, Number(score));
+    }
+  }
+}
 function simulatePostseason(seedOrder) {
   const seedOf = id => seedOrder.indexOf(id) + 1;
   const score = (id, week) => actualScores.get(`${week}-${id}`) ?? simulateScore(id, week);
@@ -543,7 +557,8 @@ await writeFile("data/current/season-odds.json", JSON.stringify({
     // The playoff weeks, for the what-if bracket (Jim, 2026-12-03): each week's expected score and spread, scores
     // already final on ESPN, and the week in progress live ([mean, sd, floor], as above).
     post: bracketFits ? (() => {
-      const pw = [1, 2, 3].map(k => regularSeasonWeeks + k);
+      // Week 18 too (Jim, 2026-12-15): the losers' brackets' final, for the Roads to Redemption and Humiliation.
+      const pw = [1, 2, 3, 4].map(k => regularSeasonWeeks + k);
       const postLive = scoreboard && Number(scoreboard.week) === currentWeek && pw.includes(currentWeek)
         ? new Map((scoreboard.scores || []).map(s => [Number(s.teamId), [round(Number(s.projectionAverage ?? s.score)), round(Number(s.projectionSd || 0)), round(Number(s.score))]])) : null;
       return { weeks: pw, mean: pw.map(w => teamIds.map(id => round(weekMean(id, w)))), sd: pw.map(w => round(weekSd(w))),

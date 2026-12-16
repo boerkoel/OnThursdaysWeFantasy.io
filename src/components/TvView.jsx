@@ -566,7 +566,7 @@ export default function TvView({ forks = { win: () => null, median: () => null, 
           {/* The 100-Yard Rush (Jim, 2026-11-26) takes the room the on-the-field list had; Live Action covers the drive. */}
           {/* In the playoffs, the Road to the Title and its race needles (Jim, 2026-12-15). */}
           {showRush ? seasonOdds?.dice?.post ? <div className="tv-rush"><small className="mini-needles-label">🛣️ ROAD TO THE TITLE</small>
-            <RoadToTitle seasonOdds={seasonOdds} logos={logos} scores={scores} games={games} week={scoreboard.week} compact /></div>
+            <RoadToTitle seasonOdds={seasonOdds} logos={logos} scores={scores} games={games} week={scoreboard.week} compact needles={["titleOdds", "losersCupOdds", "ultimateLoserOdds"]} /></div>
             : <div className="tv-rush"><small className="mini-needles-label">🏈 100-YARD RUSH</small>
             <RushField seasonOdds={seasonOdds} logos={logos} weekStarted={games.some(g => g.state !== "pre")} compact /></div> : null}
           {/* Survivor left Watch mode for room (Jim, 2026-11-21): managers with entries see them in their game-day view. */}
