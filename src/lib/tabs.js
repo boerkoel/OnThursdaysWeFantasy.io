@@ -22,7 +22,7 @@ export const TAB_SECTIONS = {
   dashboard: [],
   games: [],
   live: [["primetime", "Tonight"], ["scores", "Scores"], ["ticket-race", "Ticket race"], ["scoreboard", "Median"], ["accuracy", "Accuracy"]],
-  standings: [["standings-odds", "Standings"], ["playoffs", "Playoffs"], ["ultimate-loser", "Ultimate Loser"], ["raffle", "Raffle"]],
+  standings: [["standings-odds", "Standings"], ["playoffs", "Playoffs"], ["ultimate-loser", "Losers' Cup"], ["raffle", "Raffle"]],
   "death-watch": [["death-watch", "At risk"], ["survival", "Survival odds"], ["rip", "RIP"]],
   league: [["report-cards", "Report cards"], ["history", "History"], ["awards", "Awards"], ["record-book", "Record Book"], ["rivalries", "Rivalries"]],
   teams: [["trades", "Trades"], ["teams", "Team cards"]],

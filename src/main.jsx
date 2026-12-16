@@ -65,7 +65,8 @@ const STANDINGS_COLUMNS = [
   { key: "playoffs", label: "Playoffs", value: r => r.playoffOdds, odds: true, highlight: true },
   { key: "bye", label: "Bye", value: r => r.byeOdds, odds: true },
   { key: "title", label: "Title", value: r => r.titleOdds, odds: true, tip: "Chance of winning the championship" },
-  { key: "ultimateLoser", label: "Ult. Loser", value: r => r.ultimateLoserOdds, odds: true, bad: true, tip: "Chance of finishing as the Ultimate Loser (losing all the way through the losers' bracket)" },
+  // Ultimate Loser hidden (Jim, 2026-12-15).
+  // { key: "ultimateLoser", label: "Ult. Loser", value: r => r.ultimateLoserOdds, odds: true, bad: true, tip: "Chance of finishing as the Ultimate Loser (losing all the way through the losers' bracket)" },
   { key: "losersCup", label: "L. Cup", value: r => r.losersCupOdds, odds: true, tip: "Chance of winning the Losers' Cup ($100): winning all the way through the losers' bracket" },
   { key: "raffle", label: "Raffle", value: r => r.raffleOdds, odds: true, tip: "Chance of winning the end-of-season raffle" }
 ];
@@ -932,8 +933,9 @@ function App() {
           {/* The losers' bracket's two roads (Jim, 2026-12-15). */}
           <h3 className="survival-heading">🥄 The Road to Redemption</h3>
           <Road kind="redemption" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+          {/* Ultimate Loser hidden (Jim, 2026-12-15: people read too much into the Week 16 pairings).
           <h3 className="survival-heading">🪦 The Road to Humiliation</h3>
-          <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+          <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} /> */}
           </> : <>
           <div className="section-heading"><div><span className="section-kicker">RACE TO THE PLAYOFFS</span><h2>The 100-Yard Rush <ShareLink section="rush" /></h2></div></div>
           <RushField seasonOdds={live.seasonOdds} logos={teamLogos} weekStarted={(scoreboard.nflGames || []).some(g => g.state !== "pre")} />
@@ -1041,18 +1043,20 @@ function App() {
           winner toward the Losers' Cup ($100). */}
       <section id="ultimate-loser" className="section">
         <div className="section-heading">
-          <div><span className="section-kicker">THE OTHER ROAD</span><h2>Ultimate Loser & Losers' Cup <ShareLink section="ultimate-loser" /></h2></div>
+          <div><span className="section-kicker">THE OTHER ROAD</span><h2>Losers' Cup <ShareLink section="ultimate-loser" /></h2></div>
           <span className="record-count">WEEKS 16–18 · 8 TEAMS</span>
         </div>
-        <Explain className="playoff-intro" lead={<>Win and you climb toward the Losers' Cup (${PAYOUTS.losersCup}). Lose and you sink toward Ultimate Loser.</>}>Every Week 16 game sends its winner to the Losers' Cup side and its loser to the Ultimate Loser side. Each side is reseeded best vs worst (dashed lines). In Week 18 the two 2–0 teams play for the ${PAYOUTS.losersCup}, and the lower scorer of the two 0–2 teams is the Ultimate Loser. Ties go against the worse regular-season team. The six non-playoff teams are seeded 1–6, worst first, then the lower-ranked Week 15 playoff loser at #7 and the higher-ranked one at #8.</Explain>
+        <Explain className="playoff-intro" lead={<>Win three straight and the Losers' Cup (${PAYOUTS.losersCup}) is yours.</>}>Week 16 winners move on, reseeded best vs worst for the Week 17 semifinals, and the two 2–0 teams play for the ${PAYOUTS.losersCup} in Week 18. Ties go against the worse regular-season team. The six non-playoff teams are seeded 1–6, worst first, then the lower-ranked Week 15 playoff loser at #7 and the higher-ranked one at #8.</Explain>
         {/* The losers' bracket's two roads (Jim, 2026-12-15). */}
         {live.seasonOdds?.dice?.post ? <>
         <h3 className="survival-heading">🥄 The Road to Redemption</h3>
         <Road kind="redemption" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+        {/* Ultimate Loser hidden (Jim, 2026-12-15).
         <h3 className="survival-heading">🪦 The Road to Humiliation</h3>
-        <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+        <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} /> */}
         </> : null}
-        {/* Mostly placeholders early in the season: collapsed until Week 12. */}
+        {/* Mostly placeholders early in the season: collapsed until Week 12.
+            Hidden with the Ultimate Loser (Jim, 2026-12-15): its Week 16 pairings read as UL matchups. Restore by uncommenting.
         <details className="collapsible ul-details" open={Number(scoreboard.week) >= 12}>
         <summary>Show the bracket <span>SEEDS AS OF WEEK {scoreboard.week}</span></summary>
         {(() => {
@@ -1101,7 +1105,7 @@ function App() {
             <span>{s.pointsFor != null ? money(s.pointsFor) + " PF" : "TBD"}</span>
           </div>)}
         </div>
-        </details>
+        </details> */}
       </section>
       <section className="section" id="raffle">
         <div className="section-heading">
