@@ -4,7 +4,7 @@
 // after #, so the hash alone can't do this. shot: the element pictured; views without one keep the site icon.
 export const SHARE_VIEWS = {
   dashboard: { title: "Dashboard", hash: "dashboard", shot: ".tv-inline" },
-  rush: { title: "The 100-Yard Rush", hash: "rush", shot: "#rush" },
+  rush: { title: "The Road to the Title", hash: "rush", shot: "#rush" },
   live: { title: "Live", hash: "live", shot: "#scores" },
   games: { title: "Games", hash: "games", shot: "#games" },
   standings: { title: "Standings", hash: "standings", shot: "#standings-odds" },

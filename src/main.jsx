@@ -46,6 +46,7 @@ import { forkFor } from "./lib/injuryForks.js";
 import { drivePeeks, medianEchoes, tdPeeks } from "./lib/tdPeeks.js";
 import TvView, { SurvivorLive } from "./components/TvView.jsx";
 import RushField from "./components/RushField.jsx";
+import RoadToTitle from "./components/RoadToTitle.jsx";
 import { CatchUpCard, useCatchUp } from "./components/CatchUp.jsx";
 import { oddsMove, shortPlay } from "./lib/playText.js";
 import { pingTab, titleTap } from "./lib/usage.js";
@@ -924,8 +925,14 @@ function App() {
         {dashMode === "manager" ? <>{renderMyTeam({ gamedayButton: false })}{myScore ? <PlayoffPath key={myTeamId} seasonOdds={live.seasonOdds} myTeamId={myTeamId} /> : null}{myTeamId ? <TitlePath key={`t${myTeamId}`} seasonOdds={live.seasonOdds} myTeamId={myTeamId} /> : null}{renderGameday()}</>
           : <TvView forks={{ win: winFork, median: medianFork, ticket: ticketFork }} peeks={watchPeeks} scoreboard={scoreboard} guillotine={guillotine} livePlays={livePlayFeed} marquee={live.marquee} survivorFeed={survivorFeed} logos={teamLogos} inline onOpenMatchup={setOpenMatchup} onOpenStat={setStatSheet} catchup={catchup} />}
         {dashMode === "league" ? <div className="rush-dash" id="rush">
+          {/* The Road to the Title takes the Rush's place once the playoff model is there (Jim, 2026-12-15). */}
+          {live.seasonOdds?.dice?.post ? <>
+          <div className="section-heading"><div><span className="section-kicker">PLAYOFFS</span><h2>The Road to the Title <ShareLink section="rush" /></h2></div></div>
+          <RoadToTitle seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+          </> : <>
           <div className="section-heading"><div><span className="section-kicker">RACE TO THE PLAYOFFS</span><h2>The 100-Yard Rush <ShareLink section="rush" /></h2></div></div>
           <RushField seasonOdds={live.seasonOdds} logos={teamLogos} weekStarted={(scoreboard.nflGames || []).some(g => g.state !== "pre")} />
+          </>}
         </div> : null}
         {/* The survivor panel last on the League view too (Jim, 2026-11-26), for everyone, while the pool is down to its last few. */}
         {/* Off once the pool is down to one entry (Jim, 2026-12-03): it lives on the League tab's Survivor card. */}
@@ -962,8 +969,13 @@ function App() {
       {tab === "standings" ? <>
       <section id="standings-odds" className="section">
         <div className="section-heading"><div><span className="section-kicker">WEEK {scoreboard.week} · {seasonOddsWeeksLeft} WEEKS LEFT</span><h2>Standings <ShareLink section="standings-odds" /></h2></div></div>
+        {live.seasonOdds?.dice?.post ? <>
+        <h3 className="survival-heading">The Road to the Title</h3>
+        <RoadToTitle seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+        </> : <>
         <h3 className="survival-heading">The 100-Yard Rush</h3>
         <RushField seasonOdds={live.seasonOdds} logos={teamLogos} weekStarted={(scoreboard.nflGames || []).some(g => g.state !== "pre")} />
+        </>}
         <StandingsTable seasonOdds={live.seasonOdds} logos={teamLogos} liveScores={scores} week={scoreboard.week} />
         <SeedGrid seasonOdds={live.seasonOdds} myTeamId={myTeamId} />
       </section>

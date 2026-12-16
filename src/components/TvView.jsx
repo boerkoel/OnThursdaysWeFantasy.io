@@ -3,6 +3,7 @@ import { money } from "../lib/data.js";
 import { oddsMove, shortPlay } from "../lib/playText.js";
 import { useWakeLock } from "../lib/wakeLock.js";
 import RushField, { RushShift } from "./RushField.jsx";
+import RoadToTitle from "./RoadToTitle.jsx";
 import { LOCKED, MiniNeedle, NeedleRace, useSyncFocus, useSyncedPeek } from "./Needle.jsx";
 import { chopPeeks } from "../lib/tdPeeks.js";
 import { driveRooting, driveStakes } from "../lib/rooting.js";
@@ -563,7 +564,10 @@ export default function TvView({ forks = { win: () => null, median: () => null, 
           {ticketWinner ? <p className="tv-results-line">🎟️ Ticket: {ticketWinner.team}</p> : null}
           {heroSide && hero ? <div className="tv-hero"><small className="mini-needles-label">🏈 LIVE ACTION</small>{hero}</div> : null}
           {/* The 100-Yard Rush (Jim, 2026-11-26) takes the room the on-the-field list had; Live Action covers the drive. */}
-          {showRush ? <div className="tv-rush"><small className="mini-needles-label">🏈 100-YARD RUSH</small>
+          {/* In the playoffs, the Road to the Title and its race needles (Jim, 2026-12-15). */}
+          {showRush ? seasonOdds?.dice?.post ? <div className="tv-rush"><small className="mini-needles-label">🛣️ ROAD TO THE TITLE</small>
+            <RoadToTitle seasonOdds={seasonOdds} logos={logos} scores={scores} games={games} week={scoreboard.week} compact /></div>
+            : <div className="tv-rush"><small className="mini-needles-label">🏈 100-YARD RUSH</small>
             <RushField seasonOdds={seasonOdds} logos={logos} weekStarted={games.some(g => g.state !== "pre")} compact /></div> : null}
           {/* Survivor left Watch mode for room (Jim, 2026-11-21): managers with entries see them in their game-day view. */}
           {field.length && !showRush ? <div className="tv-field"><small className="mini-needles-label">ON THE FIELD NOW</small>
