@@ -132,7 +132,7 @@ const normal = () => Math.sqrt(-2 * Math.log(Math.max(rng(), 1e-12))) * Math.cos
 const counts = new Map(teamIds.map(id => [id, { playoffs: 0, bye: 0, top: 0, last: 0, seedSum: 0, seeds: teamIds.map(() => 0), pointsSum: 0, raffle: 0, title: 0, second: 0, third: 0, ultimateLoser: 0, losersCup: 0 }]));
 
 // Postseason, simulated in full each run. Championship: #3v#6 and #4v#5 in
-// week 15, then #1 plays the lowest remaining seed and #2 the other, final in
+// week 15, then #1 plays the 4/5 winner and #2 the 3/6 winner (no reseeding, Jim 2026-12-15), final in
 // week 17. Ultimate Loser (lower score advances): non-playoff seeds 12..7 as
 // #1-#6, the lower-ranked week-15 loser #7 and the higher-ranked #8; 1v8, 2v7,
 // 3v6, 4v5 in week 16, reseeded semifinals in week 17, final in week 18.
@@ -156,9 +156,8 @@ function simulatePostseason(seedOrder) {
   const qfWeek = regularSeasonWeeks + 1;
   const [winner36, loser36] = play(seedOrder[2], seedOrder[5], qfWeek, false);
   const [winner45, loser45] = play(seedOrder[3], seedOrder[4], qfWeek, false);
-  const lowestFirst = [winner36, winner45].sort((a, b) => seedOf(b) - seedOf(a));
-  const [finalist1, semiLoser1] = play(seedOrder[0], lowestFirst[0], qfWeek + 1, false);
-  const [finalist2, semiLoser2] = play(seedOrder[1], lowestFirst[1], qfWeek + 1, false);
+  const [finalist1, semiLoser1] = play(seedOrder[0], winner45, qfWeek + 1, false);
+  const [finalist2, semiLoser2] = play(seedOrder[1], winner36, qfWeek + 1, false);
   const [champion, runnerUp] = play(finalist1, finalist2, qfWeek + 2, false);
   const [third] = play(semiLoser1, semiLoser2, qfWeek + 2, false);   // third-place game, same week as the final
 

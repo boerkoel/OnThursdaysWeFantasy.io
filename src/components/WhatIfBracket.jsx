@@ -6,7 +6,7 @@ import { SIMS, matching, reach, rootFor, simulateBrackets, slotOdds } from "../l
 // in, and the rest of the bracket, the how-far table and the root-for list update to the seasons where it happens.
 const share = p => p <= 0 ? "–" : p >= 1 ? "100%" : p < 0.005 ? "<1%" : p > 0.995 ? ">99%" : `${Math.round(p * 100)}%`;
 const SLOT_LABEL = { seed1: "#1 · BYE", seed2: "#2 · BYE", seed3: "#3", seed4: "#4", seed5: "#5", seed6: "#6",
-  semiA: "Lowest seed left", semiB: "Other QF winner", finalA: "#1's side", finalB: "#2's side", champion: "🏆 Champion" };
+  semiA: "4/5 winner", semiB: "3/6 winner", finalA: "#1's side", finalB: "#2's side", champion: "🏆 Champion" };
 
 function Slot({ k, odds, picks, onPick, name, logo, me, proj }) {
   const picked = picks[k];
@@ -84,9 +84,9 @@ export default function WhatIfBracket({ seasonOdds, logos = {}, myTeamId }) {
       ) : null}
       {n ? <>
         <div className="bracket">
-          <div className="bracket-round reseed-next">
+          <div className="bracket-round">
             <div className="bracket-round-title">WEEK 15 · QUARTERFINALS</div>
-            <div className="bracket-games">{game("seed3", "seed6")}{game("seed4", "seed5")}</div>
+            <div className="bracket-games">{game("seed4", "seed5")}{game("seed3", "seed6")}</div>
           </div>
           <div className="bracket-round">
             <div className="bracket-round-title">WEEK 16 · SEMIFINALS</div>

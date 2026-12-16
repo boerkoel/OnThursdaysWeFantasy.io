@@ -972,11 +972,11 @@ function App() {
           <div><span className="section-kicker">ROAD TO THE TITLE</span><h2>2026 Playoffs <ShareLink section="playoffs" /></h2></div>
           <span className="record-count">{playoffs.status === "ACTIVE" ? "PLAYOFFS ACTIVE" : live.seasonOdds?.dice?.post ? "WHAT IF · TAP TO PENCIL IN" : "PROJECTED FROM CURRENT STANDINGS"}</span>
         </div>
-        <Explain className="playoff-intro" lead="Six teams qualify; the top two get byes.">Seeding goes by record (head-to-head plus median wins), with total points breaking ties. Teams are reseeded after the quarterfinals: the #1 seed plays the lowest remaining seed (dashed lines).</Explain>
+        <Explain className="playoff-intro" lead="Six teams qualify; the top two get byes.">Seeding goes by record (head-to-head plus median wins), with total points breaking ties. No reseeding: #1 plays the 4/5 winner and #2 the 3/6 winner.</Explain>
         {/* The what-if bracket (Jim, 2026-12-03); the plain projected bracket if the model isn't there. */}
         {live.seasonOdds?.dice?.post ? <WhatIfBracket seasonOdds={live.seasonOdds} logos={teamLogos} myTeamId={myTeamId} /> : <>
         <div className="bracket">
-          <div className="bracket-round reseed-next">
+          <div className="bracket-round">
             <div className="bracket-round-title">WEEK 15 · QUARTERFINALS</div>
             <div className="bracket-games">
               {playoffs.schedule.filter(g => g.round === "Quarterfinal").map(g => {
@@ -996,7 +996,7 @@ function App() {
                   top={{ label: "#" + g.homeSeed + " · BYE", team: g.homeTeam || "TBD" }}
                   bottom={g.awayTeam
                     ? { label: "#" + g.awaySeed, team: g.awayTeam }
-                    : { label: "RESEED", team: g.homeSeed === 1 ? "Lowest remaining seed" : "Highest remaining seed" }} />)}
+                    : { label: "QF WINNER", team: g.homeSeed === 1 ? "#4/#5 winner" : "#3/#6 winner" }} />)}
               </div>
             </div>
           </div>

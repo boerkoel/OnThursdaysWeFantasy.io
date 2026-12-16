@@ -223,7 +223,8 @@ const playoffTeamCount = Number(settings.settings?.scheduleSettings?.playoffTeam
 // ESPN's playoffSeedingRule is the TIEBREAKER (TOTAL_POINTS_SCORED here): seeds go by record (H2H + median wins),
 // points for breaks ties (Jim, 2026-10-26).
 const playoffSeedingRule = settings.settings?.scheduleSettings?.playoffSeedingRule || "TOTAL_POINTS_SCORED";
-const playoffReseed = Boolean(settings.settings?.scheduleSettings?.playoffReseed);
+// No reseeding (Jim, 2026-12-15: ESPN runs a fixed bracket), whatever ESPN's playoffReseed setting says.
+const playoffReseed = false;
 
 const allBySeed = [...standings].sort((a,b)=>b.wins-a.wins || a.losses-b.losses || b.pointsFor-a.pointsFor);
 const playoffSeeds = allBySeed.slice(0, playoffTeamCount).map((team,index)=>({...team,seed:index+1}));
@@ -231,18 +232,16 @@ const nonPlayoffTeams = allBySeed.slice(playoffTeamCount).map((team,index)=>({..
 
 const playoffSeedMap = new Map(playoffSeeds.map(t=>[t.seed,t]));
 const week15Completed = matchups.filter(m=>m.week===15 && m.completed);
-// Semifinals are reseeded: once the quarterfinals are final, the #1 seed plays
-// the lowest remaining seed (the higher seed number) and #2 plays the other.
-const quarterfinalWinnerSeeds = week15Completed
-  .map(m => playoffSeeds.find(s => s.id === (m.winner === "HOME" ? m.homeTeamId : m.awayTeamId))?.seed)
-  .filter(seed => seed >= 3)
-  .sort((a,b) => b - a);
-const semifinalOpponentSeed = { 1: quarterfinalWinnerSeeds[0], 2: quarterfinalWinnerSeeds[1] };
+// Fixed bracket, no reseeding: #1 plays the 4/5 winner and #2 the 3/6 winner.
+const quarterfinalWinnerSeed = (a, b) => {
+  const m = week15Completed.find(m => [m.homeTeamId, m.awayTeamId].includes(playoffSeedMap.get(a)?.id));
+  return m ? playoffSeeds.find(s => s.id === (m.winner === "HOME" ? m.homeTeamId : m.awayTeamId))?.seed : undefined;
+};
 const playoffSchedule = [
-  {id:"qf1",week:15,round:"Quarterfinal",homeSeed:3,awaySeed:6},
-  {id:"qf2",week:15,round:"Quarterfinal",homeSeed:4,awaySeed:5},
-  {id:"sf1",week:16,round:"Semifinal",homeSeed:1,homeBye:true,awaySeed:quarterfinalWinnerSeeds.length === 2 ? semifinalOpponentSeed[1] : undefined},
-  {id:"sf2",week:16,round:"Semifinal",homeSeed:2,homeBye:true,awaySeed:quarterfinalWinnerSeeds.length === 2 ? semifinalOpponentSeed[2] : undefined},
+  {id:"qf1",week:15,round:"Quarterfinal",homeSeed:4,awaySeed:5},
+  {id:"qf2",week:15,round:"Quarterfinal",homeSeed:3,awaySeed:6},
+  {id:"sf1",week:16,round:"Semifinal",homeSeed:1,homeBye:true,awaySeed:quarterfinalWinnerSeed(4, 5)},
+  {id:"sf2",week:16,round:"Semifinal",homeSeed:2,homeBye:true,awaySeed:quarterfinalWinnerSeed(3, 6)},
   {id:"final",week:17,round:"Championship"},
   {id:"third",week:17,round:"Third Place"}
 ].map(g=>({

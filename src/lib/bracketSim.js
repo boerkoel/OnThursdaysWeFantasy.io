@@ -3,8 +3,8 @@
 // browser from season-odds.js's model (dice, plus dice.post for the playoff weeks), the same rules as
 // simulatePostseason there. Penciling a team into a slot keeps only the seasons where that happens.
 //
-// Slots (team index per simulated season): seed1..seed6; semiA / semiB = who #1 / #2 meet in the semifinals (#1
-// plays the lowest remaining seed); finalA / finalB = the semifinal winners on #1's / #2's side; champion.
+// Slots (team index per simulated season): seed1..seed6; semiA / semiB = who #1 / #2 meet in the semifinals (the
+// 4/5 and 3/6 winners: no reseeding, Jim 2026-12-15); finalA / finalB = the semifinal winners on #1's / #2's side; champion.
 export const SLOTS = ["seed1", "seed2", "seed3", "seed4", "seed5", "seed6", "semiA", "semiB", "finalA", "finalB", "champion"];
 export const SIMS = 10000;
 
@@ -48,13 +48,11 @@ export function simulateBrackets(m, sims = SIMS) {
     order.sort((a, b) => wins[b] - wins[a] || pf[b] - pf[a]);
     const seed = order.slice(0, 6);
     seed.forEach((j, k) => { out[`seed${k + 1}`][s] = j; });
-    const seedOf = j => seed.indexOf(j);
     // Ties go to the higher seed, as in season-odds.js.
     const play = (a, b, k) => { const sa = postScore(k, a), sb = postScore(k, b); return sa >= sb ? [a, b] : [b, a]; };
     const [w36] = play(seed[2], seed[5], 0), [w45] = play(seed[3], seed[4], 0);
-    const [low, high] = seedOf(w36) > seedOf(w45) ? [w36, w45] : [w45, w36];
-    out.semiA[s] = low; out.semiB[s] = high;
-    const [fa] = play(seed[0], low, 1), [fb] = play(seed[1], high, 1);
+    out.semiA[s] = w45; out.semiB[s] = w36;
+    const [fa] = play(seed[0], w45, 1), [fb] = play(seed[1], w36, 1);
     out.finalA[s] = fa; out.finalB[s] = fb;
     out.champion[s] = play(fa, fb, 2)[0];
   }
