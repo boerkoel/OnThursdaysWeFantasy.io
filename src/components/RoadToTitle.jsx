@@ -24,7 +24,7 @@ const ROADS = {
     more: "Week 15 quarterfinals (the top two have byes), Week 16 semifinals, Week 17 final."
   },
   redemption: {
-    stops: [["RD 1", 16], ["SEMIS", 17], ["FINAL", 18], ["🥄"]], icon: "🥄", done: "🥄 CUP WINNER", off: "OUT", crash: "💥", lanes: 10,
+    stops: [["RD 1", 16], ["SEMIS", 17], ["FINAL", 18], ["🥄"]], icon: "🥄", done: "🥄 CUP WINNER", off: "OUT", crash: "💥", lanes: 8, sure: true,
     rows: B => loserReach(B).map(r => ({ j: r.j, in: r.entrant, s1: r.cupSemi, s2: r.cupFinal, end: r.losersCup })),
     detail: ["Cup semis", "Cup final", "Cup"], races: ["losersCupOdds"],
     lead: "The Losers' Cup side: win in Week 16 and you're on the road to $100 and a little redemption.",
@@ -104,7 +104,8 @@ export function Road({ kind = "title", seasonOdds, logos = {}, scores = [], game
   const stage = r => r.s1 + r.s2 + r.end;
   // The title road: the six. The losers' roads: everyone who could still be in that bracket (until Week 15 is
   // over, the four quarterfinalists who might drop into it ride along, dimmed).
-  const lanes = now.rows.filter(r => r.in >= (kind === "title" ? 0.5 : 0.01)).sort((a, b) => b.end - a.end || stage(b) - stage(a) || b.in - a.in).slice(0, road.lanes);
+  // sure: only teams already in the bracket, no Week 15 maybes (Jim, 2026-12-15)
+  const lanes = now.rows.filter(r => r.in >= (road.sure ? 0.999 : kind === "title" ? 0.5 : 0.01)).sort((a, b) => b.end - a.end || stage(b) - stage(a) || b.in - a.in).slice(0, road.lanes);
   if (!lanes.length) return null;
   // Where a team left the road: the last stop it was sure to reach.
   const leftAt = r => r.s2 >= 0.999 ? 2 : r.s1 >= 0.999 ? 1 : 0;
