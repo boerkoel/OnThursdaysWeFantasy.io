@@ -298,7 +298,7 @@ function useIdleCursor() {
 // On a phone (Jim, 2026-11-02: one always-on snapshot, the detail is in Primetime view): shorter tiles (the
 // odds alone under the dial, players left beside the scores), races as compact rows, chip columns on one line
 // each, results on one line, a smaller ticker that covers nothing, and no "on the field" list.
-export default function TvView({ forks = { win: () => null, median: () => null, ticket: () => null }, peeks = { win: () => [], median: () => [], ticket: () => [] }, scoreboard, guillotine, livePlays, marquee, survivorFeed, seasonOdds = null, logos = {}, onClose, catchup = null, overlay = null, inline = false, onOpenMatchup = null, onOpenStat = null }) {
+export default function TvView({ forks = { win: () => null, median: () => null, ticket: () => null }, peeks = { win: () => [], median: () => [], ticket: () => [] }, scoreboard, guillotine, livePlays, marquee, survivorFeed, seasonOdds = null, logos = {}, onClose, catchup = null, overlay = null, inline = false, onOpenMatchup = null, onOpenStat = null, playoffs = false }) {
   // inline (Jim, 2026-11-21): the Dashboard's League view, a block in the page: no scroll lock, wake lock or controls.
   useWakeLock(!inline);
   useScreenBelow(!inline);
@@ -322,6 +322,7 @@ export default function TvView({ forks = { win: () => null, median: () => null, 
     return () => document.removeEventListener("fullscreenchange", on);
   }, []);
   const scores = scoreboard.scores || [], games = scoreboard.nflGames || [];
+  const postseason = playoffs || Boolean(seasonOdds?.dice?.post);   // no median or ticket races in the playoffs
   // Inline ticket needles (Jim, 2026-11-21): the top 4 until the top two hold 75%+ of the chance, then those two.
   const ticketTop = scores.map(t => Number(t.topScoreProbability) || 0).sort((x, y) => y - x);
   const ticketShown = ticketTop[0] + (ticketTop[1] || 0) >= 75 ? 2 : 4;
@@ -548,7 +549,8 @@ export default function TvView({ forks = { win: () => null, median: () => null, 
           })}</div> : null}
         </section>
         <aside className="tv-side">
-          {/* Inline, the median and ticket needles open them as pop-ups (Jim, 2026-11-22). */}
+          {/* Inline, the median and ticket needles open them as pop-ups (Jim, 2026-11-22). Gone in the playoffs (Jim, 2026-12-17). */}
+          {postseason ? null : <>
           <div onClick={inline && onOpenStat ? () => onOpenStat("median") : undefined} style={inline ? { cursor: "pointer" } : undefined}>
           <NeedleRace label="MEDIAN LINE" compact max={inline ? null : narrow ? 2 : 4} even={inline} pick="stake" onSwap={swapped("📏")} items={scores.map(s => ({ team: s, p: was("med", s, Number(s.aboveMedianProbability)), from: s.liveAboveFrom, fork: forks.median(s), peeks: livePeeks(peeks.median(s), s) }))}
             sides={["below", "above"]} colors={MEDIAN_COLORS} band={[30, 70]} words={{ likely: ["likely below", "likely above"], locked: ["❌ below", "✅ above"] }}
@@ -557,11 +559,12 @@ export default function TvView({ forks = { win: () => null, median: () => null, 
           {ticketWinner ? null : <div onClick={inline && onOpenStat ? () => onOpenStat("ticket") : undefined} style={inline ? { cursor: "pointer" } : undefined}><NeedleRace minShown={inline ? ticketShown : 2} even={inline} label="🎟️ TICKET RACE" compact max={inline ? ticketShown : 2} onSwap={swapped("🎟️")} items={scores.map(s => ({ team: s, p: was("ticket", s, Number(s.topScoreProbability)), from: s.liveTopFrom, fork: forks.ticket(s), peeks: livePeeks(peeks.ticket(s), s) }))}
             sides={["no ticket", "ticket"]} colors={["#8b8e86", "#e6c85c"]} words={{ likely: ["long shots", "near lock"], locked: ["❌ out", "🎟️ locked"] }} implied="left"
             fixed chipOdds="right" stakes={scores} history={scoreboard.raffleHistory?.week === scoreboard.week ? scoreboard.raffleHistory.points : []} games={games} /></div>}
+          </>}
           {gWeek && guillotine.teams?.length ? <NeedleRace minShown={2} label="🪓 CHOPPING BLOCK" compact max={2} onSwap={swapped("🪓")} items={guillotine.teams.map(t => ({ team: { ...t, lineup: { starters: t.lineup || [] } }, p: Number(t.chopProbability), from: t.liveChopFrom, peeks: livePeeks(chopPeeks({ ...t, lineup: onDrive(t.lineup) }, guillotine.teams, games), { lineup: { starters: t.lineup || [] } }).map(pk => ({ ...pk, sync: true })) }))}
             good="left" sides={["safe", "chopped"]} colors={["#8fd087", "#d98a86"]} words={{ likely: ["likely safe", "likely chopped"], locked: ["✅ safe", "🪓 chopped"] }} implied="left"
             stakes={guillotine.teams.map(t => ({ lineup: { starters: t.lineup || [] } }))} games={games} /> : null}
           {/* Once the ticket is locked, the chopping block takes its place and it's one line below (Jim, 2026-11-09). */}
-          {ticketWinner ? <p className="tv-results-line">🎟️ Ticket: {ticketWinner.team}</p> : null}
+          {ticketWinner && !postseason ? <p className="tv-results-line">🎟️ Ticket: {ticketWinner.team}</p> : null}
           {heroSide && hero ? <div className="tv-hero"><small className="mini-needles-label">🏈 LIVE ACTION</small>{hero}</div> : null}
           {/* The 100-Yard Rush (Jim, 2026-11-26) takes the room the on-the-field list had; Live Action covers the drive. */}
           {/* In the playoffs, the Road to the Title and its race needles (Jim, 2026-12-15). */}

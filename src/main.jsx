@@ -405,7 +405,7 @@ function App() {
     .map(s => s.teamId));
   const medianDotClass = s => {
     const odds = aboveMedianOdds(s);
-    if (odds == null) return "";
+    if (odds == null || medianOver) return "";
     if (projectedMedianEdgeTeams.has(s.teamId)) return "projection-dot yellow";
     return odds > 50 ? "projection-dot green" : "projection-dot red";
   };
@@ -436,6 +436,9 @@ function App() {
   const followedTeams = useFollowedTeams();
   const [openMatchup, setOpenMatchup] = useState(null);
   const [statSheet, setStatSheet] = useState(null);   // "median" | "ticket": the Dashboard needles' pop-ups
+  // No median wins or raffle tickets in the playoffs (Jim, 2026-12-17): their panels and needles go once the playoff model is in.
+  const medianOver = Boolean(live.seasonOdds?.dice?.post);
+  const noRaces = t => medianOver ? { ...t, aboveMedianProbability: null, topScoreProbability: null } : t;   // for the night-game stakes
   const [detailView, setDetailView] = useState("odds");
   const pairOf = matchupId => { const pair = scores.filter(s => s.matchupId === matchupId); return pair.length === 2 ? pair : null; };
   const isFollowed = matchupId => Boolean(pairOf(matchupId)?.some(t => followedTeams.includes(Number(t.teamId))));
@@ -551,7 +554,7 @@ function App() {
   };
   // What's at stake tonight for each side, right under the matchup (nightStakes; Jim, 2026-11-09).
   const renderStakes = matchupId => {
-    const items = (pairOf(matchupId) || []).map(t => nightStakes({ scores, nflGames: scoreboard.nflGames, team: t })).filter(Boolean);
+    const items = (pairOf(matchupId) || []).map(t => nightStakes({ scores: scores.map(noRaces), nflGames: scoreboard.nflGames, team: noRaces(t) })).filter(Boolean);
     return items.length ? <div className="matchup-stakes">{items.map(x => <div key={x.team}>
       <p><b>{x.label} · {x.team}:</b> {x.play}</p>
       <ul>{x.bullets.map(b => <li key={b.label}><span>{b.label}</span> {b.text}</li>)}</ul>
@@ -658,12 +661,12 @@ function App() {
     if (opp && !(skipWin && open(s.winProbability))) needles.push(<MiniNeedle key="win" team={s} stakes={[s, opp]} fork={open(s.winProbability) ? winFork(opp, s) : null} peeks={open(s.winProbability) ? winPeeks(opp, s) : []}
       p={Number(s.winProbability)} from={s.liveWinFrom} sides={["lose", "win"]} colors={[RED, GREEN]}
       caption={result(s.winProbability, `✅ Beat ${opp.team}`, `❌ Lost to ${opp.team}`, `vs ${opp.team}`)} history={thisWeek(scoreboard.winHistory)} games={games} />);
-    if (s.aboveMedianProbability != null) needles.push(<MiniNeedle key="median" team={s} stakes={scores} fork={open(s.aboveMedianProbability) ? medianFork(s) : null} peeks={open(s.aboveMedianProbability) ? medianPeeks(s) : []}
+    if (!medianOver && s.aboveMedianProbability != null) needles.push(<MiniNeedle key="median" team={s} stakes={scores} fork={open(s.aboveMedianProbability) ? medianFork(s) : null} peeks={open(s.aboveMedianProbability) ? medianPeeks(s) : []}
       p={Number(s.aboveMedianProbability)} from={s.liveAboveFrom} sides={["below", "above"]} colors={MEDIAN_COLORS} band={[NEAR_MEDIAN_MIN, NEAR_MEDIAN_MAX]}
       caption={result(s.aboveMedianProbability, "✅ Above the median", "❌ Below the median", "median line")} history={thisWeek(scoreboard.medianHistory)} games={games} />);
     // The ticket while it's a real shot, or was one at any point this week (its ride stays).
     const ticketPeak = Math.max(Number(s.topScoreProbability) || 0, ...thisWeek(scoreboard.raffleHistory).map(x => Number(x.p?.[s.teamId]) || 0));
-    if (ticketPeak >= 3) needles.push(<MiniNeedle key="ticket" team={s} stakes={scores} fork={open(s.topScoreProbability) ? ticketFork(s) : null} peeks={open(s.topScoreProbability) ? ticketPeeks(s) : []}
+    if (!medianOver && ticketPeak >= 3) needles.push(<MiniNeedle key="ticket" team={s} stakes={scores} fork={open(s.topScoreProbability) ? ticketFork(s) : null} peeks={open(s.topScoreProbability) ? ticketPeeks(s) : []}
       p={Number(s.topScoreProbability)} from={s.liveTopFrom} fixed sides={["no ticket", "ticket"]} colors={["#8b8e86", "#e6c85c"]}
       caption={result(s.topScoreProbability, "🎟️ Ticket locked", "🎟️ top score", "🎟️ top score")} history={thisWeek(scoreboard.raffleHistory)} games={games} />);
     const gid = managerLinks[String(s.teamId)]?.guillotine;
@@ -924,7 +927,7 @@ function App() {
           <button type="button" className="dash-full" onClick={() => dashMode === "league" ? setTv(true) : openGameday()} disabled={dashMode === "manager" && !myScore} title="Full screen">⛶</button>
         </div>
         {dashMode === "manager" ? <>{renderMyTeam({ gamedayButton: false })}{myScore ? <PlayoffPath key={myTeamId} seasonOdds={live.seasonOdds} myTeamId={myTeamId} /> : null}{myTeamId ? <TitlePath key={`t${myTeamId}`} seasonOdds={live.seasonOdds} myTeamId={myTeamId} /> : null}{renderGameday()}</>
-          : <TvView forks={{ win: winFork, median: medianFork, ticket: ticketFork }} peeks={watchPeeks} scoreboard={scoreboard} guillotine={guillotine} livePlays={livePlayFeed} marquee={live.marquee} survivorFeed={survivorFeed} logos={teamLogos} inline onOpenMatchup={setOpenMatchup} onOpenStat={setStatSheet} catchup={catchup} />}
+          : <TvView forks={{ win: winFork, median: medianFork, ticket: ticketFork }} peeks={watchPeeks} scoreboard={scoreboard} guillotine={guillotine} livePlays={livePlayFeed} marquee={live.marquee} survivorFeed={survivorFeed} logos={teamLogos} inline playoffs={medianOver} onOpenMatchup={setOpenMatchup} onOpenStat={setStatSheet} catchup={catchup} />}
         {dashMode === "league" ? <div className="rush-dash" id="rush">
           {/* The Road to the Title takes the Rush's place once the playoff model is there (Jim, 2026-12-15). */}
           {live.seasonOdds?.dice?.post ? <>
@@ -952,10 +955,10 @@ function App() {
           : status === "LIVE" ? "The league is live. Here’s how everyone is doing."
           : status === "FINAL" ? "Every game is final. Here’s how the week shook out."
           : "Between games. Here’s where everyone stands."}</p></div>
-        <div className="hero-stat"><strong>{scoreboard.projectedMedian != null ? money(scoreboard.projectedMedian) : "—"}</strong><span>Projected median</span></div>
+        {medianOver ? null : <div className="hero-stat"><strong>{scoreboard.projectedMedian != null ? money(scoreboard.projectedMedian) : "—"}</strong><span>Projected median</span></div>}
       </section>
       <LeagueWire stories={live.marquee.stories || []} status={status} week={live.marquee.week ?? scoreboard.week} onOpen={openWireStory} />
-      <PrimetimeWatch scores={scores} nflGames={scoreboard.nflGames || []} guillotine={Number(guillotine.week) === Number(scoreboard.week) ? guillotine : null} logos={teamLogos} week={scoreboard.week} />
+      <PrimetimeWatch scores={scores.map(noRaces)} nflGames={scoreboard.nflGames || []} guillotine={Number(guillotine.week) === Number(scoreboard.week) ? guillotine : null} logos={teamLogos} week={scoreboard.week} />
       <section id="scores" className="section">
         <div className="section-heading"><div><span className="section-kicker">RIGHT NOW</span><h2>Week {scoreboard.week} Scores <ShareLink section="scores" /></h2></div>
           <span className="scores-actions">
@@ -968,8 +971,7 @@ function App() {
           {(myMatchupId != null ? [myMatchupId, ...orderedMatchups.filter(id => id !== myMatchupId)] : orderedMatchups).map(id => primetimeView ? <React.Fragment key={id}>{renderMatchupRow(id)}{renderPrimetime(id)}</React.Fragment> : renderMatchupRow(id))}
         </div>
       </section>
-      {renderRaffle()}
-      {renderMedian()}
+      {medianOver ? null : <>{renderRaffle()}{renderMedian()}</>}
       <AccuracyScorecard scorecard={scoreboard.scorecard} />
       </> : null}
 
