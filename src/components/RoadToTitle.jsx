@@ -23,12 +23,13 @@ const ROADS = {
     lead: "Each playoff team drives its own lane to the title. The car sits at how far it's expected to go; hollow marker: where the week started.",
     more: "Week 15 quarterfinals (the top two have byes), Week 16 semifinals, Week 17 final."
   },
+  // Option A (Jim, 2026-12-17): the six non-playoff teams, mirroring the playoffs: Weeks 15-17, byes for 7th and 8th.
   redemption: {
-    stops: [["RD 1", 16], ["SEMIS", 17], ["FINAL", 18], ["🥄"]], icon: "🥄", done: "🥄 CUP WINNER", off: "OUT", crash: "💥", lanes: 8, sure: true,
-    rows: B => loserReach(B).map(r => ({ j: r.j, in: r.entrant, s1: r.cupSemi, s2: r.cupFinal, end: r.losersCup })),
+    stops: [["RD 1", 15], ["SEMIS", 16], ["FINAL", 17], ["🥄"]], icon: "🥄", done: "🥄 CUP WINNER", off: "OUT", crash: "💥", lanes: 6, sure: true,
+    rows: B => loserReach(B).map(r => ({ j: r.j, in: r.cup, s1: r.cupSemi, s2: r.cupFinal, end: r.losersCup })),
     detail: ["Cup semis", "Cup final", "Cup"], races: ["losersCupOdds"],
-    lead: "The Losers' Cup side: win in Week 16 and you're on the road to $100 and a little redemption.",
-    more: "Week 16's first round sends each winner here; the Cup side is reseeded best vs worst for the Week 17 semifinals, and the Week 18 final's higher score takes the $100."
+    lead: "The Losers' Cup: the six teams that missed the playoffs, playing for $100 and a little redemption.",
+    more: "It mirrors the playoffs: Week 15 is 10th v 11th and 9th v 12th, 7th and 8th have byes and meet the winners in Week 16, and the Week 17 final takes the $100."
   },
   humiliation: {
     stops: [["RD 1", 16], ["SEMIS", 17], ["FINAL", 18], ["🪦"]], icon: "🪦", done: "🪦 ULTIMATE LOSER", off: "SAFE", crash: "😮‍💨", lanes: 10,

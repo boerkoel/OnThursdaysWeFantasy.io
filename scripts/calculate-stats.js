@@ -323,76 +323,68 @@ function completedUltimateLoserGame(teamAId, teamBId, week) {
   };
 }
 
-function reseededPairs(teamsInRound) {
-  const ordered = [...teamsInRound].sort((a,b)=>a.seed-b.seed);
-  const pairs = [];
-  for (let i=0; i<ordered.length/2; i++) {
-    pairs.push({home:ordered[i], away:ordered[ordered.length-1-i]});
-  }
-  return pairs;
-}
-
-const ulRound16Pairs = [
-  {home:ultimateEntrants.find(t=>t.seed===1),away:ultimateEntrants.find(t=>t.seed===8)},
-  {home:ultimateEntrants.find(t=>t.seed===2),away:ultimateEntrants.find(t=>t.seed===7)},
-  {home:ultimateEntrants.find(t=>t.seed===3),away:ultimateEntrants.find(t=>t.seed===6)},
-  {home:ultimateEntrants.find(t=>t.seed===4),away:ultimateEntrants.find(t=>t.seed===5)}
-].filter(p=>p.home && p.away);
-
 // The current week counts as over once every NFL game in it is final.
 const latestScoreboard = await readJson("data/current/scoreboard.json").catch(() => null);
 const currentWeekFinal = Number(latestScoreboard?.week) === currentWeek &&
   (latestScoreboard?.nflGames || []).length > 0 && latestScoreboard.nflGames.every(g => g.completed);
-for (const week of [16, 17, 18]) await loadUltimateLoserWeek(week);
+for (const week of [15, 16, 17, 18]) await loadUltimateLoserWeek(week);
 
 const entrantOf = id => ultimateEntrants.find(t=>t.teamId===id);
-const playRound = (pairs, week) => pairs.map(p=>completedUltimateLoserGame(p.home.teamId,p.away.teamId,week)).filter(Boolean);
-// Next round's pairs once every game in this one is final.
-const nextPairs = (results, count, pick) => results.length === count
-  ? reseededPairs(results.map(r=>entrantOf(pick(r))).filter(Boolean))
-  : [];
+// Option A (Jim, 2026-12-17). The Losers' Cup mirrors the playoffs: 10th v 11th and 9th v 12th in Week 15, 7th and
+// 8th (byes) meet the winners in Week 16, the final in Week 17. The Ultimate Loser takes in each loss: Week 16 the
+// 10/11 loser v the 4/5 quarterfinal loser and the 9/12 loser v the 3/6 loser, Week 17 those games' lower scores v
+// the Cup semifinal losers (7th's semi, 8th's), Week 18 the lower score is the Ultimate Loser. Ties go against the
+// worse regular-season team, so each game's home side (team A) is the worse one.
+const rankOf = e => e?.regularSeasonSeed ?? e?.playoffSeed ?? 99;
+const pair = (a, b) => a?.teamId && b?.teamId ? (rankOf(a) > rankOf(b) ? {home:a, away:b} : {home:b, away:a}) : null;
+const bySeed = seed => ultimateEntrants.find(t=>t.regularSeasonSeed===seed);
+const qfLoser = seeds => entrantOf(playoffLosers.find(l=>seeds.includes(l.playoffSeed))?.teamId);
+const playRound = (pairs, week) => pairs.map(p=>p ? completedUltimateLoserGame(p.home.teamId,p.away.teamId,week) : null);
+const won = r => entrantOf(r?.winnerId), lost = r => entrantOf(r?.loserId);
 
-const ulRound16Results = playRound(ulRound16Pairs, 16);
-const ulRound17Pairs = nextPairs(ulRound16Results, 4, r=>r.loserId);
-const cupRound17Pairs = nextPairs(ulRound16Results, 4, r=>r.winnerId);
-const ulRound17Results = playRound(ulRound17Pairs, 17);
+const cupRound15Pairs = [pair(bySeed(10), bySeed(11)), pair(bySeed(9), bySeed(12))];
+const cupRound15Results = playRound(cupRound15Pairs, 15);
+const cupRound16Pairs = [pair(bySeed(7), won(cupRound15Results[0])), pair(bySeed(8), won(cupRound15Results[1]))];
+const cupRound16Results = playRound(cupRound16Pairs, 16);
+const cupRound17Pairs = [pair(won(cupRound16Results[0]), won(cupRound16Results[1]))];
 const cupRound17Results = playRound(cupRound17Pairs, 17);
-const ulRound18Pairs = nextPairs(ulRound17Results, 2, r=>r.loserId);
-const cupRound18Pairs = nextPairs(cupRound17Results, 2, r=>r.winnerId);
+const ulRound16Pairs = [pair(lost(cupRound15Results[0]), qfLoser([4,5])), pair(lost(cupRound15Results[1]), qfLoser([3,6]))];
+const ulRound16Results = playRound(ulRound16Pairs, 16);
+const ulRound17Pairs = [pair(lost(ulRound16Results[0]), lost(cupRound16Results[0])), pair(lost(ulRound16Results[1]), lost(cupRound16Results[1]))];
+const ulRound17Results = playRound(ulRound17Pairs, 17);
+const ulRound18Pairs = [pair(lost(ulRound17Results[0]), lost(ulRound17Results[1]))];
 const ulRound18Results = playRound(ulRound18Pairs, 18);
-const cupRound18Results = playRound(cupRound18Pairs, 18);
 
-const gameOf = (p, results, extra) => {
-  const r = results.find(x=>x.teamAId===p.home.teamId);
-  return {
-    ...extra,
-    homeSeed:p.home.seed,awaySeed:p.away.seed,
-    homeTeam:p.home.team,awayTeam:p.away.team,
-    ...(r ? {homeScore:r.teamAScore,awayScore:r.teamBScore,loser:entrantOf(r.loserId)?.team,winner:entrantOf(r.winnerId)?.team} : {})
-  };
-};
+const gameOf = (p, r, extra, labels) => ({
+  ...extra,
+  homeSeed:p?.home.seed ?? null,awaySeed:p?.away.seed ?? null,
+  homeTeam:p?.home.team ?? labels[0],awayTeam:p?.away.team ?? labels[1],
+  ...(r ? {homeScore:r.teamAScore,awayScore:r.teamBScore,loser:entrantOf(r.loserId)?.team,winner:entrantOf(r.winnerId)?.team} : {})
+});
+const roundOf = (pairs, results, extra, labels) => pairs.map((p,i)=>gameOf(p, results[i], {...extra, id:`${extra.id}${pairs.length > 1 ? i+1 : ""}`}, labels[i]));
 const ultimateLoserSchedule = [
-  ...ulRound16Pairs.map((p,i)=>gameOf(p,ulRound16Results,{id:`ul-qf${i+1}`,week:16,round:"Quarterfinal"})),
-  ...ulRound17Pairs.map((p,i)=>gameOf(p,ulRound17Results,{id:`ul-sf${i+1}`,week:17,round:"Semifinal",reseeded:true})),
-  ...ulRound18Pairs.map(p=>gameOf(p,ulRound18Results,{id:"ul-final",week:18,round:"Championship",reseeded:true}))
+  ...roundOf(ulRound16Pairs, ulRound16Results, {id:"ul-r1-",week:16,round:"Quarterfinal"}, [["10/11 loser","4/5 loser"],["9/12 loser","3/6 loser"]]),
+  ...roundOf(ulRound17Pairs, ulRound17Results, {id:"ul-sf",week:17,round:"Semifinal"}, [["Wk 16 lower score","7th's semi loser"],["Wk 16 lower score","8th's semi loser"]]),
+  ...roundOf(ulRound18Pairs, ulRound18Results, {id:"ul-final",week:18,round:"Championship"}, [["Semi lower score","Semi lower score"]])
 ];
 const losersCupSchedule = [
-  ...cupRound17Pairs.map((p,i)=>gameOf(p,cupRound17Results,{id:`lc-sf${i+1}`,week:17,round:"Semifinal",reseeded:true})),
-  ...cupRound18Pairs.map(p=>gameOf(p,cupRound18Results,{id:"lc-final",week:18,round:"Championship",reseeded:true}))
+  ...roundOf(cupRound15Pairs, cupRound15Results, {id:"lc-r1-",week:15,round:"Quarterfinal"}, [["10th","11th"],["9th","12th"]]),
+  ...roundOf(cupRound16Pairs, cupRound16Results, {id:"lc-sf",week:16,round:"Semifinal"}, [["7th","10/11 winner"],["8th","9/12 winner"]]),
+  ...roundOf(cupRound17Pairs, cupRound17Results, {id:"lc-final",week:17,round:"Championship"}, [["Semi winner","Semi winner"]])
 ];
 
 const ultimateLoser = {
-  format:"3-week split bracket (Ultimate Loser + Losers' Cup)",
+  format:"Losers' Cup (6 teams, Weeks 15-17) + Ultimate Loser (fed by losses, Weeks 16-18)",
   advancementRule:"LOWER_SCORE_ADVANCES",
   currentWeek,
-  status:currentWeek>=16 ? "ACTIVE" : "PROJECTED",
+  status:currentWeek>=15 ? "ACTIVE" : "PROJECTED",
   entrants:ultimateEntrants,
   playoffLosers,
   schedule:ultimateLoserSchedule,
   losersCup:{prize:100,advancementRule:"HIGHER_SCORE_ADVANCES",schedule:losersCupSchedule,
-    champion:cupRound18Results[0] ? entrantOf(cupRound18Results[0].winnerId)?.team : null},
-  ultimateLoserTeam:ulRound18Results[0] ? entrantOf(ulRound18Results[0].loserId)?.team : null,
-  note:"Six regular-season non-playoff teams enter as seeds 1-6; the lower-ranked Week 15 playoff loser enters as seed 7 and the higher-ranked Week 15 playoff loser enters as seed 8. Every Week 16 game splits the field: the lower score heads for the Ultimate Loser, the higher score for the Losers' Cup ($100). Each side is reseeded highest-vs-lowest before the next round."
+    champion:won(cupRound17Results[0])?.team ?? null},
+  ultimateLoserTeam:lost(ulRound18Results[0])?.team ?? null,
+  note:"Losers' Cup: the six non-playoff teams, mirroring the playoffs (10th v 11th and 9th v 12th in Week 15; 7th and 8th meet the winners in Week 16; final in Week 17). Ultimate Loser: Week 16 the two Cup Week 15 losers v the two quarterfinal losers; Week 17 the lower scores v the Cup semifinal losers; the lower score in the Week 18 final is the Ultimate Loser. Ties go against the worse regular-season team."
 };
 
 const playoffs = {

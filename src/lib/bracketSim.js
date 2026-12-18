@@ -7,7 +7,7 @@
 // 4/5 and 3/6 winners: no reseeding, Jim 2026-12-15); finalA / finalB = the semifinal winners on #1's / #2's side; champion.
 export const SLOTS = ["seed1", "seed2", "seed3", "seed4", "seed5", "seed6", "semiA", "semiB", "finalA", "finalB", "champion"];
 export const SIMS = 10000;
-export const LOSER_STAGES = ["entrant", "cupSemi", "cupFinal", "losersCup", "ulSemi", "ulFinal", "ultimateLoser"];
+export const LOSER_STAGES = ["cup", "cupSemi", "cupFinal", "losersCup", "entrant", "ulSemi", "ulFinal", "ultimateLoser"];
 
 // Each team's chance of each losers'-bracket stage, over every simulated season: [{ j, entrant, cupSemi, … }].
 export function loserReach(B) {
@@ -73,25 +73,26 @@ export function simulateBrackets(m, sims = SIMS) {
     const [fa] = play(seed[0], w45, 1), [fb] = play(seed[1], w36, 1);
     out.finalA[s] = fa; out.finalB[s] = fb;
     out.champion[s] = play(fa, fb, 2)[0];
-    // As season-odds.js's simulatePostseason: the six non-playoff teams worst first as #1-#6, then the lower-ranked
-    // week-15 loser #7 and the higher-ranked #8; 1v8, 2v7, 3v6, 4v5 in week 16, the lower score to the Ultimate Loser
-    // side and the higher to the Losers' Cup; each side reseeded best vs worst for week 17, final in week 18. Ties go
-    // to the first team named: the worse seed on the Ultimate Loser side, the better on the Cup side.
-    const ul = [...order.slice(6).reverse(), ...(seed.indexOf(l36) > seed.indexOf(l45) ? [l36, l45] : [l45, l36])];
-    const ulSeed = j => ul.indexOf(j);
+    // As season-odds.js's simulatePostseason. The Losers' Cup (Jim, 2026-12-17: Option A, mirrors the playoffs):
+    // 7th-12th; week 15 10th v 11th and 9th v 12th, week 16 7th v the 10/11 winner and 8th v the 9/12 winner, week 17
+    // the final. Ties go to the better regular-season team. The Ultimate Loser takes in each loss: week 16 the 10/11
+    // loser v the 4/5 loser and the 9/12 loser v the 3/6 loser; week 17 those losers v the Cup semifinal losers
+    // (7th's semi, 8th's); week 18 the lower score is the Ultimate Loser. Ties go against the worse team.
+    const c = order.slice(6), rank = j => order.indexOf(j);
     const lose = (a, b, k, lower) => { const sa = postScore(k, a), sb = postScore(k, b); return (lower ? sa <= sb : sa >= sb) ? [a, b] : [b, a]; };
-    const firstRound = [[0, 7], [1, 6], [2, 5], [3, 4]].map(([a, b]) => lose(ul[a], ul[b], 1, true));
-    const side = (teams, lower, semiKey, finalKey, endKey) => {
-      const sorted = list => list.sort((a, b) => lower ? ulSeed(a) - ulSeed(b) : ulSeed(b) - ulSeed(a));
-      const r = sorted(teams);
-      for (const j of r) losers[semiKey][j]++;
-      const [s1] = lose(r[0], r[3], 2, lower), [s2] = lose(r[1], r[2], 2, lower);
-      losers[finalKey][s1]++; losers[finalKey][s2]++;
-      losers[endKey][lose(...sorted([s1, s2]), 3, lower)[0]]++;
-    };
-    for (const j of ul) losers.entrant[j]++;
-    side(firstRound.map(g => g[0]), true, "ulSemi", "ulFinal", "ultimateLoser");
-    side(firstRound.map(g => g[1]), false, "cupSemi", "cupFinal", "losersCup");
+    const better = (a, b) => rank(a) < rank(b) ? [a, b] : [b, a], worse = (a, b) => better(a, b).reverse();
+    for (const j of c) losers.cup[j]++;
+    const [w1011, l1011] = lose(c[3], c[4], 0, false), [w912, l912] = lose(c[2], c[5], 0, false);
+    const [f1, sl1] = lose(c[0], w1011, 1, false), [f2, sl2] = lose(c[1], w912, 1, false);
+    for (const j of [c[0], c[1], w1011, w912]) losers.cupSemi[j]++;
+    losers.cupFinal[f1]++; losers.cupFinal[f2]++;
+    losers.losersCup[lose(...better(f1, f2), 2, false)[0]]++;
+    for (const j of [...c, l36, l45]) losers.entrant[j]++;
+    const [d1] = lose(...worse(l1011, l45), 1, true), [d2] = lose(...worse(l912, l36), 1, true);
+    for (const j of [d1, d2, sl1, sl2]) losers.ulSemi[j]++;
+    const [u1] = lose(...worse(d1, sl1), 2, true), [u2] = lose(...worse(d2, sl2), 2, true);
+    losers.ulFinal[u1]++; losers.ulFinal[u2]++;
+    losers.ultimateLoser[lose(...worse(u1, u2), 3, true)[0]]++;
   }
   return { sims, ids: m.ids, slots: out, losers, games: W ? m.games[0] : [], week: W ? m.weeks[0] : null, homeWon };
 }

@@ -175,21 +175,19 @@ function simulatePostseason(seedOrder) {
   const [champion, runnerUp] = play(finalist1, finalist2, qfWeek + 2, false);
   const [third] = play(semiLoser1, semiLoser2, qfWeek + 2, false);   // third-place game, same week as the final
 
-  const playoffLosers = [loser36, loser45].sort((a, b) => seedOf(b) - seedOf(a));
-  const ultimate = [...seedOrder.slice(6).reverse(), ...playoffLosers];
-  const ultimateSeed = id => ultimate.indexOf(id) + 1;
-  const ulWeek = qfWeek + 1;
-  const quarterfinals = [[0, 7], [1, 6], [2, 5], [3, 4]].map(([a, b]) => play(ultimate[a], ultimate[b], ulWeek, true));
-  // Ties go to the first team: the worse seed on the Ultimate Loser side, the better one on the Losers' Cup side.
-  const side = (teams, lowerAdvances) => {
-    const order = list => list.sort((a, b) => lowerAdvances ? ultimateSeed(a) - ultimateSeed(b) : ultimateSeed(b) - ultimateSeed(a));
-    const reseeded = order(teams);
-    const [semi1] = play(reseeded[0], reseeded[3], ulWeek + 1, lowerAdvances);
-    const [semi2] = play(reseeded[1], reseeded[2], ulWeek + 1, lowerAdvances);
-    return play(...order([semi1, semi2]), ulWeek + 2, lowerAdvances)[0];
-  };
-  const ultimateLoser = side(quarterfinals.map(q => q[0]), true);
-  const losersCup = side(quarterfinals.map(q => q[1]), false);
+  // The Losers' Cup (Jim, 2026-12-17: Option A, mirrors the playoffs): 7th-12th; week 15 10th v 11th and 9th v
+  // 12th, week 16 7th v the 10/11 winner and 8th v the 9/12 winner, week 17 the final; ties go to the better team.
+  // The Ultimate Loser takes in each loss: week 16 the 10/11 loser v the 4/5 loser and the 9/12 loser v the 3/6
+  // loser; week 17 those losers v the Cup semifinal losers (7th's semi, 8th's); week 18 the lower score is the
+  // Ultimate Loser. Ties go against the worse regular-season team. bracketSim.js plays the same rules.
+  const c = seedOrder.slice(6);
+  const better = (a, b) => seedOf(a) < seedOf(b) ? [a, b] : [b, a], worse = (a, b) => better(a, b).reverse();
+  const [w1011, l1011] = play(c[3], c[4], qfWeek, false), [w912, l912] = play(c[2], c[5], qfWeek, false);
+  const [cupF1, cupSl1] = play(c[0], w1011, qfWeek + 1, false), [cupF2, cupSl2] = play(c[1], w912, qfWeek + 1, false);
+  const [losersCup] = play(...better(cupF1, cupF2), qfWeek + 2, false);
+  const [down1] = play(...worse(l1011, loser45), qfWeek + 1, true), [down2] = play(...worse(l912, loser36), qfWeek + 1, true);
+  const [ul1] = play(...worse(down1, cupSl1), qfWeek + 2, true), [ul2] = play(...worse(down2, cupSl2), qfWeek + 2, true);
+  const [ultimateLoser] = play(...worse(ul1, ul2), qfWeek + 3, true);
   return { champion, runnerUp, third, ultimateLoser, losersCup };
 }
 
