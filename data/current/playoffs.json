@@ -158,10 +158,10 @@
     }
   ],
   "ultimateLoser": {
-    "format": "3-week split bracket (Ultimate Loser + Losers' Cup)",
+    "format": "Losers' Cup (6 teams, Weeks 15-17) + Ultimate Loser (fed by losses, Weeks 16-18)",
     "advancementRule": "LOWER_SCORE_ADVANCES",
     "currentWeek": 15,
-    "status": "PROJECTED",
+    "status": "ACTIVE",
     "entrants": [
       {
         "seed": 1,
@@ -231,49 +231,104 @@
     "playoffLosers": [],
     "schedule": [
       {
-        "id": "ul-qf1",
+        "id": "ul-r1-1",
         "week": 16,
         "round": "Quarterfinal",
-        "homeSeed": 1,
-        "awaySeed": 8,
-        "homeTeam": "Kirbo Crushers",
-        "awayTeam": "TBD"
+        "homeSeed": null,
+        "awaySeed": null,
+        "homeTeam": "10/11 loser",
+        "awayTeam": "4/5 loser"
       },
       {
-        "id": "ul-qf2",
+        "id": "ul-r1-2",
         "week": 16,
         "round": "Quarterfinal",
-        "homeSeed": 2,
-        "awaySeed": 7,
-        "homeTeam": "TDsMaGee",
-        "awayTeam": "TBD"
+        "homeSeed": null,
+        "awaySeed": null,
+        "homeTeam": "9/12 loser",
+        "awayTeam": "3/6 loser"
       },
       {
-        "id": "ul-qf3",
-        "week": 16,
-        "round": "Quarterfinal",
-        "homeSeed": 3,
-        "awaySeed": 6,
-        "homeTeam": "Ramosverse",
-        "awayTeam": "Mr. Action Jackson"
+        "id": "ul-sf1",
+        "week": 17,
+        "round": "Semifinal",
+        "homeSeed": null,
+        "awaySeed": null,
+        "homeTeam": "Wk 16 lower score",
+        "awayTeam": "7th's semi loser"
       },
       {
-        "id": "ul-qf4",
-        "week": 16,
-        "round": "Quarterfinal",
-        "homeSeed": 4,
-        "awaySeed": 5,
-        "homeTeam": "Beautiful Dark Twisted Fantasy",
-        "awayTeam": "Claremont In Yo Stace!"
+        "id": "ul-sf2",
+        "week": 17,
+        "round": "Semifinal",
+        "homeSeed": null,
+        "awaySeed": null,
+        "homeTeam": "Wk 16 lower score",
+        "awayTeam": "8th's semi loser"
+      },
+      {
+        "id": "ul-final",
+        "week": 18,
+        "round": "Championship",
+        "homeSeed": null,
+        "awaySeed": null,
+        "homeTeam": "Semi lower score",
+        "awayTeam": "Semi lower score"
       }
     ],
     "losersCup": {
       "prize": 100,
       "advancementRule": "HIGHER_SCORE_ADVANCES",
-      "schedule": [],
+      "schedule": [
+        {
+          "id": "lc-r1-1",
+          "week": 15,
+          "round": "Quarterfinal",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "homeTeam": "TDsMaGee",
+          "awayTeam": "Ramosverse"
+        },
+        {
+          "id": "lc-r1-2",
+          "week": 15,
+          "round": "Quarterfinal",
+          "homeSeed": 1,
+          "awaySeed": 4,
+          "homeTeam": "Kirbo Crushers",
+          "awayTeam": "Beautiful Dark Twisted Fantasy"
+        },
+        {
+          "id": "lc-sf1",
+          "week": 16,
+          "round": "Semifinal",
+          "homeSeed": null,
+          "awaySeed": null,
+          "homeTeam": "7th",
+          "awayTeam": "10/11 winner"
+        },
+        {
+          "id": "lc-sf2",
+          "week": 16,
+          "round": "Semifinal",
+          "homeSeed": null,
+          "awaySeed": null,
+          "homeTeam": "8th",
+          "awayTeam": "9/12 winner"
+        },
+        {
+          "id": "lc-final",
+          "week": 17,
+          "round": "Championship",
+          "homeSeed": null,
+          "awaySeed": null,
+          "homeTeam": "Semi winner",
+          "awayTeam": "Semi winner"
+        }
+      ],
       "champion": null
     },
     "ultimateLoserTeam": null,
-    "note": "Six regular-season non-playoff teams enter as seeds 1-6; the lower-ranked Week 15 playoff loser enters as seed 7 and the higher-ranked Week 15 playoff loser enters as seed 8. Every Week 16 game splits the field: the lower score heads for the Ultimate Loser, the higher score for the Losers' Cup ($100). Each side is reseeded highest-vs-lowest before the next round."
+    "note": "Losers' Cup: the six non-playoff teams, mirroring the playoffs (10th v 11th and 9th v 12th in Week 15; 7th and 8th meet the winners in Week 16; final in Week 17). Ultimate Loser: Week 16 the two Cup Week 15 losers v the two quarterfinal losers; Week 17 the lower scores v the Cup semifinal losers; the lower score in the Week 18 final is the Ultimate Loser. Ties go against the worse regular-season team."
   }
 }
