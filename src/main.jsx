@@ -1046,9 +1046,9 @@ function App() {
       <section id="ultimate-loser" className="section">
         <div className="section-heading">
           <div><span className="section-kicker">THE OTHER ROAD</span><h2>Losers' Cup <ShareLink section="ultimate-loser" /></h2></div>
-          <span className="record-count">WEEKS 16–18 · 8 TEAMS</span>
+          <span className="record-count">WEEKS 15–17 · 6 TEAMS</span>
         </div>
-        <Explain className="playoff-intro" lead={<>Win three straight and the Losers' Cup (${PAYOUTS.losersCup}) is yours.</>}>Week 16 winners move on, reseeded best vs worst for the Week 17 semifinals, and the two 2–0 teams play for the ${PAYOUTS.losersCup} in Week 18. Ties go against the worse regular-season team. The six non-playoff teams are seeded 1–6, worst first, then the lower-ranked Week 15 playoff loser at #7 and the higher-ranked one at #8.</Explain>
+        <Explain className="playoff-intro" lead={<>The six teams that missed the playoffs, playing for ${PAYOUTS.losersCup}.</>}>It mirrors the playoffs: Week 15 is 10th v 11th and 9th v 12th, 7th and 8th have byes and meet the winners in Week 16, and the Week 17 final takes the ${PAYOUTS.losersCup}. Ties go to the better regular-season team.</Explain>
         {/* The losers' bracket's two roads (Jim, 2026-12-15). */}
         {live.seasonOdds?.dice?.post ? <>
         <h3 className="survival-heading">🥄 The Road to Redemption</h3>
