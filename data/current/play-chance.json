@@ -1,7 +1,7 @@
 {
  "source": "FantasyPros Are They Playing?",
  "url": "https://www.fantasypros.com/nfl/myplaybook/are-they-playing.php",
- "fetchedAt": "2026-12-19T14:04:45.714Z",
+ "fetchedAt": "2026-12-20T11:51:49.021Z",
  "players": [
   {
    "name": "Jahmyr Gibbs",
@@ -68,7 +68,7 @@
    "team": "SEA",
    "position": "RB",
    "status": "Q",
-   "chance": null,
+   "chance": 0.95,
    "practices": [
     "DNP",
     "Limit",
@@ -199,12 +199,12 @@
    "name": "Rhamondre Stevenson",
    "team": "NE",
    "position": "RB",
-   "status": "Q",
-   "chance": 0.93635,
+   "status": "",
+   "chance": 1,
    "practices": [
     "Limit",
     "Limit",
-    null
+    "Full"
    ]
   },
   {
@@ -212,11 +212,11 @@
    "team": "KC",
    "position": "WR",
    "status": "",
-   "chance": 0.99,
+   "chance": 1,
    "practices": [
     "Full",
     "Full",
-    null
+    "Full"
    ]
   },
   {
@@ -224,11 +224,11 @@
    "team": "KC",
    "position": "QB",
    "status": "",
-   "chance": 0.99,
+   "chance": 1,
    "practices": [
     "Full",
     "Full",
-    null
+    "Full"
    ]
   },
   {
@@ -236,11 +236,11 @@
    "team": "KC",
    "position": "WR",
    "status": "",
-   "chance": 0.99,
+   "chance": 1,
    "practices": [
     "Full",
     "Full",
-    null
+    "Full"
    ]
   },
   {
@@ -559,7 +559,7 @@
    "name": "Samaje Perine",
    "team": "CIN",
    "position": "RB",
-   "status": "",
+   "status": "Q",
    "chance": 0.70179,
    "practices": [
     "--",
@@ -572,11 +572,11 @@
    "team": "NE",
    "position": "WR",
    "status": "Q",
-   "chance": 0.82808,
+   "chance": 0.66873,
    "practices": [
     "Limit",
     "Limit",
-    null
+    "Limit"
    ]
   },
   {
@@ -716,7 +716,7 @@
    "team": "MIA",
    "position": "QB",
    "status": "Q",
-   "chance": 0.2474,
+   "chance": 1,
    "practices": [
     "Limit",
     "Limit",
@@ -872,11 +872,11 @@
    "team": "NE",
    "position": "RB",
    "status": "Q",
-   "chance": 0.57839,
+   "chance": 0.6603,
    "practices": [
     "Limit",
     "Limit",
-    null
+    "Full"
    ]
   },
   {
@@ -980,11 +980,11 @@
    "team": "NE",
    "position": "QB",
    "status": "Q",
-   "chance": 0.64753,
+   "chance": 0.70914,
    "practices": [
     "Limit",
     "Limit",
-    null
+    "Limit"
    ]
   },
   {
@@ -1027,12 +1027,12 @@
    "name": "Drake Maye",
    "team": "NE",
    "position": "QB",
-   "status": "Q",
-   "chance": 0.03414,
+   "status": "O",
+   "chance": 0,
    "practices": [
     "DNP",
     "DNP",
-    null
+    "DNP"
    ]
   },
   {
@@ -1048,10 +1048,22 @@
    ]
   },
   {
+   "name": "Salvon Ahmed",
+   "team": "CHI",
+   "position": "RB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Carson Beck",
    "team": "ARI",
    "position": "QB",
-   "status": "Q",
+   "status": "",
    "chance": 0.3475,
    "practices": [
     "Limit",
@@ -1120,6 +1132,18 @@
    ]
   },
   {
+   "name": "Case Keenum",
+   "team": "CHI",
+   "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Brandin Cooks",
    "team": "SF",
    "position": "WR",
@@ -1135,7 +1159,7 @@
    "name": "DeAndre Carter",
    "team": "DET",
    "position": "WR",
-   "status": "Q",
+   "status": "O",
    "chance": 0.53847,
    "practices": [
     "Limit",
@@ -1196,6 +1220,18 @@
    "team": "IND",
    "position": "TE",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Nick Mullens",
+   "team": "SEA",
+   "position": "QB",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -1519,19 +1555,19 @@
    "name": "Reggie Gilliam",
    "team": "NE",
    "position": "RB",
-   "status": "Q",
-   "chance": 0.84869,
+   "status": "",
+   "chance": 1,
    "practices": [
     "Limit",
     "Limit",
-    null
+    "Full"
    ]
   },
   {
    "name": "Feleipe Franks",
    "team": "CAR",
    "position": "TE",
-   "status": "O",
+   "status": "IR",
    "chance": 0,
    "practices": [
     "DNP",
@@ -1555,7 +1591,7 @@
    "name": "Dyami Brown",
    "team": "WAS",
    "position": "WR",
-   "status": "O",
+   "status": "IR",
    "chance": 0,
    "practices": [
     "DNP",
@@ -1867,7 +1903,7 @@
    "name": "Will Mallory",
    "team": "IND",
    "position": "TE",
-   "status": "O",
+   "status": "IR",
    "chance": 0,
    "practices": [
     "DNP",
@@ -1927,8 +1963,8 @@
    "name": "Teagan Quitoriano",
    "team": "ARI",
    "position": "TE",
-   "status": "Q",
-   "chance": 1,
+   "status": "",
+   "chance": 0.44223,
    "practices": [
     "--",
     "--",
@@ -2119,12 +2155,12 @@
    "name": "Jaydn Ott",
    "team": "KC",
    "position": "RB",
-   "status": "Q",
-   "chance": 0.50903,
+   "status": "",
+   "chance": 1,
    "practices": [
     "--",
     "DNP",
-    null
+    "Full"
    ]
   },
   {
@@ -2227,7 +2263,7 @@
    "name": "Devontez Walker",
    "team": "BAL",
    "position": "WR",
-   "status": "O",
+   "status": "IR",
    "chance": 0,
    "practices": [
     "DNP",
@@ -2596,6 +2632,18 @@
    ]
   },
   {
+   "name": "Skyler Bell",
+   "team": "BUF",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Brenen Thompson",
    "team": "LAC",
    "position": "WR",
@@ -2659,6 +2707,18 @@
    "name": "Jameson Geers",
    "team": "MIA",
    "position": "TE",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Cole Payton",
+   "team": "PHI",
+   "position": "QB",
    "status": "O",
    "chance": null,
    "practices": [
