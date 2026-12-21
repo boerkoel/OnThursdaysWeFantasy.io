@@ -156,8 +156,8 @@
           "points": null,
           "draftPick": 178,
           "round": 15,
-          "rosRank": 74,
-          "valueGap": 104
+          "rosRank": 85,
+          "valueGap": 93
         },
         "worstDraftValue": {
           "playerId": 4428557,
@@ -165,8 +165,8 @@
           "points": null,
           "draftPick": 135,
           "round": 12,
-          "rosRank": 296,
-          "valueGap": -161
+          "rosRank": 340,
+          "valueGap": -205
         },
         "boomMachine": {
           "playerId": 4241478,
@@ -184,8 +184,8 @@
           "player": "Caleb Douglas",
           "round": 15,
           "draftPick": 178,
-          "rosRank": 74,
-          "valueGap": 104,
+          "rosRank": 85,
+          "valueGap": 93,
           "points": null
         },
         "boomBust": {
@@ -490,48 +490,21 @@
         },
         "winWinTrades": [
           {
-            "otherTeamId": 10,
-            "otherTeam": "Gibb it to Me Baby",
-            "givePlayerId": 4686422,
-            "givePlayer": "Xavier Hutchinson",
-            "givePosition": "WR",
-            "giveRosRank": 98,
-            "getPlayerId": 4685702,
-            "getPlayer": "Quinshon Judkins",
-            "getPosition": "RB",
-            "getRosRank": 106,
-            "yourBoost": 35.3,
-            "yourH2hWinsAdded": 1,
-            "yourMedianWinsAdded": 2,
-            "yourWinsAdded": 3,
-            "theirBoost": 35.2,
-            "theirH2hWinsAdded": 1,
-            "theirMedianWinsAdded": 1,
-            "theirWinsAdded": 2,
-            "weeksEvaluated": 12,
-            "fromWeek": 3,
-            "basis": {
-              "window": "season",
-              "lineup": "projected"
-            },
-            "perspective": "A"
-          },
-          {
             "otherTeamId": 5,
             "otherTeam": "49er Faith-Fool",
-            "givePlayerId": 4036133,
-            "givePlayer": "T.J. Hockenson",
+            "givePlayerId": 4361307,
+            "givePlayer": "Trey McBride",
             "givePosition": "TE",
-            "giveRosRank": 82,
+            "giveRosRank": 54,
             "getPlayerId": 4600981,
             "getPlayer": "Pat Bryant",
             "getPosition": "WR",
-            "getRosRank": 81,
-            "yourBoost": 11.7,
-            "yourH2hWinsAdded": 1,
+            "getRosRank": 55,
+            "yourBoost": 3.7,
+            "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 1,
-            "yourWinsAdded": 2,
-            "theirBoost": 20.1,
+            "yourWinsAdded": 1,
+            "theirBoost": 24.4,
             "theirH2hWinsAdded": 2,
             "theirMedianWinsAdded": 1,
             "theirWinsAdded": 3,
@@ -549,16 +522,16 @@
             "givePlayerId": 4427095,
             "givePlayer": "DeMario Douglas",
             "givePosition": "WR",
-            "giveRosRank": 109,
-            "getPlayerId": 4685702,
-            "getPlayer": "Quinshon Judkins",
+            "giveRosRank": 150,
+            "getPlayerId": 4373626,
+            "getPlayer": "Tyler Allgeier",
             "getPosition": "RB",
-            "getRosRank": 106,
-            "yourBoost": 2,
+            "getRosRank": 139,
+            "yourBoost": 16.6,
             "yourH2hWinsAdded": 1,
-            "yourMedianWinsAdded": 0,
-            "yourWinsAdded": 1,
-            "theirBoost": 42.7,
+            "yourMedianWinsAdded": 1,
+            "yourWinsAdded": 2,
+            "theirBoost": 25.7,
             "theirH2hWinsAdded": 1,
             "theirMedianWinsAdded": 1,
             "theirWinsAdded": 2,
@@ -571,16 +544,43 @@
             "perspective": "A"
           },
           {
+            "otherTeamId": 3,
+            "otherTeam": "Kyle Tucker",
+            "givePlayerId": 4241478,
+            "givePlayer": "DeVonta Smith",
+            "givePosition": "WR",
+            "giveRosRank": 43,
+            "getPlayerId": 4882093,
+            "getPlayer": "Bhayshul Tuten",
+            "getPosition": "RB",
+            "getRosRank": 29,
+            "yourBoost": 27,
+            "yourH2hWinsAdded": 1,
+            "yourMedianWinsAdded": 1,
+            "yourWinsAdded": 2,
+            "theirBoost": 3.2,
+            "theirH2hWinsAdded": 2,
+            "theirMedianWinsAdded": -1,
+            "theirWinsAdded": 1,
+            "weeksEvaluated": 14,
+            "fromWeek": 1,
+            "basis": {
+              "window": "season",
+              "lineup": "projected"
+            },
+            "perspective": "A"
+          },
+          {
             "otherTeamId": 8,
             "otherTeam": "Mr. Action Jackson",
             "givePlayerId": 4241478,
             "givePlayer": "DeVonta Smith",
             "givePosition": "WR",
-            "giveRosRank": 42,
+            "giveRosRank": 43,
             "getPlayerId": 4890973,
             "getPlayer": "Ashton Jeanty",
             "getPosition": "RB",
-            "getRosRank": 26,
+            "getRosRank": 34,
             "yourBoost": 4,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 1,
@@ -598,41 +598,43 @@
             "perspective": "A"
           },
           {
-            "kind": "1-for-2",
-            "otherTeamId": 5,
-            "otherTeam": "49er Faith-Fool",
-            "givePlayerId": "4432620",
-            "givePlayer": "Parker Washington",
-            "givePosition": "WR",
-            "giveRosRank": "29",
+            "kind": "2-for-2",
+            "otherTeamId": 6,
+            "otherTeam": "Claremont In Yo Stace!",
+            "givePlayerId": "4686422+4361307",
+            "givePlayer": "Xavier Hutchinson + Trey McBride",
+            "givePosition": "WR/TE",
+            "giveRosRank": "91 + #54",
             "givePlayers": [
-              "Parker Washington"
+              "Xavier Hutchinson",
+              "Trey McBride"
             ],
             "givePlayerIds": [
-              4432620
+              4686422,
+              4361307
             ],
             "getPlayerIds": [
-              4362238,
-              3042519
+              4430027,
+              4569987
             ],
-            "getPlayerId": "4362238+3042519",
-            "getPlayer": "Chase Brown + Aaron Jones Sr.",
-            "getPosition": "RB/RB",
-            "getRosRank": "43 + #124",
+            "getPlayerId": "4430027+4569987",
+            "getPlayer": "Sam LaPorta + Jaylen Warren",
+            "getPosition": "TE/RB",
+            "getRosRank": "103 + #50",
             "getPlayers": [
-              "Chase Brown",
-              "Aaron Jones Sr."
+              "Sam LaPorta",
+              "Jaylen Warren"
             ],
-            "yourBoost": 40.2,
-            "yourH2hWinsAdded": 0,
-            "yourMedianWinsAdded": 2,
+            "yourBoost": 5.1,
+            "yourH2hWinsAdded": -1,
+            "yourMedianWinsAdded": 3,
             "yourWinsAdded": 2,
-            "theirBoost": 3.7,
+            "theirBoost": 3.4,
             "theirH2hWinsAdded": 1,
             "theirMedianWinsAdded": 1,
             "theirWinsAdded": 2,
-            "weeksEvaluated": 14,
-            "fromWeek": 1,
+            "weeksEvaluated": 12,
+            "fromWeek": 3,
             "basis": {
               "window": "season",
               "lineup": "projected"
@@ -1197,22 +1199,22 @@
           "seasonRank": 1
         },
         "bestDraftValue": {
-          "playerId": 3116389,
-          "player": "Samaje Perine",
+          "playerId": 4379399,
+          "player": "James Cook III",
           "points": null,
-          "draftPick": 157,
-          "round": 14,
-          "rosRank": 145,
-          "valueGap": 12
+          "draftPick": 12,
+          "round": 1,
+          "rosRank": 6,
+          "valueGap": 6
         },
         "worstDraftValue": {
-          "playerId": 4574716,
-          "player": "Harrison Mevis",
+          "playerId": 4032473,
+          "player": "Rashid Shaheed",
           "points": null,
-          "draftPick": 133,
-          "round": 12,
-          "rosRank": 365,
-          "valueGap": -232
+          "draftPick": 156,
+          "round": 13,
+          "rosRank": 237,
+          "valueGap": -81
         },
         "boomMachine": {
           "playerId": 4685472,
@@ -1230,8 +1232,8 @@
           "player": "Samaje Perine",
           "round": 14,
           "draftPick": 157,
-          "rosRank": 145,
-          "valueGap": 12,
+          "rosRank": 154,
+          "valueGap": 3,
           "points": null
         },
         "boomBust": {
@@ -1497,31 +1499,58 @@
         },
         "winWinTrades": [
           {
-            "otherTeamId": 1,
-            "otherTeam": "Ramosverse",
-            "givePlayerId": 14880,
-            "givePlayer": "Kirk Cousins",
-            "givePosition": "QB",
-            "giveRosRank": 90,
-            "getPlayerId": 3126486,
-            "getPlayer": "Deebo Samuel Sr.",
+            "otherTeamId": 6,
+            "otherTeam": "Claremont In Yo Stace!",
+            "givePlayerId": 4568490,
+            "givePlayer": "RJ Harvey",
+            "givePosition": "RB",
+            "giveRosRank": 121,
+            "getPlayerId": 4428718,
+            "getPlayer": "Tre Tucker",
             "getPosition": "WR",
-            "getRosRank": 79,
-            "yourBoost": 6.6,
-            "yourH2hWinsAdded": 1,
-            "yourMedianWinsAdded": 0,
+            "getRosRank": 125,
+            "yourBoost": 6.1,
+            "yourH2hWinsAdded": 0,
+            "yourMedianWinsAdded": 1,
             "yourWinsAdded": 1,
-            "theirBoost": 1.06,
-            "theirH2hWinsAdded": 0,
+            "theirBoost": 2.3,
+            "theirH2hWinsAdded": 1,
             "theirMedianWinsAdded": 1,
+            "theirWinsAdded": 2,
+            "weeksEvaluated": 4,
+            "fromWeek": 11,
+            "basis": {
+              "window": "last 4 weeks",
+              "lineup": "optimal"
+            },
+            "perspective": "A"
+          },
+          {
+            "otherTeamId": 12,
+            "otherTeam": "Beautiful Dark Twisted Fantasy",
+            "givePlayerId": 4430737,
+            "givePlayer": "Kyren Williams",
+            "givePosition": "RB",
+            "giveRosRank": 106,
+            "getPlayerId": 4429205,
+            "getPlayer": "Jordan Addison",
+            "getPosition": "WR",
+            "getRosRank": 88,
+            "yourBoost": 3.1,
+            "yourH2hWinsAdded": 0,
+            "yourMedianWinsAdded": 1,
+            "yourWinsAdded": 1,
+            "theirBoost": 10.2,
+            "theirH2hWinsAdded": 1,
+            "theirMedianWinsAdded": 0,
             "theirWinsAdded": 1,
             "weeksEvaluated": 4,
             "fromWeek": 11,
             "basis": {
               "window": "last 4 weeks",
-              "lineup": "projected"
+              "lineup": "optimal"
             },
-            "perspective": "B"
+            "perspective": "A"
           },
           {
             "kind": "2-for-2",
@@ -1530,7 +1559,7 @@
             "givePlayerId": "4568490+14880",
             "givePlayer": "RJ Harvey + Kirk Cousins",
             "givePosition": "RB/QB",
-            "giveRosRank": "123 + #90",
+            "giveRosRank": "121 + #96",
             "givePlayers": [
               "RJ Harvey",
               "Kirk Cousins"
@@ -1546,7 +1575,7 @@
             "getPlayerId": "4426338+4036133",
             "getPlayer": "Bo Nix + T.J. Hockenson",
             "getPosition": "QB/TE",
-            "getRosRank": "120 + #82",
+            "getRosRank": "112 + #89",
             "getPlayers": [
               "Bo Nix",
               "T.J. Hockenson"
@@ -2121,8 +2150,8 @@
           "points": null,
           "draftPick": 164,
           "round": 14,
-          "rosRank": 73,
-          "valueGap": 91
+          "rosRank": 76,
+          "valueGap": 88
         },
         "worstDraftValue": {
           "playerId": 4432710,
@@ -2130,8 +2159,8 @@
           "points": null,
           "draftPick": 68,
           "round": 6,
-          "rosRank": 253,
-          "valueGap": -185
+          "rosRank": 266,
+          "valueGap": -198
         },
         "boomMachine": {
           "playerId": 4430878,
@@ -2149,8 +2178,8 @@
           "player": "Denzel Boston",
           "round": 14,
           "draftPick": 164,
-          "rosRank": 73,
-          "valueGap": 91,
+          "rosRank": 76,
+          "valueGap": 88,
           "points": null
         },
         "boomBust": {
@@ -2450,11 +2479,11 @@
             "givePlayerId": 4882093,
             "givePlayer": "Bhayshul Tuten",
             "givePosition": "RB",
-            "giveRosRank": 30,
+            "giveRosRank": 29,
             "getPlayerId": 4871023,
             "getPlayer": "Carnell Tate",
             "getPosition": "WR",
-            "getRosRank": 17,
+            "getRosRank": 14,
             "yourBoost": 4.6,
             "yourH2hWinsAdded": 4,
             "yourMedianWinsAdded": 1,
@@ -2477,11 +2506,11 @@
             "givePlayerId": 4685382,
             "givePlayer": "Omarion Hampton",
             "givePosition": "RB",
-            "giveRosRank": 47,
+            "giveRosRank": 51,
             "getPlayerId": 4567750,
             "getPlayer": "Emeka Egbuka",
             "getPosition": "WR",
-            "getRosRank": 62,
+            "getRosRank": 65,
             "yourBoost": 2.2,
             "yourH2hWinsAdded": 1,
             "yourMedianWinsAdded": 0,
@@ -2504,11 +2533,11 @@
             "givePlayerId": 4882093,
             "givePlayer": "Bhayshul Tuten",
             "givePosition": "RB",
-            "giveRosRank": 30,
+            "giveRosRank": 29,
             "getPlayerId": 4241478,
             "getPlayer": "DeVonta Smith",
             "getPosition": "WR",
-            "getRosRank": 42,
+            "getRosRank": 43,
             "yourBoost": 3.2,
             "yourH2hWinsAdded": 2,
             "yourMedianWinsAdded": -1,
@@ -2531,11 +2560,11 @@
             "givePlayerId": 4685382,
             "givePlayer": "Omarion Hampton",
             "givePosition": "RB",
-            "giveRosRank": 47,
+            "giveRosRank": 51,
             "getPlayerId": 4695883,
             "getPlayer": "Jalen Coker",
             "getPosition": "WR",
-            "getRosRank": 64,
+            "getRosRank": 60,
             "yourBoost": 8.8,
             "yourH2hWinsAdded": 1,
             "yourMedianWinsAdded": 1,
@@ -2559,7 +2588,7 @@
             "givePlayerId": "4360635+4882093",
             "givePlayer": "Chig Okonkwo + Bhayshul Tuten",
             "givePosition": "TE/RB",
-            "giveRosRank": "108 + #30",
+            "giveRosRank": "116 + #29",
             "givePlayers": [
               "Chig Okonkwo",
               "Bhayshul Tuten"
@@ -2575,7 +2604,7 @@
             "getPlayerId": "3042519+4569618",
             "getPlayer": "Aaron Jones Sr. + Garrett Wilson",
             "getPosition": "RB/WR",
-            "getRosRank": "124 + #48",
+            "getRosRank": "126 + #44",
             "getPlayers": [
               "Aaron Jones Sr.",
               "Garrett Wilson"
@@ -3137,8 +3166,8 @@
           "points": null,
           "draftPick": 134,
           "round": 12,
-          "rosRank": 55,
-          "valueGap": 79
+          "rosRank": 48,
+          "valueGap": 86
         },
         "worstDraftValue": {
           "playerId": 3917792,
@@ -3146,8 +3175,8 @@
           "points": null,
           "draftPick": 179,
           "round": 15,
-          "rosRank": 325,
-          "valueGap": -146
+          "rosRank": 308,
+          "valueGap": -129
         },
         "boomMachine": {
           "playerId": 4241389,
@@ -3165,8 +3194,8 @@
           "player": "Josh Downs",
           "round": 12,
           "draftPick": 134,
-          "rosRank": 55,
-          "valueGap": 79,
+          "rosRank": 48,
+          "valueGap": 86,
           "points": null
         },
         "boomBust": {
@@ -3424,11 +3453,11 @@
             "givePlayerId": 4373678,
             "givePlayer": "Khalil Shakir",
             "givePosition": "WR",
-            "giveRosRank": 68,
+            "giveRosRank": 75,
             "getPlayerId": 4696981,
             "getPlayer": "Cam Skattebo",
             "getPosition": "RB",
-            "getRosRank": 76,
+            "getRosRank": 92,
             "yourBoost": 8.5,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 1,
@@ -3446,75 +3475,48 @@
             "perspective": "A"
           },
           {
+            "kind": "2-for-2",
             "otherTeamId": 6,
             "otherTeam": "Claremont In Yo Stace!",
-            "givePlayerId": 3916433,
-            "givePlayer": "Jakobi Meyers",
-            "givePosition": "WR",
-            "giveRosRank": 61,
-            "getPlayerId": 4696981,
-            "getPlayer": "Cam Skattebo",
-            "getPosition": "RB",
-            "getRosRank": 76,
-            "yourBoost": 4.9,
-            "yourH2hWinsAdded": 1,
-            "yourMedianWinsAdded": 1,
-            "yourWinsAdded": 2,
-            "theirBoost": 8.7,
-            "theirH2hWinsAdded": 2,
-            "theirMedianWinsAdded": 2,
-            "theirWinsAdded": 4,
+            "givePlayerId": "3916433+3043078",
+            "givePlayer": "Jakobi Meyers + Derrick Henry",
+            "givePosition": "WR/RB",
+            "giveRosRank": "59 + #61",
+            "givePlayers": [
+              "Jakobi Meyers",
+              "Derrick Henry"
+            ],
+            "givePlayerIds": [
+              3916433,
+              3043078
+            ],
+            "getPlayerIds": [
+              4569987,
+              16800
+            ],
+            "getPlayerId": "4569987+16800",
+            "getPlayer": "Jaylen Warren + Davante Adams",
+            "getPosition": "RB/WR",
+            "getRosRank": "50 + #57",
+            "getPlayers": [
+              "Jaylen Warren",
+              "Davante Adams"
+            ],
+            "yourBoost": 9.52,
+            "yourH2hWinsAdded": 2,
+            "yourMedianWinsAdded": -1,
+            "yourWinsAdded": 1,
+            "theirBoost": 35.18,
+            "theirH2hWinsAdded": 1,
+            "theirMedianWinsAdded": 0,
+            "theirWinsAdded": 1,
             "weeksEvaluated": 14,
             "fromWeek": 1,
             "basis": {
               "window": "season",
-              "lineup": "optimal"
-            },
-            "perspective": "A"
-          },
-          {
-            "kind": "2-for-2",
-            "otherTeamId": 3,
-            "otherTeam": "Kyle Tucker",
-            "givePlayerId": "4239996+4688813",
-            "givePlayer": "Travis Etienne Jr. + Josh Downs",
-            "givePosition": "RB/WR",
-            "giveRosRank": "100 + #55",
-            "givePlayers": [
-              "Travis Etienne Jr.",
-              "Josh Downs"
-            ],
-            "givePlayerIds": [
-              4239996,
-              4688813
-            ],
-            "getPlayerIds": [
-              4360635,
-              4685382
-            ],
-            "getPlayerId": "4360635+4685382",
-            "getPlayer": "Chig Okonkwo + Omarion Hampton",
-            "getPosition": "TE/RB",
-            "getRosRank": "108 + #47",
-            "getPlayers": [
-              "Chig Okonkwo",
-              "Omarion Hampton"
-            ],
-            "yourBoost": 11.8,
-            "yourH2hWinsAdded": 1,
-            "yourMedianWinsAdded": 0,
-            "yourWinsAdded": 1,
-            "theirBoost": 2.3,
-            "theirH2hWinsAdded": 1,
-            "theirMedianWinsAdded": 1,
-            "theirWinsAdded": 2,
-            "weeksEvaluated": 4,
-            "fromWeek": 11,
-            "basis": {
-              "window": "season",
               "lineup": "projected"
             },
-            "perspective": "B"
+            "perspective": "A"
           }
         ],
         "longTermRegrets": [
@@ -4035,8 +4037,8 @@
           "points": null,
           "draftPick": 152,
           "round": 13,
-          "rosRank": 64,
-          "valueGap": 88
+          "rosRank": 60,
+          "valueGap": 92
         },
         "worstDraftValue": {
           "playerId": 4431452,
@@ -4044,8 +4046,8 @@
           "points": null,
           "draftPick": 56,
           "round": 5,
-          "rosRank": 312,
-          "valueGap": -256
+          "rosRank": 303,
+          "valueGap": -247
         },
         "boomMachine": {
           "playerId": 2577417,
@@ -4063,8 +4065,8 @@
           "player": "Jalen Coker",
           "round": 13,
           "draftPick": 152,
-          "rosRank": 64,
-          "valueGap": 88,
+          "rosRank": 60,
+          "valueGap": 92,
           "points": null
         },
         "boomBust": {
@@ -4342,19 +4344,19 @@
             "givePlayerId": 4600981,
             "givePlayer": "Pat Bryant",
             "givePosition": "WR",
-            "giveRosRank": 81,
-            "getPlayerId": 4036133,
-            "getPlayer": "T.J. Hockenson",
+            "giveRosRank": 55,
+            "getPlayerId": 4361307,
+            "getPlayer": "Trey McBride",
             "getPosition": "TE",
-            "getRosRank": 82,
-            "yourBoost": 20.1,
+            "getRosRank": 54,
+            "yourBoost": 24.4,
             "yourH2hWinsAdded": 2,
             "yourMedianWinsAdded": 1,
             "yourWinsAdded": 3,
-            "theirBoost": 11.7,
-            "theirH2hWinsAdded": 1,
+            "theirBoost": 3.7,
+            "theirH2hWinsAdded": 0,
             "theirMedianWinsAdded": 1,
-            "theirWinsAdded": 2,
+            "theirWinsAdded": 1,
             "weeksEvaluated": 4,
             "fromWeek": 11,
             "basis": {
@@ -4366,41 +4368,14 @@
           {
             "otherTeamId": 6,
             "otherTeam": "Claremont In Yo Stace!",
-            "givePlayerId": 4600981,
-            "givePlayer": "Pat Bryant",
-            "givePosition": "WR",
-            "giveRosRank": 81,
-            "getPlayerId": 4430027,
-            "getPlayer": "Sam LaPorta",
-            "getPosition": "TE",
-            "getRosRank": 93,
-            "yourBoost": 3.4,
-            "yourH2hWinsAdded": 2,
-            "yourMedianWinsAdded": 1,
-            "yourWinsAdded": 3,
-            "theirBoost": 15.3,
-            "theirH2hWinsAdded": 1,
-            "theirMedianWinsAdded": 2,
-            "theirWinsAdded": 3,
-            "weeksEvaluated": 4,
-            "fromWeek": 11,
-            "basis": {
-              "window": "season",
-              "lineup": "projected"
-            },
-            "perspective": "A"
-          },
-          {
-            "otherTeamId": 6,
-            "otherTeam": "Claremont In Yo Stace!",
             "givePlayerId": 4362238,
             "givePlayer": "Chase Brown",
             "givePosition": "RB",
-            "giveRosRank": 43,
+            "giveRosRank": 49,
             "getPlayerId": 4426354,
             "getPlayer": "George Pickens",
             "getPosition": "WR",
-            "getRosRank": 35,
+            "getRosRank": 33,
             "yourBoost": 14.9,
             "yourH2hWinsAdded": 2,
             "yourMedianWinsAdded": 1,
@@ -4418,24 +4393,51 @@
             "perspective": "A"
           },
           {
-            "otherTeamId": 6,
-            "otherTeam": "Claremont In Yo Stace!",
+            "otherTeamId": 3,
+            "otherTeam": "Kyle Tucker",
             "givePlayerId": 4695883,
             "givePlayer": "Jalen Coker",
             "givePosition": "WR",
-            "giveRosRank": 64,
-            "getPlayerId": 4696981,
-            "getPlayer": "Cam Skattebo",
+            "giveRosRank": 60,
+            "getPlayerId": 4685382,
+            "getPlayer": "Omarion Hampton",
             "getPosition": "RB",
-            "getRosRank": 76,
-            "yourBoost": 6.1,
+            "getRosRank": 51,
+            "yourBoost": 8,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 1,
             "yourWinsAdded": 1,
-            "theirBoost": 23.3,
+            "theirBoost": 8.8,
             "theirH2hWinsAdded": 1,
             "theirMedianWinsAdded": 1,
             "theirWinsAdded": 2,
+            "weeksEvaluated": 4,
+            "fromWeek": 11,
+            "basis": {
+              "window": "last 4 weeks",
+              "lineup": "projected"
+            },
+            "perspective": "B"
+          },
+          {
+            "otherTeamId": 8,
+            "otherTeam": "Mr. Action Jackson",
+            "givePlayerId": 4695883,
+            "givePlayer": "Jalen Coker",
+            "givePosition": "WR",
+            "giveRosRank": 60,
+            "getPlayerId": 4608686,
+            "getPlayer": "Kyle Monangai",
+            "getPosition": "RB",
+            "getRosRank": 74,
+            "yourBoost": 23.2,
+            "yourH2hWinsAdded": 0,
+            "yourMedianWinsAdded": 1,
+            "yourWinsAdded": 1,
+            "theirBoost": 21.5,
+            "theirH2hWinsAdded": -1,
+            "theirMedianWinsAdded": 1,
+            "theirWinsAdded": 0,
             "weeksEvaluated": 4,
             "fromWeek": 11,
             "basis": {
@@ -4451,7 +4453,7 @@
             "givePlayerId": "3042519+4569618",
             "givePlayer": "Aaron Jones Sr. + Garrett Wilson",
             "givePosition": "RB/WR",
-            "giveRosRank": "124 + #48",
+            "giveRosRank": "126 + #44",
             "givePlayers": [
               "Aaron Jones Sr.",
               "Garrett Wilson"
@@ -4467,7 +4469,7 @@
             "getPlayerId": "4360635+4882093",
             "getPlayer": "Chig Okonkwo + Bhayshul Tuten",
             "getPosition": "TE/RB",
-            "getRosRank": "108 + #30",
+            "getRosRank": "116 + #29",
             "getPlayers": [
               "Chig Okonkwo",
               "Bhayshul Tuten"
@@ -5036,13 +5038,13 @@
           "seasonRank": 1
         },
         "bestDraftValue": {
-          "playerId": 4428718,
-          "player": "Tre Tucker",
+          "playerId": 4430539,
+          "player": "Brenton Strange",
           "points": null,
-          "draftPick": 172,
-          "round": 15,
-          "rosRank": 103,
-          "valueGap": 69
+          "draftPick": 165,
+          "round": 14,
+          "rosRank": 117,
+          "valueGap": 48
         },
         "worstDraftValue": {
           "playerId": 3917315,
@@ -5050,8 +5052,8 @@
           "points": null,
           "draftPick": 148,
           "round": 13,
-          "rosRank": 375,
-          "valueGap": -227
+          "rosRank": 366,
+          "valueGap": -218
         },
         "boomMachine": {
           "playerId": 4426354,
@@ -5065,12 +5067,12 @@
           "variance": 1.25
         },
         "lateRoundWizard": {
-          "playerId": 4428718,
-          "player": "Tre Tucker",
-          "round": 15,
-          "draftPick": 172,
-          "rosRank": 103,
-          "valueGap": 69,
+          "playerId": 4430539,
+          "player": "Brenton Strange",
+          "round": 14,
+          "draftPick": 165,
+          "rosRank": 117,
+          "valueGap": 48,
           "points": null
         },
         "boomBust": {
@@ -5361,16 +5363,43 @@
         },
         "winWinTrades": [
           {
+            "otherTeamId": 10,
+            "otherTeam": "Gibb it to Me Baby",
+            "givePlayerId": 16800,
+            "givePlayer": "Davante Adams",
+            "givePosition": "WR",
+            "giveRosRank": 57,
+            "getPlayerId": 4569173,
+            "getPlayer": "Rhamondre Stevenson",
+            "getPosition": "RB",
+            "getRosRank": 67,
+            "yourBoost": 47.7,
+            "yourH2hWinsAdded": 3,
+            "yourMedianWinsAdded": 2,
+            "yourWinsAdded": 5,
+            "theirBoost": 32.3,
+            "theirH2hWinsAdded": 1,
+            "theirMedianWinsAdded": 0,
+            "theirWinsAdded": 1,
+            "weeksEvaluated": 14,
+            "fromWeek": 1,
+            "basis": {
+              "window": "season",
+              "lineup": "projected"
+            },
+            "perspective": "A"
+          },
+          {
             "otherTeamId": 4,
             "otherTeam": "Kirbo Crushers",
             "givePlayerId": 4696981,
             "givePlayer": "Cam Skattebo",
             "givePosition": "RB",
-            "giveRosRank": 76,
+            "giveRosRank": 92,
             "getPlayerId": 4373678,
             "getPlayer": "Khalil Shakir",
             "getPosition": "WR",
-            "getRosRank": 68,
+            "getRosRank": 75,
             "yourBoost": 5.5,
             "yourH2hWinsAdded": 2,
             "yourMedianWinsAdded": 2,
@@ -5388,53 +5417,26 @@
             "perspective": "B"
           },
           {
-            "otherTeamId": 4,
-            "otherTeam": "Kirbo Crushers",
-            "givePlayerId": 4696981,
-            "givePlayer": "Cam Skattebo",
-            "givePosition": "RB",
-            "giveRosRank": 76,
-            "getPlayerId": 3916433,
-            "getPlayer": "Jakobi Meyers",
-            "getPosition": "WR",
-            "getRosRank": 61,
-            "yourBoost": 8.7,
-            "yourH2hWinsAdded": 2,
-            "yourMedianWinsAdded": 2,
-            "yourWinsAdded": 4,
-            "theirBoost": 4.9,
-            "theirH2hWinsAdded": 1,
-            "theirMedianWinsAdded": 1,
-            "theirWinsAdded": 2,
-            "weeksEvaluated": 14,
-            "fromWeek": 1,
-            "basis": {
-              "window": "season",
-              "lineup": "optimal"
-            },
-            "perspective": "B"
-          },
-          {
-            "otherTeamId": 7,
-            "otherTeam": "Ruffing the Passer",
-            "givePlayerId": 4686361,
-            "givePlayer": "Cam Little",
-            "givePosition": "K",
-            "giveRosRank": 187,
-            "getPlayerId": 2991662,
-            "getPlayer": "Mack Hollins",
-            "getPosition": "WR",
-            "getRosRank": 177,
-            "yourBoost": 16.9,
+            "otherTeamId": 10,
+            "otherTeam": "Gibb it to Me Baby",
+            "givePlayerId": 4428718,
+            "givePlayer": "Tre Tucker",
+            "givePosition": "WR",
+            "giveRosRank": 125,
+            "getPlayerId": 4373626,
+            "getPlayer": "Tyler Allgeier",
+            "getPosition": "RB",
+            "getRosRank": 139,
+            "yourBoost": 3.1,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 1,
             "yourWinsAdded": 1,
-            "theirBoost": 7.3,
-            "theirH2hWinsAdded": 2,
-            "theirMedianWinsAdded": 1,
+            "theirBoost": 16.2,
+            "theirH2hWinsAdded": 1,
+            "theirMedianWinsAdded": 2,
             "theirWinsAdded": 3,
-            "weeksEvaluated": 5,
-            "fromWeek": 10,
+            "weeksEvaluated": 14,
+            "fromWeek": 1,
             "basis": {
               "window": "season",
               "lineup": "projected"
@@ -5447,11 +5449,11 @@
             "givePlayerId": 4426354,
             "givePlayer": "George Pickens",
             "givePosition": "WR",
-            "giveRosRank": 35,
+            "giveRosRank": 33,
             "getPlayerId": 4362238,
             "getPlayer": "Chase Brown",
             "getPosition": "RB",
-            "getRosRank": 43,
+            "getRosRank": 49,
             "yourBoost": 1.2,
             "yourH2hWinsAdded": 1,
             "yourMedianWinsAdded": 1,
@@ -5469,46 +5471,48 @@
             "perspective": "B"
           },
           {
-            "kind": "1-for-2",
-            "otherTeamId": 5,
-            "otherTeam": "49er Faith-Fool",
-            "givePlayerId": "4426502",
-            "givePlayer": "Drake London",
-            "givePosition": "WR",
-            "giveRosRank": "15",
+            "kind": "2-for-2",
+            "otherTeamId": 12,
+            "otherTeam": "Beautiful Dark Twisted Fantasy",
+            "givePlayerId": "4430539+2971573",
+            "givePlayer": "Brenton Strange + Ka'imi Fairbairn",
+            "givePosition": "TE/K",
+            "giveRosRank": "117 + #189",
             "givePlayers": [
-              "Drake London"
+              "Brenton Strange",
+              "Ka'imi Fairbairn"
             ],
             "givePlayerIds": [
-              4426502
+              4430539,
+              2971573
             ],
             "getPlayerIds": [
-              3916148,
-              4600981
+              4429059,
+              3128429
             ],
-            "getPlayerId": "3916148+4600981",
-            "getPlayer": "Tony Pollard + Pat Bryant",
+            "getPlayerId": "4429059+3128429",
+            "getPlayer": "Woody Marks + Courtland Sutton",
             "getPosition": "RB/WR",
-            "getRosRank": "18 + #81",
+            "getRosRank": "107 + #171",
             "getPlayers": [
-              "Tony Pollard",
-              "Pat Bryant"
+              "Woody Marks",
+              "Courtland Sutton"
             ],
-            "yourBoost": 29.1,
+            "yourBoost": 1.7,
             "yourH2hWinsAdded": 1,
-            "yourMedianWinsAdded": 2,
-            "yourWinsAdded": 3,
-            "theirBoost": 5.5,
+            "yourMedianWinsAdded": 1,
+            "yourWinsAdded": 2,
+            "theirBoost": 19.9,
             "theirH2hWinsAdded": 1,
             "theirMedianWinsAdded": 1,
             "theirWinsAdded": 2,
             "weeksEvaluated": 4,
             "fromWeek": 11,
             "basis": {
-              "window": "season",
-              "lineup": "projected"
+              "window": "last 4 weeks",
+              "lineup": "optimal"
             },
-            "perspective": "B"
+            "perspective": "A"
           }
         ],
         "longTermRegrets": [],
@@ -6019,8 +6023,8 @@
           "points": null,
           "draftPick": 163,
           "round": 14,
-          "rosRank": 51,
-          "valueGap": 112
+          "rosRank": 41,
+          "valueGap": 122
         },
         "worstDraftValue": {
           "playerId": 2473037,
@@ -6028,8 +6032,8 @@
           "points": null,
           "draftPick": 139,
           "round": 12,
-          "rosRank": 217,
-          "valueGap": -78
+          "rosRank": 208,
+          "valueGap": -69
         },
         "boomMachine": {
           "playerId": 4241416,
@@ -6047,8 +6051,8 @@
           "player": "Jordan Love",
           "round": 14,
           "draftPick": 163,
-          "rosRank": 51,
-          "valueGap": 112,
+          "rosRank": 41,
+          "valueGap": 122,
           "points": null
         },
         "boomBust": {
@@ -6352,11 +6356,11 @@
             "givePlayerId": 4871023,
             "givePlayer": "Carnell Tate",
             "givePosition": "WR",
-            "giveRosRank": 17,
+            "giveRosRank": 14,
             "getPlayerId": 4882093,
             "getPlayer": "Bhayshul Tuten",
             "getPosition": "RB",
-            "getRosRank": 30,
+            "getRosRank": 29,
             "yourBoost": 14.7,
             "yourH2hWinsAdded": 1,
             "yourMedianWinsAdded": 2,
@@ -6374,43 +6378,16 @@
             "perspective": "B"
           },
           {
-            "otherTeamId": 6,
-            "otherTeam": "Claremont In Yo Stace!",
-            "givePlayerId": 2991662,
-            "givePlayer": "Mack Hollins",
-            "givePosition": "WR",
-            "giveRosRank": 177,
-            "getPlayerId": 4686361,
-            "getPlayer": "Cam Little",
-            "getPosition": "K",
-            "getRosRank": 187,
-            "yourBoost": 7.3,
-            "yourH2hWinsAdded": 2,
-            "yourMedianWinsAdded": 1,
-            "yourWinsAdded": 3,
-            "theirBoost": 16.9,
-            "theirH2hWinsAdded": 0,
-            "theirMedianWinsAdded": 1,
-            "theirWinsAdded": 1,
-            "weeksEvaluated": 5,
-            "fromWeek": 10,
-            "basis": {
-              "window": "season",
-              "lineup": "projected"
-            },
-            "perspective": "B"
-          },
-          {
             "otherTeamId": 8,
             "otherTeam": "Mr. Action Jackson",
             "givePlayerId": 4431299,
             "givePlayer": "Rome Odunze",
             "givePosition": "WR",
-            "giveRosRank": 39,
+            "giveRosRank": 38,
             "getPlayerId": 4890973,
             "getPlayer": "Ashton Jeanty",
             "getPosition": "RB",
-            "getRosRank": 26,
+            "getRosRank": 34,
             "yourBoost": 10.9,
             "yourH2hWinsAdded": 1,
             "yourMedianWinsAdded": 0,
@@ -6428,73 +6405,73 @@
             "perspective": "A"
           },
           {
-            "otherTeamId": 8,
-            "otherTeam": "Mr. Action Jackson",
-            "givePlayerId": 4374302,
-            "givePlayer": "Amon-Ra St. Brown",
+            "otherTeamId": 6,
+            "otherTeam": "Claremont In Yo Stace!",
+            "givePlayerId": 2991662,
+            "givePlayer": "Mack Hollins",
             "givePosition": "WR",
-            "giveRosRank": 9,
-            "getPlayerId": 4890973,
-            "getPlayer": "Ashton Jeanty",
-            "getPosition": "RB",
-            "getRosRank": 26,
-            "yourBoost": 2.5,
-            "yourH2hWinsAdded": 1,
-            "yourMedianWinsAdded": 0,
+            "giveRosRank": 158,
+            "getPlayerId": 3116365,
+            "getPlayer": "Mark Andrews",
+            "getPosition": "TE",
+            "getRosRank": 147,
+            "yourBoost": 6.4,
+            "yourH2hWinsAdded": 0,
+            "yourMedianWinsAdded": 1,
             "yourWinsAdded": 1,
-            "theirBoost": 26.7,
-            "theirH2hWinsAdded": 0,
+            "theirBoost": 2.3,
+            "theirH2hWinsAdded": 1,
             "theirMedianWinsAdded": 1,
-            "theirWinsAdded": 1,
-            "weeksEvaluated": 4,
-            "fromWeek": 11,
+            "theirWinsAdded": 2,
+            "weeksEvaluated": 5,
+            "fromWeek": 10,
             "basis": {
-              "window": "last 4 weeks",
-              "lineup": "projected"
+              "window": "season",
+              "lineup": "optimal"
             },
-            "perspective": "A"
+            "perspective": "B"
           },
           {
             "kind": "2-for-2",
-            "otherTeamId": 3,
-            "otherTeam": "Kyle Tucker",
-            "givePlayerId": "4047365+4431299",
-            "givePlayer": "Josh Jacobs + Rome Odunze",
+            "otherTeamId": 6,
+            "otherTeam": "Claremont In Yo Stace!",
+            "givePlayerId": "4047365+4597500",
+            "givePlayer": "Josh Jacobs + Adonai Mitchell",
             "givePosition": "RB/WR",
-            "giveRosRank": "40 + #39",
+            "giveRosRank": "42 + #94",
             "givePlayers": [
               "Josh Jacobs",
-              "Rome Odunze"
+              "Adonai Mitchell"
             ],
             "givePlayerIds": [
               4047365,
-              4431299
+              4597500
             ],
             "getPlayerIds": [
-              4428331,
-              4882093
+              16800,
+              4696981
             ],
-            "getPlayerId": "4428331+4882093",
-            "getPlayer": "Rashee Rice + Bhayshul Tuten",
+            "getPlayerId": "16800+4696981",
+            "getPlayer": "Davante Adams + Cam Skattebo",
             "getPosition": "WR/RB",
-            "getRosRank": "54 + #30",
+            "getRosRank": "57 + #92",
             "getPlayers": [
-              "Rashee Rice",
-              "Bhayshul Tuten"
+              "Davante Adams",
+              "Cam Skattebo"
             ],
-            "yourBoost": 11,
-            "yourH2hWinsAdded": 0,
-            "yourMedianWinsAdded": 2,
+            "yourBoost": 2.6,
+            "yourH2hWinsAdded": 1,
+            "yourMedianWinsAdded": 1,
             "yourWinsAdded": 2,
-            "theirBoost": 3.8,
-            "theirH2hWinsAdded": 3,
-            "theirMedianWinsAdded": 0,
-            "theirWinsAdded": 3,
-            "weeksEvaluated": 14,
-            "fromWeek": 1,
+            "theirBoost": 3.4,
+            "theirH2hWinsAdded": 1,
+            "theirMedianWinsAdded": 1,
+            "theirWinsAdded": 2,
+            "weeksEvaluated": 6,
+            "fromWeek": 9,
             "basis": {
               "window": "season",
-              "lineup": "projected"
+              "lineup": "optimal"
             },
             "perspective": "B"
           }
@@ -7050,17 +7027,17 @@
           "points": null,
           "draftPick": 136,
           "round": 12,
-          "rosRank": 21,
-          "valueGap": 115
+          "rosRank": 28,
+          "valueGap": 108
         },
         "worstDraftValue": {
-          "playerId": 4426515,
-          "player": "Puka Nacua",
+          "playerId": 3916387,
+          "player": "Lamar Jackson",
           "points": null,
-          "draftPick": 9,
-          "round": 1,
-          "rosRank": 285,
-          "valueGap": -276
+          "draftPick": 33,
+          "round": 3,
+          "rosRank": 301,
+          "valueGap": -268
         },
         "boomMachine": {
           "playerId": 4426515,
@@ -7078,8 +7055,8 @@
           "player": "Zach Charbonnet",
           "round": 12,
           "draftPick": 136,
-          "rosRank": 21,
-          "valueGap": 115,
+          "rosRank": 28,
+          "valueGap": 108,
           "points": null
         },
         "boomBust": {
@@ -7345,11 +7322,11 @@
             "givePlayerId": 4890973,
             "givePlayer": "Ashton Jeanty",
             "givePosition": "RB",
-            "giveRosRank": 26,
+            "giveRosRank": 34,
             "getPlayerId": 4431299,
             "getPlayer": "Rome Odunze",
             "getPosition": "WR",
-            "getRosRank": 39,
+            "getRosRank": 38,
             "yourBoost": 29.5,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 2,
@@ -7372,11 +7349,11 @@
             "givePlayerId": 4890973,
             "givePlayer": "Ashton Jeanty",
             "givePosition": "RB",
-            "giveRosRank": 26,
+            "giveRosRank": 34,
             "getPlayerId": 4241478,
             "getPlayer": "DeVonta Smith",
             "getPosition": "WR",
-            "getRosRank": 42,
+            "getRosRank": 43,
             "yourBoost": 23.2,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 2,
@@ -7394,50 +7371,23 @@
             "perspective": "B"
           },
           {
-            "otherTeamId": 10,
-            "otherTeam": "Gibb it to Me Baby",
-            "givePlayerId": 16737,
-            "givePlayer": "Mike Evans",
-            "givePosition": "WR",
-            "giveRosRank": 50,
-            "getPlayerId": 4569173,
-            "getPlayer": "Rhamondre Stevenson",
-            "getPosition": "RB",
-            "getRosRank": 60,
-            "yourBoost": 9.34,
-            "yourH2hWinsAdded": 0,
-            "yourMedianWinsAdded": 2,
-            "yourWinsAdded": 2,
-            "theirBoost": 4.3,
-            "theirH2hWinsAdded": 1,
-            "theirMedianWinsAdded": 0,
-            "theirWinsAdded": 1,
-            "weeksEvaluated": 14,
-            "fromWeek": 1,
-            "basis": {
-              "window": "season",
-              "lineup": "projected"
-            },
-            "perspective": "A"
-          },
-          {
-            "otherTeamId": 7,
-            "otherTeam": "Ruffing the Passer",
-            "givePlayerId": 4890973,
-            "givePlayer": "Ashton Jeanty",
+            "otherTeamId": 5,
+            "otherTeam": "49er Faith-Fool",
+            "givePlayerId": 4608686,
+            "givePlayer": "Kyle Monangai",
             "givePosition": "RB",
-            "giveRosRank": 26,
-            "getPlayerId": 4374302,
-            "getPlayer": "Amon-Ra St. Brown",
+            "giveRosRank": 74,
+            "getPlayerId": 4695883,
+            "getPlayer": "Jalen Coker",
             "getPosition": "WR",
-            "getRosRank": 9,
-            "yourBoost": 26.7,
-            "yourH2hWinsAdded": 0,
+            "getRosRank": 60,
+            "yourBoost": 21.5,
+            "yourH2hWinsAdded": -1,
             "yourMedianWinsAdded": 1,
-            "yourWinsAdded": 1,
-            "theirBoost": 2.5,
-            "theirH2hWinsAdded": 1,
-            "theirMedianWinsAdded": 0,
+            "yourWinsAdded": 0,
+            "theirBoost": 23.2,
+            "theirH2hWinsAdded": 0,
+            "theirMedianWinsAdded": 1,
             "theirWinsAdded": 1,
             "weeksEvaluated": 4,
             "fromWeek": 11,
@@ -7454,7 +7404,7 @@
             "givePlayerId": "3915416+4426385",
             "givePlayer": "DJ Moore + Zach Charbonnet",
             "givePosition": "WR/RB",
-            "giveRosRank": "41 + #21",
+            "giveRosRank": "39 + #28",
             "givePlayers": [
               "DJ Moore",
               "Zach Charbonnet"
@@ -7470,7 +7420,7 @@
             "getPlayerId": "4047365+4431299",
             "getPlayer": "Josh Jacobs + Rome Odunze",
             "getPosition": "RB/WR",
-            "getRosRank": "40 + #39",
+            "getRosRank": "42 + #38",
             "getPlayers": [
               "Josh Jacobs",
               "Rome Odunze"
@@ -8027,8 +7977,8 @@
           "points": null,
           "draftPick": 94,
           "round": 8,
-          "rosRank": 14,
-          "valueGap": 80
+          "rosRank": 12,
+          "valueGap": 82
         },
         "worstDraftValue": {
           "playerId": 4371733,
@@ -8036,8 +7986,8 @@
           "points": null,
           "draftPick": 99,
           "round": 9,
-          "rosRank": 294,
-          "valueGap": -195
+          "rosRank": 290,
+          "valueGap": -191
         },
         "boomMachine": {
           "playerId": 3139477,
@@ -8055,8 +8005,8 @@
           "player": "Matthew Golden",
           "round": 8,
           "draftPick": 94,
-          "rosRank": 14,
-          "valueGap": 80,
+          "rosRank": 12,
+          "valueGap": 82,
           "points": null
         },
         "boomBust": {
@@ -8378,11 +8328,11 @@
             "givePlayerId": 4362628,
             "givePlayer": "Ja'Marr Chase",
             "givePosition": "WR",
-            "giveRosRank": 4,
+            "giveRosRank": 5,
             "getPlayerId": 4430807,
             "getPlayer": "Bijan Robinson",
             "getPosition": "RB",
-            "getRosRank": 5,
+            "getRosRank": 7,
             "yourBoost": 0.1,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 1,
@@ -8406,7 +8356,7 @@
             "givePlayerId": "4701936+4361579",
             "givePlayer": "Matthew Golden + Javonte Williams",
             "givePosition": "WR/RB",
-            "giveRosRank": "14 + #23",
+            "giveRosRank": "12 + #16",
             "givePlayers": [
               "Matthew Golden",
               "Javonte Williams"
@@ -8422,7 +8372,7 @@
             "getPlayerId": "4430807+4248528",
             "getPlayer": "Bijan Robinson + Christian Watson",
             "getPosition": "RB/WR",
-            "getRosRank": "5 + #12",
+            "getRosRank": "7 + #13",
             "getPlayers": [
               "Bijan Robinson",
               "Christian Watson"
@@ -8968,17 +8918,17 @@
           "points": null,
           "draftPick": 145,
           "round": 13,
-          "rosRank": 33,
-          "valueGap": 112
+          "rosRank": 35,
+          "valueGap": 110
         },
         "worstDraftValue": {
-          "playerId": 4697745,
-          "player": "Tyler Loop",
+          "playerId": 4361529,
+          "player": "Isiah Pacheco",
           "points": null,
-          "draftPick": 168,
-          "round": 14,
-          "rosRank": 346,
-          "valueGap": -178
+          "draftPick": 144,
+          "round": 12,
+          "rosRank": 300,
+          "valueGap": -156
         },
         "boomMachine": {
           "playerId": 4429795,
@@ -8996,8 +8946,8 @@
           "player": "Brock Purdy",
           "round": 13,
           "draftPick": 145,
-          "rosRank": 33,
-          "valueGap": 112,
+          "rosRank": 35,
+          "valueGap": 110,
           "points": null
         },
         "boomBust": {
@@ -9292,26 +9242,53 @@
         },
         "winWinTrades": [
           {
-            "otherTeamId": 1,
-            "otherTeam": "Ramosverse",
-            "givePlayerId": 4685702,
-            "givePlayer": "Quinshon Judkins",
+            "otherTeamId": 6,
+            "otherTeam": "Claremont In Yo Stace!",
+            "givePlayerId": 4569173,
+            "givePlayer": "Rhamondre Stevenson",
             "givePosition": "RB",
-            "giveRosRank": 106,
-            "getPlayerId": 4686422,
-            "getPlayer": "Xavier Hutchinson",
+            "giveRosRank": 67,
+            "getPlayerId": 16800,
+            "getPlayer": "Davante Adams",
             "getPosition": "WR",
-            "getRosRank": 98,
-            "yourBoost": 35.2,
+            "getRosRank": 57,
+            "yourBoost": 32.3,
             "yourH2hWinsAdded": 1,
-            "yourMedianWinsAdded": 1,
-            "yourWinsAdded": 2,
-            "theirBoost": 35.3,
-            "theirH2hWinsAdded": 1,
+            "yourMedianWinsAdded": 0,
+            "yourWinsAdded": 1,
+            "theirBoost": 47.7,
+            "theirH2hWinsAdded": 3,
             "theirMedianWinsAdded": 2,
-            "theirWinsAdded": 3,
-            "weeksEvaluated": 12,
-            "fromWeek": 3,
+            "theirWinsAdded": 5,
+            "weeksEvaluated": 14,
+            "fromWeek": 1,
+            "basis": {
+              "window": "season",
+              "lineup": "projected"
+            },
+            "perspective": "B"
+          },
+          {
+            "otherTeamId": 6,
+            "otherTeam": "Claremont In Yo Stace!",
+            "givePlayerId": 4373626,
+            "givePlayer": "Tyler Allgeier",
+            "givePosition": "RB",
+            "giveRosRank": 139,
+            "getPlayerId": 4428718,
+            "getPlayer": "Tre Tucker",
+            "getPosition": "WR",
+            "getRosRank": 125,
+            "yourBoost": 16.2,
+            "yourH2hWinsAdded": 1,
+            "yourMedianWinsAdded": 2,
+            "yourWinsAdded": 3,
+            "theirBoost": 3.1,
+            "theirH2hWinsAdded": 0,
+            "theirMedianWinsAdded": 1,
+            "theirWinsAdded": 1,
+            "weeksEvaluated": 14,
+            "fromWeek": 1,
             "basis": {
               "window": "season",
               "lineup": "projected"
@@ -9321,98 +9298,27 @@
           {
             "otherTeamId": 1,
             "otherTeam": "Ramosverse",
-            "givePlayerId": 4685702,
-            "givePlayer": "Quinshon Judkins",
+            "givePlayerId": 4373626,
+            "givePlayer": "Tyler Allgeier",
             "givePosition": "RB",
-            "giveRosRank": 106,
+            "giveRosRank": 139,
             "getPlayerId": 4427095,
             "getPlayer": "DeMario Douglas",
             "getPosition": "WR",
-            "getRosRank": 109,
-            "yourBoost": 42.7,
+            "getRosRank": 150,
+            "yourBoost": 25.7,
             "yourH2hWinsAdded": 1,
             "yourMedianWinsAdded": 1,
             "yourWinsAdded": 2,
-            "theirBoost": 2,
+            "theirBoost": 16.6,
             "theirH2hWinsAdded": 1,
-            "theirMedianWinsAdded": 0,
-            "theirWinsAdded": 1,
+            "theirMedianWinsAdded": 1,
+            "theirWinsAdded": 2,
             "weeksEvaluated": 9,
             "fromWeek": 6,
             "basis": {
               "window": "season",
               "lineup": "projected"
-            },
-            "perspective": "B"
-          },
-          {
-            "otherTeamId": 8,
-            "otherTeam": "Mr. Action Jackson",
-            "givePlayerId": 4569173,
-            "givePlayer": "Rhamondre Stevenson",
-            "givePosition": "RB",
-            "giveRosRank": 60,
-            "getPlayerId": 16737,
-            "getPlayer": "Mike Evans",
-            "getPosition": "WR",
-            "getRosRank": 50,
-            "yourBoost": 4.3,
-            "yourH2hWinsAdded": 1,
-            "yourMedianWinsAdded": 0,
-            "yourWinsAdded": 1,
-            "theirBoost": 9.34,
-            "theirH2hWinsAdded": 0,
-            "theirMedianWinsAdded": 2,
-            "theirWinsAdded": 2,
-            "weeksEvaluated": 14,
-            "fromWeek": 1,
-            "basis": {
-              "window": "season",
-              "lineup": "projected"
-            },
-            "perspective": "B"
-          },
-          {
-            "kind": "2-for-2",
-            "otherTeamId": 6,
-            "otherTeam": "Claremont In Yo Stace!",
-            "givePlayerId": "4361370+4685702",
-            "givePlayer": "Chris Olave + Quinshon Judkins",
-            "givePosition": "WR/RB",
-            "giveRosRank": "24 + #106",
-            "givePlayers": [
-              "Chris Olave",
-              "Quinshon Judkins"
-            ],
-            "givePlayerIds": [
-              4361370,
-              4685702
-            ],
-            "getPlayerIds": [
-              4569987,
-              4428718
-            ],
-            "getPlayerId": "4569987+4428718",
-            "getPlayer": "Jaylen Warren + Tre Tucker",
-            "getPosition": "RB/WR",
-            "getRosRank": "31 + #103",
-            "getPlayers": [
-              "Jaylen Warren",
-              "Tre Tucker"
-            ],
-            "yourBoost": 1.4,
-            "yourH2hWinsAdded": 1,
-            "yourMedianWinsAdded": 1,
-            "yourWinsAdded": 2,
-            "theirBoost": 8.5,
-            "theirH2hWinsAdded": 1,
-            "theirMedianWinsAdded": 2,
-            "theirWinsAdded": 3,
-            "weeksEvaluated": 14,
-            "fromWeek": 1,
-            "basis": {
-              "window": "season",
-              "lineup": "optimal"
             },
             "perspective": "B"
           }
@@ -9969,17 +9875,17 @@
           "points": null,
           "draftPick": 119,
           "round": 10,
-          "rosRank": 34,
-          "valueGap": 85
+          "rosRank": 23,
+          "valueGap": 96
         },
         "worstDraftValue": {
-          "playerId": 4242512,
-          "player": "Malik Willis",
+          "playerId": 4432773,
+          "player": "Brian Thomas Jr.",
           "points": null,
-          "draftPick": 146,
-          "round": 13,
-          "rosRank": 216,
-          "valueGap": -70
+          "draftPick": 98,
+          "round": 9,
+          "rosRank": 267,
+          "valueGap": -169
         },
         "boomMachine": {
           "playerId": 4239993,
@@ -9997,8 +9903,8 @@
           "player": "Blake Corum",
           "round": 10,
           "draftPick": 119,
-          "rosRank": 34,
-          "valueGap": 85,
+          "rosRank": 23,
+          "valueGap": 96,
           "points": null
         },
         "boomBust": {
@@ -10295,14 +10201,41 @@
           {
             "otherTeamId": 3,
             "otherTeam": "Kyle Tucker",
+            "givePlayerId": 4870808,
+            "givePlayer": "Jeremiyah Love",
+            "givePosition": "RB",
+            "giveRosRank": 73,
+            "getPlayerId": 4428331,
+            "getPlayer": "Rashee Rice",
+            "getPosition": "WR",
+            "getRosRank": 62,
+            "yourBoost": 9.3,
+            "yourH2hWinsAdded": 0,
+            "yourMedianWinsAdded": 1,
+            "yourWinsAdded": 1,
+            "theirBoost": 3.1,
+            "theirH2hWinsAdded": 1,
+            "theirMedianWinsAdded": 1,
+            "theirWinsAdded": 2,
+            "weeksEvaluated": 4,
+            "fromWeek": 11,
+            "basis": {
+              "window": "last 4 weeks",
+              "lineup": "projected"
+            },
+            "perspective": "B"
+          },
+          {
+            "otherTeamId": 3,
+            "otherTeam": "Kyle Tucker",
             "givePlayerId": 4685278,
             "givePlayer": "Luther Burden III",
             "givePosition": "WR",
-            "giveRosRank": 38,
+            "giveRosRank": 37,
             "getPlayerId": 4882093,
             "getPlayer": "Bhayshul Tuten",
             "getPosition": "RB",
-            "getRosRank": 30,
+            "getRosRank": 29,
             "yourBoost": 3.8,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 1,
@@ -10325,11 +10258,11 @@
             "givePlayerId": 4430807,
             "givePlayer": "Bijan Robinson",
             "givePosition": "RB",
-            "giveRosRank": 5,
+            "giveRosRank": 7,
             "getPlayerId": 4362628,
             "getPlayer": "Ja'Marr Chase",
             "getPosition": "WR",
-            "getRosRank": 4,
+            "getRosRank": 5,
             "yourBoost": 6.7,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 1,
@@ -10347,75 +10280,48 @@
             "perspective": "B"
           },
           {
-            "otherTeamId": 8,
-            "otherTeam": "Mr. Action Jackson",
-            "givePlayerId": 4248528,
-            "givePlayer": "Christian Watson",
-            "givePosition": "WR",
-            "giveRosRank": 12,
-            "getPlayerId": 4890973,
-            "getPlayer": "Ashton Jeanty",
-            "getPosition": "RB",
-            "getRosRank": 26,
-            "yourBoost": 3.6,
+            "kind": "2-for-2",
+            "otherTeamId": 9,
+            "otherTeam": "The Mahomies",
+            "givePlayerId": "4430807+4248528",
+            "givePlayer": "Bijan Robinson + Christian Watson",
+            "givePosition": "RB/WR",
+            "giveRosRank": "7 + #13",
+            "givePlayers": [
+              "Bijan Robinson",
+              "Christian Watson"
+            ],
+            "givePlayerIds": [
+              4430807,
+              4248528
+            ],
+            "getPlayerIds": [
+              4701936,
+              4361579
+            ],
+            "getPlayerId": "4701936+4361579",
+            "getPlayer": "Matthew Golden + Javonte Williams",
+            "getPosition": "WR/RB",
+            "getRosRank": "12 + #16",
+            "getPlayers": [
+              "Matthew Golden",
+              "Javonte Williams"
+            ],
+            "yourBoost": 14.7,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 1,
             "yourWinsAdded": 1,
-            "theirBoost": 0.2,
+            "theirBoost": 23.1,
             "theirH2hWinsAdded": 0,
             "theirMedianWinsAdded": 1,
             "theirWinsAdded": 1,
-            "weeksEvaluated": 4,
-            "fromWeek": 11,
-            "basis": {
-              "window": "last 4 weeks",
-              "lineup": "optimal"
-            },
-            "perspective": "B"
-          },
-          {
-            "kind": "2-for-2",
-            "otherTeamId": 12,
-            "otherTeam": "Beautiful Dark Twisted Fantasy",
-            "givePlayerId": "4248528+4430807",
-            "givePlayer": "Christian Watson + Bijan Robinson",
-            "givePosition": "WR/RB",
-            "giveRosRank": "12 + #5",
-            "givePlayers": [
-              "Christian Watson",
-              "Bijan Robinson"
-            ],
-            "givePlayerIds": [
-              4248528,
-              4430807
-            ],
-            "getPlayerIds": [
-              3117251,
-              4595348
-            ],
-            "getPlayerId": "3117251+4595348",
-            "getPlayer": "Christian McCaffrey + Malik Nabers",
-            "getPosition": "RB/WR",
-            "getRosRank": "3 + #19",
-            "getPlayers": [
-              "Christian McCaffrey",
-              "Malik Nabers"
-            ],
-            "yourBoost": 33,
-            "yourH2hWinsAdded": 0,
-            "yourMedianWinsAdded": 1,
-            "yourWinsAdded": 1,
-            "theirBoost": 11.9,
-            "theirH2hWinsAdded": 0,
-            "theirMedianWinsAdded": 2,
-            "theirWinsAdded": 2,
             "weeksEvaluated": 13,
             "fromWeek": 2,
             "basis": {
               "window": "season",
               "lineup": "optimal"
             },
-            "perspective": "A"
+            "perspective": "B"
           }
         ],
         "longTermRegrets": [],
@@ -10931,13 +10837,13 @@
           "seasonRank": 1
         },
         "bestDraftValue": {
-          "playerId": 4429059,
-          "player": "Woody Marks",
+          "playerId": 3915511,
+          "player": "Joe Burrow",
           "points": null,
-          "draftPick": 138,
-          "round": 12,
-          "rosRank": 83,
-          "valueGap": 55
+          "draftPick": 66,
+          "round": 6,
+          "rosRank": 25,
+          "valueGap": 41
         },
         "worstDraftValue": {
           "playerId": 4360689,
@@ -10945,8 +10851,8 @@
           "points": null,
           "draftPick": 151,
           "round": 13,
-          "rosRank": 326,
-          "valueGap": -175
+          "rosRank": 311,
+          "valueGap": -160
         },
         "boomMachine": {
           "playerId": 3117251,
@@ -10964,8 +10870,8 @@
           "player": "Woody Marks",
           "round": 12,
           "draftPick": 138,
-          "rosRank": 83,
-          "valueGap": 55,
+          "rosRank": 107,
+          "valueGap": 31,
           "points": null
         },
         "boomBust": {
@@ -11276,11 +11182,11 @@
             "givePlayerId": 4567750,
             "givePlayer": "Emeka Egbuka",
             "givePosition": "WR",
-            "giveRosRank": 62,
+            "giveRosRank": 65,
             "getPlayerId": 4685382,
             "getPlayer": "Omarion Hampton",
             "getPosition": "RB",
-            "getRosRank": 47,
+            "getRosRank": 51,
             "yourBoost": 12.5,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 3,
@@ -11303,11 +11209,11 @@
             "givePlayerId": 5220680,
             "givePlayer": "Ted Hurst III",
             "givePosition": "WR",
-            "giveRosRank": 97,
+            "giveRosRank": 82,
             "getPlayerId": 4575131,
             "getPlayer": "Jacory Croskey-Merritt",
             "getPosition": "RB",
-            "getRosRank": 107,
+            "getRosRank": 97,
             "yourBoost": 25.3,
             "yourH2hWinsAdded": 0,
             "yourMedianWinsAdded": 0,
@@ -11325,72 +11231,72 @@
             "perspective": "B"
           },
           {
-            "otherTeamId": 7,
-            "otherTeam": "Ruffing the Passer",
-            "givePlayerId": 4360248,
-            "givePlayer": "Kyle Pitts Sr.",
-            "givePosition": "TE",
-            "giveRosRank": 116,
-            "getPlayerId": 4575131,
-            "getPlayer": "Jacory Croskey-Merritt",
+            "otherTeamId": 2,
+            "otherTeam": "TDsMaGee",
+            "givePlayerId": 4429205,
+            "givePlayer": "Jordan Addison",
+            "givePosition": "WR",
+            "giveRosRank": 88,
+            "getPlayerId": 4430737,
+            "getPlayer": "Kyren Williams",
             "getPosition": "RB",
-            "getRosRank": 107,
-            "yourBoost": 21.8,
-            "yourH2hWinsAdded": 0,
-            "yourMedianWinsAdded": 1,
+            "getRosRank": 106,
+            "yourBoost": 10.2,
+            "yourH2hWinsAdded": 1,
+            "yourMedianWinsAdded": 0,
             "yourWinsAdded": 1,
-            "theirBoost": 13.7,
-            "theirH2hWinsAdded": 1,
-            "theirMedianWinsAdded": 0,
+            "theirBoost": 3.1,
+            "theirH2hWinsAdded": 0,
+            "theirMedianWinsAdded": 1,
             "theirWinsAdded": 1,
             "weeksEvaluated": 4,
             "fromWeek": 11,
             "basis": {
-              "window": "season",
-              "lineup": "projected"
+              "window": "last 4 weeks",
+              "lineup": "optimal"
             },
             "perspective": "B"
           },
           {
             "kind": "2-for-2",
-            "otherTeamId": 11,
-            "otherTeam": "Brock You Like a Hurricane",
-            "givePlayerId": "3117251+4595348",
-            "givePlayer": "Christian McCaffrey + Malik Nabers",
+            "otherTeamId": 6,
+            "otherTeam": "Claremont In Yo Stace!",
+            "givePlayerId": "4429059+3128429",
+            "givePlayer": "Woody Marks + Courtland Sutton",
             "givePosition": "RB/WR",
-            "giveRosRank": "3 + #19",
+            "giveRosRank": "107 + #171",
             "givePlayers": [
-              "Christian McCaffrey",
-              "Malik Nabers"
+              "Woody Marks",
+              "Courtland Sutton"
             ],
             "givePlayerIds": [
-              3117251,
-              4595348
+              4429059,
+              3128429
             ],
             "getPlayerIds": [
-              4248528,
-              4430807
+              4430539,
+              2971573
             ],
-            "getPlayerId": "4248528+4430807",
-            "getPlayer": "Christian Watson + Bijan Robinson",
-            "getPosition": "WR/RB",
-            "getRosRank": "12 + #5",
+            "getPlayerId": "4430539+2971573",
+            "getPlayer": "Brenton Strange + Ka'imi Fairbairn",
+            "getPosition": "TE/K",
+            "getRosRank": "117 + #189",
             "getPlayers": [
-              "Christian Watson",
-              "Bijan Robinson"
+              "Brenton Strange",
+              "Ka'imi Fairbairn"
             ],
-            "yourBoost": 11.9,
-            "yourH2hWinsAdded": 0,
-            "yourMedianWinsAdded": 2,
+            "yourBoost": 19.9,
+            "yourH2hWinsAdded": 1,
+            "yourMedianWinsAdded": 1,
             "yourWinsAdded": 2,
-            "theirBoost": 33,
-            "theirH2hWinsAdded": 0,
+            "theirBoost": 1.7,
+            "theirH2hWinsAdded": 1,
             "theirMedianWinsAdded": 1,
-            "theirWinsAdded": 1,
-            "weeksEvaluated": 13,
-            "fromWeek": 2,
+            "theirWinsAdded": 2,
+            "weeksEvaluated": 4,
+            "fromWeek": 11,
             "basis": {
-              "window": "season",
+              "window": "last 4 weeks",
               "lineup": "optimal"
             },
             "perspective": "B"
