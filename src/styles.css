@@ -1536,3 +1536,10 @@ button.path-cell{cursor:pointer}button.path-cell:hover{border-color:#6b7460}butt
 .road-humiliation .road-car.out{filter:none;opacity:.75;box-shadow:0 0 0 2px #8fd087}.road-humiliation .road-lane.out .road-lit{background:linear-gradient(90deg,transparent,#8fd08755)}.road-humiliation .road-lane.out .road-name small{color:#8fd087}
 .road-lane.maybe .road-car{opacity:.55}.road-lane.maybe .road-name b{color:#aeb1a9}
 .road-races.one{grid-template-columns:minmax(0,520px)}
+
+/* The losers' bracket (Jim, 2026-12-22): Cup and Ultimate Loser games share each week, so no connector lines. */
+.ul-bracket .bracket-game::before,.ul-bracket .bracket-game::after,.ul-bracket .bracket-pair::after{display:none}
+.ul-bracket .bracket-games{gap:14px}
+@media(max-width:800px){.bracket.ul-bracket{grid-template-columns:1fr !important}}
+.ul-seeds .seed-row{grid-template-columns:42px minmax(0,1fr) 70px 80px 56px}
+@media(max-width:700px){.ul-seeds .seed-row{grid-template-columns:28px minmax(0,1fr) 44px 60px 50px;gap:8px}}

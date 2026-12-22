@@ -1055,27 +1055,50 @@ function App() {
         <h3 className="survival-heading">🪦 The Road to Humiliation</h3>
         <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
         </> : null}
-        {(playoffs.ultimateLoser?.schedule || []).length ? <details className="collapsible ul-details">
-        <summary>Ultimate Loser games <span>LOWER SCORE STAYS IN</span></summary>
+        {/* The bracket, seeded as before (Jim, 2026-12-22): #1-#6 the non-playoff teams, worst first, then the
+            quarterfinal losers, the lower-ranked one #7. Cup and Ultimate Loser games side by side, week by week. */}
+        {(playoffs.ultimateLoser?.schedule || []).length ? <details className="collapsible ul-details" open>
+        <summary>Show the bracket <span>SEEDS #1–#8</span></summary>
         {(() => {
-          const ul = playoffs.ultimateLoser;
+          const ul = playoffs.ultimateLoser, cupGames = ul.losersCup?.schedule || [];
+          const seedOf = team => (ul.entrants || []).find(e => e.team === team)?.seed;
           const slot = (g, home) => {
-            const score = home ? g.homeScore : g.awayScore, team = home ? g.homeTeam : g.awayTeam;
-            const fell = g.loser && g.loser === team;
-            return { label: g.loser ? (fell ? "🪦" : "SAFE") : "", team: <>{team}{score != null ? <small> {money(score)}</small> : null}</> };
+            const team = home ? g.homeTeam : g.awayTeam, score = home ? g.homeScore : g.awayScore, seed = seedOf(team);
+            return { label: seed ? `#${seed}` + (g.winner ? (g.winner === team ? " · WON" : " · LOST") : "") : "TBD",
+              team: <>{team}{score != null ? <small> {money(score)}</small> : null}</> };
           };
-          const weeks = [[16, "WEEK 16 · 0–1 TEAMS", "LOSER IS 0–2"], [17, "WEEK 17 · STILL WINLESS", "LOSER STAYS IN"], [18, "WEEK 18 · FINAL", "🪦 LOWER SCORE IS THE ULTIMATE LOSER"]];
-          return <div className="bracket">
-            {weeks.map(([wk, title, note]) => {
-              const games = ul.schedule.filter(g => g.week === wk);
-              return games.length ? <div className="bracket-round" key={wk}>
-                <div className="bracket-round-title">{title}</div>
-                <div className="bracket-games">{games.map(g => <BracketGame key={g.id} className={wk === 18 ? "championship-game" : ""} note={note} top={slot(g, true)} bottom={slot(g, false)} />)}</div>
-              </div> : null;
-            })}
+          const game = (g, note, className) => <BracketGame key={g.id} className={className} note={note} top={slot(g, true)} bottom={slot(g, false)} />;
+          const cup = wk => cupGames.filter(g => g.week === wk), down = wk => ul.schedule.filter(g => g.week === wk);
+          const rounds = [
+            [15, [...cup(15).map(g => game(g, "WIN ↑ SAFE · LOSE ↓ UL"))]],
+            [16, [...cup(16).map(g => game(g, "🥄 CUP SEMI · 7TH/8TH LOSE ↓ UL")), ...down(16).map(g => game(g, "🪦 UL · LOSER IS 0–2"))]],
+            [17, [...cup(17).map(g => game(g, `🥄 HIGHER SCORE WINS $${PAYOUTS.losersCup}`, "championship-game")), ...down(17).map(g => game(g, "🪦 UL · LOSER STAYS IN"))]],
+            [18, down(18).map(g => game(g, "🪦 LOWER SCORE IS THE ULTIMATE LOSER", "championship-game"))]
+          ].filter(([, games]) => games.length);
+          return <div className="bracket ul-bracket" style={{ gridTemplateColumns: `repeat(${rounds.length},minmax(0,1fr))` }}>
+            {rounds.map(([wk, games]) => <div className="bracket-round" key={wk}>
+              <div className="bracket-round-title">WEEK {wk}</div>
+              <div className="bracket-games">{games}</div>
+            </div>)}
           </div>;
         })()}
         {playoffs.ultimateLoser.ultimateLoserTeam ? <p className="playoff-intro">🪦 Ultimate Loser: <strong>{playoffs.ultimateLoser.ultimateLoserTeam}</strong></p> : null}
+        <div className="seed-board ul-seeds">
+          {(() => {
+            const ul = playoffs.ultimateLoser, all = [...(ul.losersCup?.schedule || []), ...ul.schedule].filter(g => g.winner);
+            // Win once and you're safe; a loss with no win yet puts a team in.
+            const qfLost = new Set((ul.playoffLosers || []).map(l => l.team));
+            const status = team => all.some(g => g.winner === team) ? "SAFE" : team === ul.ultimateLoserTeam ? "🪦"
+              : qfLost.has(team) || all.some(g => g.loser === team) ? "IN" : "";
+            return (ul.entrants || []).map(s => <div className="seed-row" key={s.seed}>
+              <span>{"#" + s.seed}</span>
+              <strong>{s.team}</strong>
+              <span>{s.source === "REGULAR_SEASON" ? `${s.regularSeasonSeed}TH` : `QF #${s.playoffSeed}`}</span>
+              <span>{s.pointsFor != null ? Math.round(s.pointsFor) + " PF" : ""}</span>
+              {status(s.team) ? <em>{status(s.team)}</em> : <span />}
+            </div>);
+          })()}
+        </div>
         </details> : null}
       </section>
       <section className="section" id="raffle">
