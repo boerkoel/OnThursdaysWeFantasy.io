@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "currentWeek": 15,
+  "currentWeek": 16,
   "playoffTeamCount": 6,
   "playoffReseed": false,
   "playoffSeedingRule": "TOTAL_POINTS_SCORED",
@@ -130,8 +130,9 @@
       "round": "Semifinal",
       "homeSeed": 1,
       "homeBye": true,
+      "awaySeed": 4,
       "homeTeam": "Brock You Like a Hurricane",
-      "awayTeam": null
+      "awayTeam": "Kyle Tucker"
     },
     {
       "id": "sf2",
@@ -139,8 +140,9 @@
       "round": "Semifinal",
       "homeSeed": 2,
       "homeBye": true,
+      "awaySeed": 3,
       "homeTeam": "Gibb it to Me Baby",
-      "awayTeam": null
+      "awayTeam": "Ruffing the Passer"
     },
     {
       "id": "final",
@@ -160,7 +162,7 @@
   "ultimateLoser": {
     "format": "Losers' Cup (6 teams, Weeks 15-17) + Ultimate Loser (fed by losses, Weeks 16-18)",
     "advancementRule": "LOWER_SCORE_ADVANCES",
-    "currentWeek": 15,
+    "currentWeek": 16,
     "status": "ACTIVE",
     "entrants": [
       {
@@ -213,40 +215,81 @@
       },
       {
         "seed": 7,
-        "teamId": null,
-        "team": "TBD",
+        "teamId": 9,
+        "team": "The Mahomies",
         "source": "WEEK_15_PLAYOFF_LOSER",
-        "playoffSeed": null,
-        "opponent": null
+        "playoffSeed": 6,
+        "opponent": "Ruffing the Passer"
       },
       {
         "seed": 8,
-        "teamId": null,
-        "team": "TBD",
+        "teamId": 5,
+        "team": "49er Faith-Fool",
         "source": "WEEK_15_PLAYOFF_LOSER",
-        "playoffSeed": null,
-        "opponent": null
+        "playoffSeed": 5,
+        "opponent": "Kyle Tucker"
       }
     ],
-    "playoffLosers": [],
+    "playoffLosers": [
+      {
+        "teamId": 5,
+        "team": "49er Faith-Fool",
+        "playoffSeed": 5,
+        "week": 15,
+        "opponentId": 3,
+        "opponent": "Kyle Tucker"
+      },
+      {
+        "teamId": 9,
+        "team": "The Mahomies",
+        "playoffSeed": 6,
+        "week": 15,
+        "opponentId": 7,
+        "opponent": "Ruffing the Passer"
+      },
+      {
+        "teamId": 6,
+        "team": "Claremont In Yo Stace!",
+        "playoffSeed": null,
+        "week": 15,
+        "opponentId": 8,
+        "opponent": "Mr. Action Jackson"
+      },
+      {
+        "teamId": 1,
+        "team": "Ramosverse",
+        "playoffSeed": null,
+        "week": 15,
+        "opponentId": 2,
+        "opponent": "TDsMaGee"
+      },
+      {
+        "teamId": 4,
+        "team": "Kirbo Crushers",
+        "playoffSeed": null,
+        "week": 15,
+        "opponentId": 12,
+        "opponent": "Beautiful Dark Twisted Fantasy"
+      }
+    ],
     "schedule": [
       {
         "id": "ul-r1-1",
         "week": 16,
         "round": "Quarterfinal",
-        "homeSeed": null,
-        "awaySeed": null,
-        "homeTeam": "10/11 loser",
-        "awayTeam": "4/5 loser"
+        "homeSeed": 3,
+        "awaySeed": 8,
+        "homeTeam": "Ramosverse",
+        "awayTeam": "49er Faith-Fool"
       },
       {
         "id": "ul-r1-2",
         "week": 16,
         "round": "Quarterfinal",
-        "homeSeed": null,
-        "awaySeed": null,
-        "homeTeam": "9/12 loser",
-        "awayTeam": "3/6 loser"
+        "homeSeed": 1,
+        "awaySeed": 7,
+        "homeTeam": "Kirbo Crushers",
+        "awayTeam": "The Mahomies"
       },
       {
         "id": "ul-sf1",
@@ -287,7 +330,11 @@
           "homeSeed": 2,
           "awaySeed": 3,
           "homeTeam": "TDsMaGee",
-          "awayTeam": "Ramosverse"
+          "awayTeam": "Ramosverse",
+          "homeScore": 155.58,
+          "awayScore": 92.7,
+          "loser": "Ramosverse",
+          "winner": "TDsMaGee"
         },
         {
           "id": "lc-r1-2",
@@ -296,25 +343,29 @@
           "homeSeed": 1,
           "awaySeed": 4,
           "homeTeam": "Kirbo Crushers",
-          "awayTeam": "Beautiful Dark Twisted Fantasy"
+          "awayTeam": "Beautiful Dark Twisted Fantasy",
+          "homeScore": 122.94,
+          "awayScore": 130.38,
+          "loser": "Kirbo Crushers",
+          "winner": "Beautiful Dark Twisted Fantasy"
         },
         {
           "id": "lc-sf1",
           "week": 16,
           "round": "Semifinal",
-          "homeSeed": null,
-          "awaySeed": null,
-          "homeTeam": "7th",
-          "awayTeam": "10/11 winner"
+          "homeSeed": 2,
+          "awaySeed": 6,
+          "homeTeam": "TDsMaGee",
+          "awayTeam": "Mr. Action Jackson"
         },
         {
           "id": "lc-sf2",
           "week": 16,
           "round": "Semifinal",
-          "homeSeed": null,
-          "awaySeed": null,
-          "homeTeam": "8th",
-          "awayTeam": "9/12 winner"
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "homeTeam": "Beautiful Dark Twisted Fantasy",
+          "awayTeam": "Claremont In Yo Stace!"
         },
         {
           "id": "lc-final",
