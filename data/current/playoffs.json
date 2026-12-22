@@ -160,7 +160,7 @@
     }
   ],
   "ultimateLoser": {
-    "format": "Losers' Cup (6 teams, Weeks 15-17) + Ultimate Loser (fed by losses, Weeks 16-18)",
+    "format": "Losers' Cup (6 teams, Weeks 15-17) + Ultimate Loser (win once and you're safe, Weeks 16-18)",
     "advancementRule": "LOWER_SCORE_ADVANCES",
     "currentWeek": 16,
     "status": "ACTIVE",
@@ -246,30 +246,6 @@
         "week": 15,
         "opponentId": 7,
         "opponent": "Ruffing the Passer"
-      },
-      {
-        "teamId": 6,
-        "team": "Claremont In Yo Stace!",
-        "playoffSeed": null,
-        "week": 15,
-        "opponentId": 8,
-        "opponent": "Mr. Action Jackson"
-      },
-      {
-        "teamId": 1,
-        "team": "Ramosverse",
-        "playoffSeed": null,
-        "week": 15,
-        "opponentId": 2,
-        "opponent": "TDsMaGee"
-      },
-      {
-        "teamId": 4,
-        "team": "Kirbo Crushers",
-        "playoffSeed": null,
-        "week": 15,
-        "opponentId": 12,
-        "opponent": "Beautiful Dark Twisted Fantasy"
       }
     ],
     "schedule": [
@@ -292,31 +268,31 @@
         "awayTeam": "The Mahomies"
       },
       {
-        "id": "ul-sf1",
+        "id": "ul-r2-1",
         "week": 17,
-        "round": "Semifinal",
+        "round": "Round 2",
         "homeSeed": null,
         "awaySeed": null,
-        "homeTeam": "Wk 16 lower score",
-        "awayTeam": "7th's semi loser"
+        "homeTeam": "Wk 16 loser",
+        "awayTeam": "Wk 16 loser"
       },
       {
-        "id": "ul-sf2",
+        "id": "ul-r2-2",
         "week": 17,
-        "round": "Semifinal",
+        "round": "Round 2",
         "homeSeed": null,
         "awaySeed": null,
-        "homeTeam": "Wk 16 lower score",
-        "awayTeam": "8th's semi loser"
+        "homeTeam": "7th, if they lose",
+        "awayTeam": "8th, if they lose"
       },
       {
         "id": "ul-final",
         "week": 18,
-        "round": "Championship",
+        "round": "Final",
         "homeSeed": null,
         "awaySeed": null,
-        "homeTeam": "Semi lower score",
-        "awayTeam": "Semi lower score"
+        "homeTeam": "Wk 17 loser",
+        "awayTeam": "Cup semi loser"
       }
     ],
     "losersCup": {
@@ -380,6 +356,6 @@
       "champion": null
     },
     "ultimateLoserTeam": null,
-    "note": "Losers' Cup: the six non-playoff teams, mirroring the playoffs (10th v 11th and 9th v 12th in Week 15; 7th and 8th meet the winners in Week 16; final in Week 17). Ultimate Loser: Week 16 the two Cup Week 15 losers v the two quarterfinal losers; Week 17 the lower scores v the Cup semifinal losers; the lower score in the Week 18 final is the Ultimate Loser. Ties go against the worse regular-season team."
+    "note": "Losers' Cup: the six non-playoff teams, mirroring the playoffs (10th v 11th and 9th v 12th in Week 15; 7th and 8th meet the winners in Week 16; final in Week 17). Ultimate Loser: win any game from Week 15 on and you're safe; the last team without a win is the Ultimate Loser. Winless teams play teams with the same record: Week 16 the Cup's Week 15 losers v the quarterfinal losers; Week 17 the two 0-2 teams (and 7th v 8th if both lose their Cup semis); Week 18 the last two. Ties go against the worse regular-season team."
   }
 }
