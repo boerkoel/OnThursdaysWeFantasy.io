@@ -178,11 +178,11 @@ function simulatePostseason(seedOrder) {
   // The Losers' Cup (Jim, 2026-12-17: Option A, mirrors the playoffs): 7th-12th; week 15 10th v 11th and 9th v
   // 12th, week 16 7th v the 10/11 winner and 8th v the 9/12 winner, week 17 the final; ties go to the better team.
   // The Ultimate Loser, "win once and you're safe" (Jim, 2026-12-22): from week 15 on, win any game and you're out of
-  // it; the last team without a win is the Ultimate Loser, and winless teams play teams with the same record. Week 16
-  // the four week-15 losers (10/11 loser v the 4/5 loser, 9/12 loser v the 3/6 loser); week 17 the two 0-2 teams, and
-  // 7th v 8th if both lost their Cup semis (one alone waits); week 18 the last two, lower score loses. If 7th and 8th
-  // both won their semis, week 17's lower score is the Ultimate Loser. Ties go against the worse regular-season team.
-  // bracketSim.js plays the same rules.
+  // it; the last team without a win is the Ultimate Loser. Week 16 the four week-15 losers (10/11 loser v the 4/5
+  // loser, 9/12 loser v the 3/6 loser); week 17 whoever's still winless (the two 0-2 teams, plus 7th and 8th if they
+  // lost their Cup semis): two play, and that's it; three, the worst-ranked gets a free pass to the week 18 final (one
+  // fewer chance to get safe: the losingest team all year, Jim 2026-12-22) and the other two play; four, best v worst
+  // and the middle two, losers to week 18. Ties go against the worse regular-season team. bracketSim.js plays the same.
   const c = seedOrder.slice(6);
   const better = (a, b) => seedOf(a) < seedOf(b) ? [a, b] : [b, a], worse = (a, b) => better(a, b).reverse();
   const [w1011, l1011] = play(c[3], c[4], qfWeek, false), [w912, l912] = play(c[2], c[5], qfWeek, false);
@@ -190,10 +190,11 @@ function simulatePostseason(seedOrder) {
   const [losersCup] = play(...better(cupF1, cupF2), qfWeek + 2, false);
   const ulLose = (a, b, week) => play(...worse(a, b), week, true)[0];
   const down1 = ulLose(l1011, loser45, qfWeek + 1), down2 = ulLose(l912, loser36, qfWeek + 1);
-  const last17 = ulLose(down1, down2, qfWeek + 2);
   const byeLosers = [[c[0], cupSl1], [c[1], cupSl2]].filter(([bye, lost]) => bye === lost).map(([bye]) => bye);
-  const ultimateLoser = !byeLosers.length ? last17
-    : ulLose(last17, byeLosers.length === 2 ? ulLose(byeLosers[0], byeLosers[1], qfWeek + 2) : byeLosers[0], qfWeek + 3);
+  const w = [down1, down2, ...byeLosers].sort((a, b) => seedOf(a) - seedOf(b));   // best first
+  const ultimateLoser = w.length === 2 ? ulLose(w[0], w[1], qfWeek + 2)
+    : w.length === 3 ? ulLose(ulLose(w[0], w[1], qfWeek + 2), w[2], qfWeek + 3)
+    : ulLose(ulLose(w[0], w[3], qfWeek + 2), ulLose(w[1], w[2], qfWeek + 2), qfWeek + 3);
   return { champion, runnerUp, third, ultimateLoser, losersCup };
 }
 

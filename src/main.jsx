@@ -1048,7 +1048,7 @@ function App() {
           <div><span className="section-kicker">THE OTHER ROAD</span><h2>Losers' Cup & Ultimate Loser <ShareLink section="ultimate-loser" /></h2></div>
           <span className="record-count">WEEKS 15–18</span>
         </div>
-        <Explain className="playoff-intro" lead={<>The six teams that missed the playoffs play for ${PAYOUTS.losersCup}. Win once and you're safe from Ultimate Loser.</>}>Cup: 10th v 11th and 9th v 12th in Week 15, 7th and 8th meet the winners in Week 16, final in Week 17. Ultimate Loser: lose before you've won and you're in; winless teams play each other on that week's score (not ESPN's matchups). Ties go against the worse regular-season team.</Explain>
+        <Explain className="playoff-intro" lead={<>The six teams that missed the playoffs play for ${PAYOUTS.losersCup}. Win once and you're safe from Ultimate Loser.</>}>Cup: 10th v 11th and 9th v 12th in Week 15, 7th and 8th meet the winners in Week 16, final in Week 17. Ultimate Loser: lose before you've won and you're in; winless teams play each other on that week's score (not ESPN's matchups). If three are left in Week 17, the worst-ranked gets a free pass to the final: one fewer chance to get safe. Ties go against the worse regular-season team.</Explain>
         {live.seasonOdds?.dice?.post ? <>
         <h3 className="survival-heading">🥄 The Road to Redemption</h3>
         <Road kind="redemption" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
@@ -1072,7 +1072,9 @@ function App() {
           const rounds = [
             [15, [...cup(15).map(g => game(g, "WIN ↑ SAFE · LOSE ↓ UL"))]],
             [16, [...cup(16).map(g => game(g, "🥄 CUP SEMI · 7TH/8TH LOSE ↓ UL")), ...down(16).map(g => game(g, "🪦 UL · LOSER IS 0–2"))]],
-            [17, [...cup(17).map(g => game(g, `🥄 HIGHER SCORE WINS $${PAYOUTS.losersCup}`, "championship-game")), ...down(17).map(g => game(g, "🪦 UL · LOSER STAYS IN"))]],
+            [17, [...cup(17).map(g => game(g, `🥄 HIGHER SCORE WINS $${PAYOUTS.losersCup}`, "championship-game")), ...down(17).map(g => game(g, "🪦 UL · LOSER STAYS IN")),
+              // Three still winless: the worst-ranked skips to the final, one fewer chance to get safe (Jim, 2026-12-22).
+              ...(ul.freePass ? [<BracketGame key="pass" note="🎟️ FREE PASS TO THE FINAL · WORST RECORD LEFT" top={{ label: `#${seedOf(ul.freePass)}`, team: ul.freePass }} bottom={{ label: "", team: "No game" }} />] : [])]],
             [18, down(18).map(g => game(g, "🪦 LOWER SCORE IS THE ULTIMATE LOSER", "championship-game"))]
           ].filter(([, games]) => games.length);
           return <div className="bracket ul-bracket" style={{ gridTemplateColumns: `repeat(${rounds.length},minmax(0,1fr))` }}>

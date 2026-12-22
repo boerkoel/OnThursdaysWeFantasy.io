@@ -332,11 +332,12 @@ for (const week of [15, 16, 17, 18]) await loadUltimateLoserWeek(week);
 const entrantOf = id => ultimateEntrants.find(t=>t.teamId===id);
 // Option A (Jim, 2026-12-17). The Losers' Cup mirrors the playoffs: 10th v 11th and 9th v 12th in Week 15, 7th and
 // 8th (byes) meet the winners in Week 16, the final in Week 17. The Ultimate Loser, "win once and you're safe" (Jim,
-// 2026-12-22): win any game from Week 15 on and you're out; winless teams play teams with the same record. Week 16
-// the 10/11 loser v the 4/5 quarterfinal loser and the 9/12 loser v the 3/6 loser; Week 17 the two 0-2 teams, and
-// 7th v 8th if both lost their Cup semis (one alone waits for the final); Week 18 the last two, lower score is the
-// Ultimate Loser. If 7th and 8th both win their semis, Week 17's lower score is. Ties go against the worse
-// regular-season team, so each game's home side (team A) is the worse one.
+// 2026-12-22): win any game from Week 15 on and you're out. Week 16 the 10/11 loser v the 4/5 quarterfinal loser
+// and the 9/12 loser v the 3/6 loser; Week 17 whoever's still winless (the two 0-2 teams, plus 7th and 8th if they
+// lose their Cup semis): two play and the loser is the Ultimate Loser; three, the worst-ranked gets a free pass to
+// the Week 18 final (one fewer chance to get safe, as the losingest team all year) and the other two play; four,
+// best v worst and the middle two, losers to Week 18. Ties go against the worse regular-season team, so each game's
+// home side (team A) is the worse one.
 const rankOf = e => e?.regularSeasonSeed ?? e?.playoffSeed ?? 99;
 const pair = (a, b) => a?.teamId && b?.teamId ? (rankOf(a) > rankOf(b) ? {home:a, away:b} : {home:b, away:a}) : null;
 const bySeed = seed => ultimateEntrants.find(t=>t.regularSeasonSeed===seed);
@@ -355,13 +356,17 @@ const ulRound16Results = playRound(ulRound16Pairs, 16);
 // 7th and 8th drop in only by losing their Cup semis (the 10/11 and 9/12 winners already have a win).
 const cupSemisDone = cupRound16Results.every(Boolean);
 const byeLosers = cupSemisDone ? [7, 8].map(bySeed).filter((e, i) => e && lost(cupRound16Results[i])?.teamId === e.teamId) : [];
-const ulRound17Pairs = [pair(lost(ulRound16Results[0]), lost(ulRound16Results[1])), byeLosers.length === 2 ? pair(...byeLosers) : null];
+const winless = cupSemisDone && ulRound16Results.every(Boolean)
+  ? [lost(ulRound16Results[0]), lost(ulRound16Results[1]), ...byeLosers].sort((a,b)=>rankOf(a)-rankOf(b)) : [];   // best first
+const freePass = winless.length === 3 ? winless[2] : null;
+const ulRound17Pairs = winless.length === 4 ? [pair(winless[0], winless[3]), pair(winless[1], winless[2])]
+  : winless.length ? [pair(winless[0], winless[1])] : [null, null];
 const ulRound17Results = playRound(ulRound17Pairs, 17);
-const ulLast17 = lost(ulRound17Results[0]);
-const ulRound18Pairs = cupSemisDone && byeLosers.length
-  ? [pair(ulLast17, byeLosers.length === 2 ? lost(ulRound17Results[1]) : byeLosers[0])] : [null];
+const ulRound18Pairs = winless.length === 2 ? []
+  : winless.length === 3 ? [pair(lost(ulRound17Results[0]), freePass)]
+  : winless.length === 4 ? [pair(lost(ulRound17Results[0]), lost(ulRound17Results[1]))] : [null];
 const ulRound18Results = playRound(ulRound18Pairs, 18);
-const ulDecided = cupSemisDone && !byeLosers.length ? ulLast17 : lost(ulRound18Results[0]);
+const ulDecided = winless.length === 2 ? lost(ulRound17Results[0]) : lost(ulRound18Results[0]);
 
 const gameOf = (p, r, extra, labels) => ({
   ...extra,
@@ -373,10 +378,8 @@ const roundOf = (pairs, results, extra, labels) => pairs.map((p,i)=>gameOf(p, re
 const ultimateLoserSchedule = [
   ...roundOf(ulRound16Pairs, ulRound16Results, {id:"ul-r1-",week:16,round:"Quarterfinal"}, [["10/11 loser","4/5 loser"],["9/12 loser","3/6 loser"]]),
   // Week 17's second game and Week 18 are only played if 7th or 8th loses a Cup semi.
-  ...roundOf(ulRound17Pairs, ulRound17Results, {id:"ul-r2-",week:17,round:"Round 2"}, [["Wk 16 loser","Wk 16 loser"],["7th, if they lose","8th, if they lose"]])
-    .filter((g, i) => i === 0 || !cupSemisDone || byeLosers.length === 2),
-  ...roundOf(ulRound18Pairs, ulRound18Results, {id:"ul-final",week:18,round:"Final"}, [["Wk 17 loser","Cup semi loser"]])
-    .filter(() => !cupSemisDone || byeLosers.length)
+  ...roundOf(ulRound17Pairs, ulRound17Results, {id:"ul-r2-",week:17,round:"Round 2"}, [["Still winless","Still winless"],["If 7th and 8th","both lose semis"]]),
+  ...roundOf(ulRound18Pairs, ulRound18Results, {id:"ul-final",week:18,round:"Final"}, [["Wk 17 loser", freePass?.team ?? "Wk 17 loser"]])
 ];
 const losersCupSchedule = [
   ...roundOf(cupRound15Pairs, cupRound15Results, {id:"lc-r1-",week:15,round:"Quarterfinal"}, [["10th","11th"],["9th","12th"]]),
@@ -394,8 +397,9 @@ const ultimateLoser = {
   schedule:ultimateLoserSchedule,
   losersCup:{prize:100,advancementRule:"HIGHER_SCORE_ADVANCES",schedule:losersCupSchedule,
     champion:won(cupRound17Results[0])?.team ?? null},
+  freePass:freePass?.team ?? null,
   ultimateLoserTeam:ulDecided?.team ?? null,
-  note:"Losers' Cup: the six non-playoff teams, mirroring the playoffs (10th v 11th and 9th v 12th in Week 15; 7th and 8th meet the winners in Week 16; final in Week 17). Ultimate Loser: win any game from Week 15 on and you're safe; the last team without a win is the Ultimate Loser. Winless teams play teams with the same record: Week 16 the Cup's Week 15 losers v the quarterfinal losers; Week 17 the two 0-2 teams (and 7th v 8th if both lose their Cup semis); Week 18 the last two. Ties go against the worse regular-season team."
+  note:"Losers' Cup: the six non-playoff teams, mirroring the playoffs (10th v 11th and 9th v 12th in Week 15; 7th and 8th meet the winners in Week 16; final in Week 17). Ultimate Loser: win any game from Week 15 on and you're safe; the last team without a win is the Ultimate Loser. Winless teams play teams with the same record: Week 16 the Cup's Week 15 losers v the quarterfinal losers; Week 17 whoever's still winless (the two 0-2 teams, plus 7th and 8th if they lose their Cup semis); with three, the worst-ranked gets a free pass to the Week 18 final; with four, best v worst. Week 18 the last two. Ties go against the worse regular-season team."
 };
 
 const playoffs = {

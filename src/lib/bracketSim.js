@@ -77,8 +77,8 @@ export function simulateBrackets(m, sims = SIMS) {
     // 7th-12th; week 15 10th v 11th and 9th v 12th, week 16 7th v the 10/11 winner and 8th v the 9/12 winner, week 17
     // the final. Ties go to the better regular-season team. The Ultimate Loser, "win once and you're safe" (Jim,
     // 2026-12-22): week 16 the four week-15 losers pair off (10/11 loser v 4/5 loser, 9/12 loser v 3/6 loser); week 17
-    // the two 0-2 teams, plus 7th v 8th if both lost their Cup semis (one alone waits); week 18 the last two. If 7th
-    // and 8th both won their semis, week 17's loser is the Ultimate Loser. Ties go against the worse team.
+    // whoever's still winless: two play and that's it; three, the worst-ranked gets a free pass to the week 18 final
+    // and the other two play; four, best v worst and the middle two. Ties go against the worse team.
     // Stages: entrant = lost a game without a win; ulSemi = still winless in week 17; ulFinal = in the last game.
     const c = order.slice(6), rank = j => order.indexOf(j);
     const lose = (a, b, k, lower) => { const sa = postScore(k, a), sb = postScore(k, b); return (lower ? sa <= sb : sa >= sb) ? [a, b] : [b, a]; };
@@ -92,12 +92,12 @@ export function simulateBrackets(m, sims = SIMS) {
     const byeLosers = [[c[0], sl1], [c[1], sl2]].filter(([bye, lost]) => bye === lost).map(([bye]) => bye);
     for (const j of [l1011, l912, l45, l36, ...byeLosers]) losers.entrant[j]++;
     const [d1] = lose(...worse(l1011, l45), 1, true), [d2] = lose(...worse(l912, l36), 1, true);
-    for (const j of [d1, d2, ...byeLosers]) losers.ulSemi[j]++;
-    const [z] = lose(...worse(d1, d2), 2, true);
-    const y = byeLosers.length === 2 ? lose(...worse(byeLosers[0], byeLosers[1]), 2, true)[0] : byeLosers[0];
-    const last = y == null ? [d1, d2] : [z, y];
+    const w = [d1, d2, ...byeLosers].sort((a, b) => rank(a) - rank(b));   // best first
+    for (const j of w) losers.ulSemi[j]++;
+    const down = (a, b, k) => lose(...worse(a, b), k, true)[0];
+    const last = w.length === 2 ? w : w.length === 3 ? [down(w[0], w[1], 2), w[2]] : [down(w[0], w[3], 2), down(w[1], w[2], 2)];
     for (const j of last) losers.ulFinal[j]++;
-    losers.ultimateLoser[y == null ? z : lose(...worse(z, y), 3, true)[0]]++;
+    losers.ultimateLoser[down(last[0], last[1], w.length === 2 ? 2 : 3)]++;
   }
   return { sims, ids: m.ids, slots: out, losers, games: W ? m.games[0] : [], week: W ? m.weeks[0] : null, homeWon };
 }
