@@ -76,7 +76,7 @@ export function simulateBrackets(m, sims = SIMS) {
     // As season-odds.js's simulatePostseason. The Losers' Cup (Jim, 2026-12-17: Option A, mirrors the playoffs):
     // 7th-12th; week 15 10th v 11th and 9th v 12th, week 16 7th v the 10/11 winner and 8th v the 9/12 winner, week 17
     // the final. Ties go to the better regular-season team. The Ultimate Loser, "win once and you're safe" (Jim,
-    // 2026-12-22): week 16 the four week-15 losers pair off (10/11 loser v 4/5 loser, 9/12 loser v 3/6 loser); week 17
+    // 2026-12-22): each week reseeds by finish: week 16 the four week-15 losers, best v worst and the middle two; week 17
     // whoever's still winless: two play and that's it; three, the worst-ranked gets a free pass to the week 18 final
     // and the other two play; four, best v worst and the middle two. Ties go against the worse team.
     // Stages: entrant = lost a game without a win; ulSemi = still winless in week 17; ulFinal = in the last game.
@@ -91,7 +91,8 @@ export function simulateBrackets(m, sims = SIMS) {
     losers.losersCup[lose(...better(f1, f2), 2, false)[0]]++;
     const byeLosers = [[c[0], sl1], [c[1], sl2]].filter(([bye, lost]) => bye === lost).map(([bye]) => bye);
     for (const j of [l1011, l912, l45, l36, ...byeLosers]) losers.entrant[j]++;
-    const [d1] = lose(...worse(l1011, l45), 1, true), [d2] = lose(...worse(l912, l36), 1, true);
+    const v = [l1011, l912, l45, l36].sort((a, b) => rank(a) - rank(b));   // best first
+    const [d1] = lose(...worse(v[0], v[3]), 1, true), [d2] = lose(...worse(v[1], v[2]), 1, true);
     const w = [d1, d2, ...byeLosers].sort((a, b) => rank(a) - rank(b));   // best first
     for (const j of w) losers.ulSemi[j]++;
     const down = (a, b, k) => lose(...worse(a, b), k, true)[0];

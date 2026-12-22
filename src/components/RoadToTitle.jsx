@@ -38,7 +38,7 @@ const ROADS = {
     rows: B => loserReach(B).map(r => ({ j: r.j, in: r.entrant, s1: r.ulSemi, s2: r.ulFinal, end: r.ultimateLoser })),
     detail: ["Winless in Wk 17", "Last game", "Ultimate Loser"], races: ["ultimateLoserOdds"], maybe: "lose their Cup semi",
     lead: "Win once and you're safe. The last team without a win is the Ultimate Loser.",
-    more: "Week 15's four losers pair off in Week 16. Week 17: whoever's still winless. If that's three, the worst-ranked gets a free pass to the Week 18 final, one fewer chance to get safe; if just two, Week 17's loser is the Ultimate Loser."
+    more: "Each week reseeds by regular-season finish, best v worst: Week 15's four losers play in Week 16. Week 17: whoever's still winless. If that's three, the worst-ranked gets a free pass to the Week 18 final, one fewer chance to get safe; if just two, Week 17's loser is the Ultimate Loser."
   }
 };
 

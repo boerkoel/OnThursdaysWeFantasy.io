@@ -332,8 +332,8 @@ for (const week of [15, 16, 17, 18]) await loadUltimateLoserWeek(week);
 const entrantOf = id => ultimateEntrants.find(t=>t.teamId===id);
 // Option A (Jim, 2026-12-17). The Losers' Cup mirrors the playoffs: 10th v 11th and 9th v 12th in Week 15, 7th and
 // 8th (byes) meet the winners in Week 16, the final in Week 17. The Ultimate Loser, "win once and you're safe" (Jim,
-// 2026-12-22): win any game from Week 15 on and you're out. Week 16 the 10/11 loser v the 4/5 quarterfinal loser
-// and the 9/12 loser v the 3/6 loser; Week 17 whoever's still winless (the two 0-2 teams, plus 7th and 8th if they
+// 2026-12-22): win any game from Week 15 on and you're out. Each week reseeds by regular-season finish. Week 16 the
+// four Week 15 losers (the Cup's two, the quarterfinals' two), best v worst and the middle two; Week 17 whoever's still winless (the two 0-2 teams, plus 7th and 8th if they
 // lose their Cup semis): two play and the loser is the Ultimate Loser; three, the worst-ranked gets a free pass to
 // the Week 18 final (one fewer chance to get safe, as the losingest team all year) and the other two play; four,
 // best v worst and the middle two, losers to Week 18. Ties go against the worse regular-season team, so each game's
@@ -351,7 +351,9 @@ const cupRound16Pairs = [pair(bySeed(7), won(cupRound15Results[0])), pair(bySeed
 const cupRound16Results = playRound(cupRound16Pairs, 16);
 const cupRound17Pairs = [pair(won(cupRound16Results[0]), won(cupRound16Results[1]))];
 const cupRound17Results = playRound(cupRound17Pairs, 17);
-const ulRound16Pairs = [pair(lost(cupRound15Results[0]), qfLoser([4,5])), pair(lost(cupRound15Results[1]), qfLoser([3,6]))];
+const week15Losers = [lost(cupRound15Results[0]), lost(cupRound15Results[1]), qfLoser([4,5]), qfLoser([3,6])];
+const w16 = week15Losers.every(Boolean) ? [...week15Losers].sort((a,b)=>rankOf(a)-rankOf(b)) : [];   // best first
+const ulRound16Pairs = w16.length ? [pair(w16[0], w16[3]), pair(w16[1], w16[2])] : [null, null];
 const ulRound16Results = playRound(ulRound16Pairs, 16);
 // 7th and 8th drop in only by losing their Cup semis (the 10/11 and 9/12 winners already have a win).
 const cupSemisDone = cupRound16Results.every(Boolean);
@@ -376,7 +378,7 @@ const gameOf = (p, r, extra, labels) => ({
 });
 const roundOf = (pairs, results, extra, labels) => pairs.map((p,i)=>gameOf(p, results[i], {...extra, id:`${extra.id}${pairs.length > 1 ? i+1 : ""}`}, labels[i]));
 const ultimateLoserSchedule = [
-  ...roundOf(ulRound16Pairs, ulRound16Results, {id:"ul-r1-",week:16,round:"Quarterfinal"}, [["10/11 loser","4/5 loser"],["9/12 loser","3/6 loser"]]),
+  ...roundOf(ulRound16Pairs, ulRound16Results, {id:"ul-r1-",week:16,round:"Quarterfinal"}, [["Best Wk 15 loser","Worst Wk 15 loser"],["2nd-best Wk 15 loser","2nd-worst Wk 15 loser"]]),
   // Week 17's second game and Week 18 are only played if 7th or 8th loses a Cup semi.
   ...roundOf(ulRound17Pairs, ulRound17Results, {id:"ul-r2-",week:17,round:"Round 2"}, [["Still winless","Still winless"],["If 7th and 8th","both lose semis"]]),
   ...roundOf(ulRound18Pairs, ulRound18Results, {id:"ul-final",week:18,round:"Final"}, [["Wk 17 loser", freePass?.team ?? "Wk 17 loser"]])
@@ -399,7 +401,7 @@ const ultimateLoser = {
     champion:won(cupRound17Results[0])?.team ?? null},
   freePass:freePass?.team ?? null,
   ultimateLoserTeam:ulDecided?.team ?? null,
-  note:"Losers' Cup: the six non-playoff teams, mirroring the playoffs (10th v 11th and 9th v 12th in Week 15; 7th and 8th meet the winners in Week 16; final in Week 17). Ultimate Loser: win any game from Week 15 on and you're safe; the last team without a win is the Ultimate Loser. Winless teams play teams with the same record: Week 16 the Cup's Week 15 losers v the quarterfinal losers; Week 17 whoever's still winless (the two 0-2 teams, plus 7th and 8th if they lose their Cup semis); with three, the worst-ranked gets a free pass to the Week 18 final; with four, best v worst. Week 18 the last two. Ties go against the worse regular-season team."
+  note:"Losers' Cup: the six non-playoff teams, mirroring the playoffs (10th v 11th and 9th v 12th in Week 15; 7th and 8th meet the winners in Week 16; final in Week 17). Ultimate Loser: win any game from Week 15 on and you're safe; the last team without a win is the Ultimate Loser. Winless teams play teams with the same record: Each week reseeds by regular-season finish: Week 16 the four Week 15 losers, best v worst; Week 17 whoever's still winless (the two 0-2 teams, plus 7th and 8th if they lose their Cup semis); with three, the worst-ranked gets a free pass to the Week 18 final; with four, best v worst. Week 18 the last two. Ties go against the worse regular-season team."
 };
 
 const playoffs = {

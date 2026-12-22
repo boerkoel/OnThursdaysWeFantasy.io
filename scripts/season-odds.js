@@ -178,8 +178,8 @@ function simulatePostseason(seedOrder) {
   // The Losers' Cup (Jim, 2026-12-17: Option A, mirrors the playoffs): 7th-12th; week 15 10th v 11th and 9th v
   // 12th, week 16 7th v the 10/11 winner and 8th v the 9/12 winner, week 17 the final; ties go to the better team.
   // The Ultimate Loser, "win once and you're safe" (Jim, 2026-12-22): from week 15 on, win any game and you're out of
-  // it; the last team without a win is the Ultimate Loser. Week 16 the four week-15 losers (10/11 loser v the 4/5
-  // loser, 9/12 loser v the 3/6 loser); week 17 whoever's still winless (the two 0-2 teams, plus 7th and 8th if they
+  // it; the last team without a win is the Ultimate Loser. Each week reseeds by regular-season finish: week 16
+  // the four week-15 losers, best v worst and the middle two (Jim, 2026-12-22); week 17 whoever's still winless (the two 0-2 teams, plus 7th and 8th if they
   // lost their Cup semis): two play, and that's it; three, the worst-ranked gets a free pass to the week 18 final (one
   // fewer chance to get safe: the losingest team all year, Jim 2026-12-22) and the other two play; four, best v worst
   // and the middle two, losers to week 18. Ties go against the worse regular-season team. bracketSim.js plays the same.
@@ -189,7 +189,8 @@ function simulatePostseason(seedOrder) {
   const [cupF1, cupSl1] = play(c[0], w1011, qfWeek + 1, false), [cupF2, cupSl2] = play(c[1], w912, qfWeek + 1, false);
   const [losersCup] = play(...better(cupF1, cupF2), qfWeek + 2, false);
   const ulLose = (a, b, week) => play(...worse(a, b), week, true)[0];
-  const down1 = ulLose(l1011, loser45, qfWeek + 1), down2 = ulLose(l912, loser36, qfWeek + 1);
+  const v = [l1011, l912, loser45, loser36].sort((a, b) => seedOf(a) - seedOf(b));   // best first
+  const down1 = ulLose(v[0], v[3], qfWeek + 1), down2 = ulLose(v[1], v[2], qfWeek + 1);
   const byeLosers = [[c[0], cupSl1], [c[1], cupSl2]].filter(([bye, lost]) => bye === lost).map(([bye]) => bye);
   const w = [down1, down2, ...byeLosers].sort((a, b) => seedOf(a) - seedOf(b));   // best first
   const ultimateLoser = w.length === 2 ? ulLose(w[0], w[1], qfWeek + 2)
