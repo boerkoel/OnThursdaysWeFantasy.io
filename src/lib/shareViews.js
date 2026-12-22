@@ -19,7 +19,7 @@ export const SHARE_VIEWS = {
   primetime: { title: "What to Watch", hash: "primetime", shot: "#primetime" },
   "ticket-race": { title: "Ticket Race", hash: "ticket-race", shot: "#ticket-race" },
   accuracy: { title: "Projection Scorecard", hash: "accuracy", shot: "#accuracy" },
-  "ultimate-loser": { title: "Losers' Cup", hash: "ultimate-loser", shot: "#ultimate-loser" },
+  "ultimate-loser": { title: "Losers' Cup & Ultimate Loser", hash: "ultimate-loser", shot: "#ultimate-loser" },
   history: { title: "Weekly History", hash: "history", shot: "#history" },
   awards: { title: "League Awards", hash: "awards", shot: "#awards" },
   "record-book": { title: "All-Time Record Book", hash: "record-book", shot: "#record-book" },

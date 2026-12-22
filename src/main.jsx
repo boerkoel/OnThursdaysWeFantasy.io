@@ -65,8 +65,8 @@ const STANDINGS_COLUMNS = [
   { key: "playoffs", label: "Playoffs", value: r => r.playoffOdds, odds: true, highlight: true },
   { key: "bye", label: "Bye", value: r => r.byeOdds, odds: true },
   { key: "title", label: "Title", value: r => r.titleOdds, odds: true, tip: "Chance of winning the championship" },
-  // Ultimate Loser hidden (Jim, 2026-12-15).
-  // { key: "ultimateLoser", label: "Ult. Loser", value: r => r.ultimateLoserOdds, odds: true, bad: true, tip: "Chance of finishing as the Ultimate Loser (losing all the way through the losers' bracket)" },
+  // Back on with "win once and you're safe" (Jim, 2026-12-22).
+  { key: "ultimateLoser", label: "Ult. Loser", value: r => r.ultimateLoserOdds, odds: true, bad: true, tip: "Chance of finishing as the Ultimate Loser: the last team without a postseason win" },
   { key: "losersCup", label: "L. Cup", value: r => r.losersCupOdds, odds: true, tip: "Chance of winning the Losers' Cup ($100): winning all the way through the losers' bracket" },
   { key: "raffle", label: "Raffle", value: r => r.raffleOdds, odds: true, tip: "Chance of winning the end-of-season raffle" }
 ];
@@ -936,9 +936,9 @@ function App() {
           {/* The losers' bracket's two roads (Jim, 2026-12-15). */}
           <h3 className="survival-heading">🥄 The Road to Redemption</h3>
           <Road kind="redemption" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
-          {/* Ultimate Loser hidden (Jim, 2026-12-15: people read too much into the Week 16 pairings).
+          {/* Back on with "win once and you're safe" (Jim, 2026-12-22). */}
           <h3 className="survival-heading">🪦 The Road to Humiliation</h3>
-          <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} /> */}
+          <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
           </> : <>
           <div className="section-heading"><div><span className="section-kicker">RACE TO THE PLAYOFFS</span><h2>The 100-Yard Rush <ShareLink section="rush" /></h2></div></div>
           <RushField seasonOdds={live.seasonOdds} logos={teamLogos} weekStarted={(scoreboard.nflGames || []).some(g => g.state !== "pre")} />
@@ -1041,73 +1041,42 @@ function App() {
           </div>
         </div>
       </section>
-      {/* Split bracket (Jim, 2026-12-09): every Week 16 game sends its loser toward the Ultimate Loser and its
-          winner toward the Losers' Cup ($100). */}
+      {/* The Losers' Cup (Option A, Jim 2026-12-17) and the Ultimate Loser, "win once and you're safe" (Jim,
+          2026-12-22): the site runs the UL games itself off each team's weekly score, so they aren't ESPN's matchups. */}
       <section id="ultimate-loser" className="section">
         <div className="section-heading">
-          <div><span className="section-kicker">THE OTHER ROAD</span><h2>Losers' Cup <ShareLink section="ultimate-loser" /></h2></div>
-          <span className="record-count">WEEKS 15–17 · 6 TEAMS</span>
+          <div><span className="section-kicker">THE OTHER ROAD</span><h2>Losers' Cup & Ultimate Loser <ShareLink section="ultimate-loser" /></h2></div>
+          <span className="record-count">WEEKS 15–18</span>
         </div>
-        <Explain className="playoff-intro" lead={<>The six teams that missed the playoffs, playing for ${PAYOUTS.losersCup}.</>}>It mirrors the playoffs: Week 15 is 10th v 11th and 9th v 12th, 7th and 8th have byes and meet the winners in Week 16, and the Week 17 final takes the ${PAYOUTS.losersCup}. Ties go to the better regular-season team.</Explain>
-        {/* The losers' bracket's two roads (Jim, 2026-12-15). */}
+        <Explain className="playoff-intro" lead={<>The six teams that missed the playoffs play for ${PAYOUTS.losersCup}. Win once and you're safe from Ultimate Loser.</>}>Cup: 10th v 11th and 9th v 12th in Week 15, 7th and 8th meet the winners in Week 16, final in Week 17. Ultimate Loser: lose before you've won and you're in; winless teams play each other on that week's score (not ESPN's matchups). Ties go against the worse regular-season team.</Explain>
         {live.seasonOdds?.dice?.post ? <>
         <h3 className="survival-heading">🥄 The Road to Redemption</h3>
         <Road kind="redemption" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
-        {/* Ultimate Loser hidden (Jim, 2026-12-15).
         <h3 className="survival-heading">🪦 The Road to Humiliation</h3>
-        <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} /> */}
+        <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
         </> : null}
-        {/* Mostly placeholders early in the season: collapsed until Week 12.
-            Hidden with the Ultimate Loser (Jim, 2026-12-15): its Week 16 pairings read as UL matchups. Restore by uncommenting.
-        <details className="collapsible ul-details" open={Number(scoreboard.week) >= 12}>
-        <summary>Show the bracket <span>SEEDS AS OF WEEK {scoreboard.week}</span></summary>
+        {(playoffs.ultimateLoser?.schedule || []).length ? <details className="collapsible ul-details">
+        <summary>Ultimate Loser games <span>LOWER SCORE STAYS IN</span></summary>
         {(() => {
-          const ul = playoffs.ultimateLoser || {}, cupGames = ul.losersCup?.schedule || [];
-          const seedTeam = seed => (ul.entrants || []).find(s => s.seed === seed)?.team || "TBD";
+          const ul = playoffs.ultimateLoser;
           const slot = (g, home) => {
-            const score = home ? g.homeScore : g.awayScore;
-            return { label: "#" + (home ? g.homeSeed : g.awaySeed),
-              team: <>{(home ? g.homeTeam : g.awayTeam) || seedTeam(home ? g.homeSeed : g.awaySeed)}{score != null ? <small> {money(score)}</small> : null}</> };
+            const score = home ? g.homeScore : g.awayScore, team = home ? g.homeTeam : g.awayTeam;
+            const fell = g.loser && g.loser === team;
+            return { label: g.loser ? (fell ? "🪦" : "SAFE") : "", team: <>{team}{score != null ? <small> {money(score)}</small> : null}</> };
           };
-          const game = (g, note, className) => <BracketGame key={g.id} className={className} note={note} top={slot(g, true)} bottom={slot(g, false)} />;
-          const placeholder = (key, note, label, team, className) => <BracketGame key={key} className={className} note={note} top={{ label, team }} bottom={{ label, team }} />;
-          const semis = (games, note, team) => games.length ? games.map(g => game(g, note)) : [1, 2].map(i => placeholder(i, note, "RESEED", team));
-          const final = (g, note, team) => g ? game(g, note, "championship-game") : placeholder("f", note, "FINALIST", team, "championship-game");
-          const sched = round => (ul.schedule || []).filter(g => g.round === round);
+          const weeks = [[16, "WEEK 16 · 0–1 TEAMS", "LOSER IS 0–2"], [17, "WEEK 17 · STILL WINLESS", "LOSER STAYS IN"], [18, "WEEK 18 · FINAL", "🪦 LOWER SCORE IS THE ULTIMATE LOSER"]];
           return <div className="bracket">
-            <div className="bracket-round reseed-next">
-              <div className="bracket-round-title">WEEK 16 · FIRST ROUND</div>
-              <div className="bracket-games">
-                {pairs(sched("Quarterfinal")).map((pair, p) => <div className="bracket-pair" key={p}>
-                  {pair.map(g => game(g, "WIN ↑ CUP · LOSE ↓ UL"))}
-                </div>)}
-              </div>
-            </div>
-            <div className="bracket-round">
-              <div className="bracket-round-title">WEEK 17 · SEMIFINALS</div>
-              <div className="bracket-games">
-                <div className="bracket-pair">{semis(cupGames.filter(g => g.round === "Semifinal"), "🥄 CUP · WINNER ADVANCES ▸", "W16 winner")}</div>
-                <div className="bracket-pair">{semis(sched("Semifinal"), "🪦 UL · LOSER ADVANCES ▸", "W16 loser")}</div>
-              </div>
-            </div>
-            <div className="bracket-round">
-              <div className="bracket-round-title">WEEK 18 · FINALS</div>
-              <div className="bracket-games">
-                <div className="bracket-final">{final(cupGames.find(g => g.round === "Championship"), `🥄 HIGHER SCORE WINS $${PAYOUTS.losersCup}`, "Cup SF winner")}</div>
-                <div className="bracket-final">{final(sched("Championship")[0], "🪦 LOWER SCORE IS THE ULTIMATE LOSER", "UL SF loser")}</div>
-              </div>
-            </div>
+            {weeks.map(([wk, title, note]) => {
+              const games = ul.schedule.filter(g => g.week === wk);
+              return games.length ? <div className="bracket-round" key={wk}>
+                <div className="bracket-round-title">{title}</div>
+                <div className="bracket-games">{games.map(g => <BracketGame key={g.id} className={wk === 18 ? "championship-game" : ""} note={note} top={slot(g, true)} bottom={slot(g, false)} />)}</div>
+              </div> : null;
+            })}
           </div>;
         })()}
-        <div className="seed-board">
-          {(playoffs.ultimateLoser?.entrants || []).map(s => <div className="seed-row" key={s.seed}>
-            <span>{"#" + s.seed}</span>
-            <strong>{s.team}</strong>
-            <span>{s.source==="REGULAR_SEASON" ? "REG SEED #" + s.regularSeasonSeed : s.seed === 7 ? "W15 (LOWER RANKED) LOSER" : "W15 (HIGHER RANKED) LOSER"}</span>
-            <span>{s.pointsFor != null ? money(s.pointsFor) + " PF" : "TBD"}</span>
-          </div>)}
-        </div>
-        </details> */}
+        {playoffs.ultimateLoser.ultimateLoserTeam ? <p className="playoff-intro">🪦 Ultimate Loser: <strong>{playoffs.ultimateLoser.ultimateLoserTeam}</strong></p> : null}
+        </details> : null}
       </section>
       <section className="section" id="raffle">
         <div className="section-heading">

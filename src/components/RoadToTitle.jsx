@@ -31,12 +31,14 @@ const ROADS = {
     lead: "The Losers' Cup: the six teams that missed the playoffs, playing for $100 and a little redemption.",
     more: "It mirrors the playoffs: Week 15 is 10th v 11th and 9th v 12th, 7th and 8th have byes and meet the winners in Week 16, and the Week 17 final takes the $100."
   },
+  // Win once and you're safe (Jim, 2026-12-22): every loss outside the title race with no win yet puts a team on it;
+  // 7th and 8th (Cup byes) ride along starred until their Cup semis.
   humiliation: {
-    stops: [["RD 1", 16], ["SEMIS", 17], ["FINAL", 18], ["🪦"]], icon: "🪦", done: "🪦 ULTIMATE LOSER", off: "SAFE", crash: "😮‍💨", lanes: 10,
+    stops: [["RD 1", 16], ["RD 2", 17], ["FINAL", 18], ["🪦"]], icon: "🪦", done: "🪦 ULTIMATE LOSER", off: "SAFE", crash: "😮‍💨", lanes: 8,
     rows: B => loserReach(B).map(r => ({ j: r.j, in: r.entrant, s1: r.ulSemi, s2: r.ulFinal, end: r.ultimateLoser })),
-    detail: ["UL semis", "UL final", "Ultimate Loser"], races: ["ultimateLoserOdds"],
-    lead: "The Ultimate Loser side: lose in Week 16 and you're on the road nobody wants to finish. Win a game to get off it.",
-    more: "Week 16's first round sends each loser here; the lower score keeps going, reseeded worst vs best for the Week 17 semifinals, and the Week 18 final's lower score is the Ultimate Loser."
+    detail: ["Winless in Wk 17", "Last game", "Ultimate Loser"], races: ["ultimateLoserOdds"], maybe: "lose their Cup semi",
+    lead: "Win once and you're safe. The last team without a win is the Ultimate Loser.",
+    more: "Week 15's four losers pair off in Week 16. Week 17: the two still winless play, and 7th v 8th if both lost their Cup semis. Week 18: the last two. If 7th and 8th both win their semis, Week 17's loser is the Ultimate Loser."
   }
 };
 
@@ -126,7 +128,7 @@ export function Road({ kind = "title", seasonOdds, logos = {}, scores = [], game
           const burst = bursts[id];
           return <div key={id} className={"road-lane" + (off ? " out" : "") + (maybe ? " maybe" : "") + (open === id ? " open" : "") + (Number(id) === Number(myTeamId) ? " mine" : "")}>
             <button type="button" className="road-row" onClick={compact ? undefined : () => setOpen(open === id ? null : id)}>
-              <span className="road-name" title={maybe && !off ? `Only if they lose in Week 15 (${pct(100 * r.in)})` : undefined}><b>{maybe && !off ? "* " : ""}{names.get(Number(id)) || `Team ${id}`}</b>
+              <span className="road-name" title={maybe && !off ? `Only if they ${road.maybe || "lose in Week 15"} (${pct(100 * r.in)})` : undefined}><b>{maybe && !off ? "* " : ""}{names.get(Number(id)) || `Team ${id}`}</b>
                 <small>{off ? road.off : r.end >= 0.999 ? road.done : `${road.icon} ${pct(100 * r.end)}`}
                   {d && !off ? <em className={(kind === "humiliation" ? -d : d) > 0 ? "up" : "down"}>{d > 0 ? ` ▲${d}` : ` ▼${-d}`}</em> : null}</small></span>
               <span className="road-track">
@@ -147,7 +149,7 @@ export function Road({ kind = "title", seasonOdds, logos = {}, scores = [], game
         })}
       </div>
       <RaceNeedles seasonOdds={seasonOdds} scores={scores} games={games} myTeamId={myTeamId} compact={compact} races={needles || road.races} />
-      {compact ? null : <Explain lead={road.lead}>{kind !== "title" && lanes.some(r => r.in < 0.999) ? "* Only if they lose their Week 15 quarterfinal. " : ""}Each stop glows with the chance of reaching it, from 10,000 simulated playoffs, updated during games. {road.more} Lanes run by the odds of reaching the end, with the change since the week began. Tap a lane for its chances at each stop.</Explain>}
+      {compact ? null : <Explain lead={road.lead}>{kind !== "title" && lanes.some(r => r.in < 0.999) ? `* Only if they ${road.maybe || "lose their Week 15 quarterfinal"}. ` : ""}Each stop glows with the chance of reaching it, from 10,000 simulated playoffs, updated during games. {road.more} Lanes run by the odds of reaching the end, with the change since the week began. Tap a lane for its chances at each stop.</Explain>}
     </div>
   );
 }
