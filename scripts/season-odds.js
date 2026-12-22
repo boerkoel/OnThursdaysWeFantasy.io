@@ -183,6 +183,11 @@ function simulatePostseason(seedOrder) {
   // 7th v 8th if both lost their Cup semis (one alone waits); week 18 the last two, lower score loses. If 7th and 8th
   // both won their semis, week 17's lower score is the Ultimate Loser. Ties go against the worse regular-season team.
   // bracketSim.js plays the same rules.
+  const c = seedOrder.slice(6);
+  const better = (a, b) => seedOf(a) < seedOf(b) ? [a, b] : [b, a], worse = (a, b) => better(a, b).reverse();
+  const [w1011, l1011] = play(c[3], c[4], qfWeek, false), [w912, l912] = play(c[2], c[5], qfWeek, false);
+  const [cupF1, cupSl1] = play(c[0], w1011, qfWeek + 1, false), [cupF2, cupSl2] = play(c[1], w912, qfWeek + 1, false);
+  const [losersCup] = play(...better(cupF1, cupF2), qfWeek + 2, false);
   const ulLose = (a, b, week) => play(...worse(a, b), week, true)[0];
   const down1 = ulLose(l1011, loser45, qfWeek + 1), down2 = ulLose(l912, loser36, qfWeek + 1);
   const last17 = ulLose(down1, down2, qfWeek + 2);
