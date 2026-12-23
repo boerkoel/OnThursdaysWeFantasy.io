@@ -1543,3 +1543,11 @@ button.path-cell{cursor:pointer}button.path-cell:hover{border-color:#6b7460}butt
 @media(max-width:800px){.bracket.ul-bracket{grid-template-columns:1fr !important}}
 .ul-seeds .seed-row{grid-template-columns:42px minmax(0,1fr) 70px 80px 56px}
 @media(max-width:700px){.ul-seeds .seed-row{grid-template-columns:28px minmax(0,1fr) 44px 60px 50px;gap:8px}}
+/* The compact bracket under each road (Jim, 2026-12-23). */
+.road-bracket{display:grid;gap:6px;margin:8px 0 4px}.rb-week{display:flex;flex-direction:column;gap:5px;min-width:0}
+.rb-head{font-size:9px;letter-spacing:.08em;color:#8b8e86;text-align:center}
+.rb-game{border:1px solid #30332d;border-radius:8px;background:#141611;padding:3px 6px}
+.rb-team{display:flex;justify-content:space-between;gap:4px;font-size:11px;line-height:1.35;color:#c9d1c0}
+.rb-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.rb-team small{color:#8b8e86;font-variant-numeric:tabular-nums}
+.rb-team.next{color:#fff;font-weight:700}.rb-team.done{color:#6c7067}.rb-team.tbd{color:#6c7067;font-style:italic}
+.rb-pass{border-style:dashed}

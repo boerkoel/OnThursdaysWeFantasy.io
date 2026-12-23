@@ -76,7 +76,24 @@ export function RaceNeedles({ seasonOdds, scores = [], games = [], myTeamId = nu
 }
 
 // kind: title, redemption or humiliation. needles: which races' needles go under it (its own by default).
-export function Road({ kind = "title", seasonOdds, logos = {}, scores = [], games = [], week, myTeamId = null, compact = false, needles = null }) {
+// A super-compact bracket under each road (Jim, 2026-12-23): a column a week, each game two names, the team that moves
+// on in this bracket in bold (on the Road to Humiliation, the loser), with the score, live during the week.
+// games: [{ id, week, a, b, as, bs, next }] with next the team that moves on; a name that isn't a team is a placeholder.
+export function RoadBracket({ games = [], weeks, teams = new Set(), pass = null }) {
+  if (!games.length) return null;
+  const n = v => !Number(v) ? "" : Number(v).toFixed(1);   // no 0.0 before kickoff
+  const side = (g, t, sc) => <div className={"rb-team" + (!teams.has(t) ? " tbd" : g.next ? (g.next === t ? " next" : " done") : "")}>
+    <span>{t || "TBD"}</span><small>{n(sc)}</small></div>;
+  return <div className="road-bracket" style={{ gridTemplateColumns: `repeat(${weeks.length},minmax(0,1fr))` }}>
+    {weeks.map(wk => <div key={wk} className="rb-week">
+      <small className="rb-head">WK {wk}</small>
+      {games.filter(g => g.week === wk).map(g => <div key={g.id} className="rb-game">{side(g, g.a, g.as)}{side(g, g.b, g.bs)}</div>)}
+      {pass && pass.week === wk ? <div className="rb-game rb-pass"><div className="rb-team next"><span>🎟️ {pass.team}</span><small>PASS</small></div></div> : null}
+    </div>)}
+  </div>;
+}
+
+export function Road({ kind = "title", seasonOdds, logos = {}, scores = [], games = [], week, myTeamId = null, compact = false, needles = null, bracket = null }) {
   const road = ROADS[kind];
   const m = seasonOdds?.dice;
   const ok = Boolean(m?.post && Number(m.spots) === 6);
@@ -148,6 +165,7 @@ export function Road({ kind = "title", seasonOdds, logos = {}, scores = [], game
           </div>;
         })}
       </div>
+      {bracket ? <RoadBracket {...bracket} teams={new Set(names.values())} weeks={road.stops.slice(0, 3).map(([, wk]) => wk)} /> : null}
       <RaceNeedles seasonOdds={seasonOdds} scores={scores} games={games} myTeamId={myTeamId} compact={compact} races={needles || road.races} />
       {compact ? null : <Explain lead={road.lead}>{kind !== "title" && lanes.some(r => r.in < 0.999) ? `* Only if they ${road.maybe || "lose their Week 15 quarterfinal"}. ` : ""}Each stop glows with the chance of reaching it, from 10,000 simulated playoffs, updated during games. {road.more} Lanes run by the odds of reaching the end, with the change since the week began. Tap a lane for its chances at each stop.</Explain>}
     </div>

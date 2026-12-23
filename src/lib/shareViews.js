@@ -5,6 +5,9 @@
 export const SHARE_VIEWS = {
   dashboard: { title: "Dashboard", hash: "dashboard", shot: ".tv-inline" },
   rush: { title: "The Road to the Title", hash: "rush", shot: "#rush" },
+  // The two losers' roads, each with its own picture (Jim, 2026-12-23): the Dashboard copy.
+  redemption: { title: "The Road to Redemption", hash: "road-redemption", shot: "#road-redemption" },
+  humiliation: { title: "The Road to Humiliation", hash: "road-humiliation", shot: "#road-humiliation" },
   live: { title: "Live", hash: "live", shot: "#scores" },
   games: { title: "Games", hash: "games", shot: "#games" },
   standings: { title: "Standings", hash: "standings", shot: "#standings-odds" },

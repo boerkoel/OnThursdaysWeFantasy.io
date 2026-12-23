@@ -197,6 +197,21 @@ function BracketGame({ top, bottom, note, className = "" }) {
     </div>
   );
 }
+// The games behind each road, for its compact bracket (Jim, 2026-12-23). The title games come from ESPN's bracket
+// (who moves on: whoever shows up in the next round); the Cup and Ultimate Loser games are the site's own.
+function roadBracket(kind, playoffs, scores, week) {
+  const ul = playoffs?.ultimateLoser || {};
+  const list = kind === "title" ? (playoffs?.schedule || []).filter(g => g.id !== "third") : kind === "redemption" ? ul.losersCup?.schedule || [] : ul.schedule || [];
+  if (!list.length) return null;
+  const live = new Map(scores.map(s => [s.team, s.score]));
+  const later = wk => new Set(list.filter(g => g.week > wk).flatMap(g => [g.homeTeam, g.awayTeam]));
+  const games = list.map(g => {
+    const now = Number(g.week) === Number(week);
+    const next = kind === "humiliation" ? g.loser : g.winner || (kind === "title" ? [g.homeTeam, g.awayTeam].find(t => t && later(g.week).has(t)) : null);
+    return { id: g.id, week: g.week, a: g.homeTeam, b: g.awayTeam, as: g.homeScore ?? (now ? live.get(g.homeTeam) : null), bs: g.awayScore ?? (now ? live.get(g.awayTeam) : null), next };
+  });
+  return { games, pass: kind === "humiliation" && ul.freePass ? { week: 17, team: ul.freePass } : null };
+}
 const pairs = list => list.reduce((out, item, i) => (i % 2 ? out[out.length - 1].push(item) : out.push([item]), out), []);
 
 // One side of a live matchup card.
@@ -769,7 +784,7 @@ function App() {
   const [dashMode, setDashView] = useState("league");
   // #rush (the 100-Yard Rush's link, Jim 2026-11-24) is on the League view.
   useEffect(() => {
-    const toRush = () => { if (window.location.hash === "#rush") setDashView("league"); };
+    const toRush = () => { if (["#rush", "#road-redemption", "#road-humiliation"].includes(window.location.hash)) setDashView("league"); };
     window.addEventListener("hashchange", toRush);
     return () => window.removeEventListener("hashchange", toRush);
   }, []);
@@ -932,13 +947,13 @@ function App() {
           {/* The Road to the Title takes the Rush's place once the playoff model is there (Jim, 2026-12-15). */}
           {live.seasonOdds?.dice?.post ? <>
           <div className="section-heading"><div><span className="section-kicker">PLAYOFFS</span><h2>The Road to the Title <ShareLink section="rush" /></h2></div></div>
-          <RoadToTitle seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+          <RoadToTitle bracket={roadBracket("title", playoffs, scores, scoreboard.week)} seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
           {/* The losers' bracket's two roads (Jim, 2026-12-15). */}
-          <h3 className="survival-heading">🥄 The Road to Redemption</h3>
-          <Road kind="redemption" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+          <div id="road-redemption"><h3 className="survival-heading">🥄 The Road to Redemption <ShareLink section="redemption" /></h3>
+          <Road kind="redemption" bracket={roadBracket("redemption", playoffs, scores, scoreboard.week)} seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} /></div>
           {/* Back on with "win once and you're safe" (Jim, 2026-12-22). */}
-          <h3 className="survival-heading">🪦 The Road to Humiliation</h3>
-          <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+          <div id="road-humiliation"><h3 className="survival-heading">🪦 The Road to Humiliation <ShareLink section="humiliation" /></h3>
+          <Road kind="humiliation" bracket={roadBracket("humiliation", playoffs, scores, scoreboard.week)} seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} /></div>
           </> : <>
           <div className="section-heading"><div><span className="section-kicker">RACE TO THE PLAYOFFS</span><h2>The 100-Yard Rush <ShareLink section="rush" /></h2></div></div>
           <RushField seasonOdds={live.seasonOdds} logos={teamLogos} weekStarted={(scoreboard.nflGames || []).some(g => g.state !== "pre")} />
@@ -980,7 +995,7 @@ function App() {
         <div className="section-heading"><div><span className="section-kicker">WEEK {scoreboard.week} · {seasonOddsWeeksLeft} WEEKS LEFT</span><h2>Standings <ShareLink section="standings-odds" /></h2></div></div>
         {live.seasonOdds?.dice?.post ? <>
         <h3 className="survival-heading">The Road to the Title</h3>
-        <RoadToTitle seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+        <RoadToTitle bracket={roadBracket("title", playoffs, scores, scoreboard.week)} seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
         </> : <>
         <h3 className="survival-heading">The 100-Yard Rush</h3>
         <RushField seasonOdds={live.seasonOdds} logos={teamLogos} weekStarted={(scoreboard.nflGames || []).some(g => g.state !== "pre")} />
@@ -1050,10 +1065,10 @@ function App() {
         </div>
         <Explain className="playoff-intro" lead={<>The six teams that missed the playoffs play for ${PAYOUTS.losersCup}. Win once and you're safe from Ultimate Loser.</>}>Cup: 10th v 11th and 9th v 12th in Week 15, 7th and 8th meet the winners in Week 16, final in Week 17. Ultimate Loser: lose before you've won and you're in; winless teams play each other on that week's score (not ESPN's matchups). If three are left in Week 17, the worst-ranked gets a free pass to the final: one fewer chance to get safe. Ties go against the worse regular-season team.</Explain>
         {live.seasonOdds?.dice?.post ? <>
-        <h3 className="survival-heading">🥄 The Road to Redemption</h3>
-        <Road kind="redemption" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
-        <h3 className="survival-heading">🪦 The Road to Humiliation</h3>
-        <Road kind="humiliation" seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+        <h3 className="survival-heading">🥄 The Road to Redemption <ShareLink section="redemption" /></h3>
+        <Road kind="redemption" bracket={roadBracket("redemption", playoffs, scores, scoreboard.week)} seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
+        <h3 className="survival-heading">🪦 The Road to Humiliation <ShareLink section="humiliation" /></h3>
+        <Road kind="humiliation" bracket={roadBracket("humiliation", playoffs, scores, scoreboard.week)} seasonOdds={live.seasonOdds} logos={teamLogos} scores={scores} games={scoreboard.nflGames || []} week={scoreboard.week} myTeamId={myTeamId} />
         </> : null}
         {/* The bracket, seeded as before (Jim, 2026-12-22): #1-#6 the non-playoff teams, worst first, then the
             quarterfinal losers, the lower-ranked one #7. Cup and Ultimate Loser games side by side, week by week. */}
