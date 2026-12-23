@@ -448,14 +448,14 @@
               "medianWinsAdded": 1,
               "winsAdded": 1,
               "mutualTrade": {
-                "playerId": 4036133,
-                "player": "T.J. Hockenson",
-                "position": "TE",
-                "startRate": 53.33,
-                "boost": 42.4,
+                "playerId": 4426338,
+                "player": "Bo Nix",
+                "position": "QB",
+                "startRate": 13.33,
+                "boost": 25.16,
                 "h2hWinsAdded": 0,
-                "medianWinsAdded": 1,
-                "winsAdded": 1
+                "medianWinsAdded": 0,
+                "winsAdded": 0
               },
               "otherNeeds": [
                 {
@@ -485,14 +485,14 @@
               "medianWinsAdded": 2,
               "winsAdded": 2,
               "mutualTrade": {
-                "playerId": 4036133,
-                "player": "T.J. Hockenson",
-                "position": "TE",
-                "startRate": 53.33,
-                "boost": 39.4,
-                "h2hWinsAdded": 2,
-                "medianWinsAdded": 2,
-                "winsAdded": 4
+                "playerId": 4426338,
+                "player": "Bo Nix",
+                "position": "QB",
+                "startRate": 13.33,
+                "boost": 12.7,
+                "h2hWinsAdded": 0,
+                "medianWinsAdded": 1,
+                "winsAdded": 1
               },
               "otherNeeds": [
                 {
@@ -2700,41 +2700,43 @@
             "perspective": "A"
           },
           {
-            "kind": "1-for-2",
-            "otherTeamId": 5,
-            "otherTeam": "49er Faith-Fool",
-            "givePlayerId": "4882093",
-            "givePlayer": "Bhayshul Tuten",
-            "givePosition": "RB",
-            "giveRosRank": "28",
+            "kind": "2-for-2",
+            "otherTeamId": 6,
+            "otherTeam": "Claremont In Yo Stace!",
+            "givePlayerId": "4882093+4696044",
+            "givePlayer": "Bhayshul Tuten + Kaelon Black",
+            "givePosition": "RB/RB",
+            "giveRosRank": "28 + #167",
             "givePlayers": [
-              "Bhayshul Tuten"
+              "Bhayshul Tuten",
+              "Kaelon Black"
             ],
             "givePlayerIds": [
-              4882093
+              4882093,
+              4696044
             ],
             "getPlayerIds": [
-              4569618,
-              5081397
+              4426354,
+              3116365
             ],
-            "getPlayerId": "4569618+5081397",
-            "getPlayer": "Garrett Wilson + Dylan Sampson",
-            "getPosition": "WR/RB",
-            "getRosRank": "43 + #131",
+            "getPlayerId": "4426354+3116365",
+            "getPlayer": "George Pickens + Mark Andrews",
+            "getPosition": "WR/TE",
+            "getRosRank": "35 + #164",
             "getPlayers": [
-              "Garrett Wilson",
-              "Dylan Sampson"
+              "George Pickens",
+              "Mark Andrews"
             ],
-            "yourBoost": 27.3,
+            "yourBoost": 6,
             "yourH2hWinsAdded": 1,
             "yourMedianWinsAdded": 1,
             "yourWinsAdded": 2,
-            "theirBoost": 8.3,
-            "theirH2hWinsAdded": 2,
-            "theirMedianWinsAdded": 0,
-            "theirWinsAdded": 2,
-            "weeksEvaluated": 4,
-            "fromWeek": 12,
+            "theirBoost": 10.4,
+            "theirH2hWinsAdded": 1,
+            "theirMedianWinsAdded": 2,
+            "theirWinsAdded": 3,
+            "weeksEvaluated": 10,
+            "fromWeek": 6,
             "basis": {
               "window": "season",
               "lineup": "projected"
@@ -7044,6 +7046,42 @@
         ],
         "waiverTargets": [
           {
+            "playerId": 3124084,
+            "player": "Joey Slye",
+            "position": "K",
+            "boost": 44,
+            "h2hWinsAdded": 1,
+            "medianWinsAdded": 1,
+            "weeks": [
+              {
+                "week": 2,
+                "points": 8,
+                "gain": 1
+              },
+              {
+                "week": 6,
+                "points": 18,
+                "gain": 11
+              },
+              {
+                "week": 8,
+                "points": 10,
+                "gain": 8
+              },
+              {
+                "week": 10,
+                "points": 20,
+                "gain": 18
+              },
+              {
+                "week": 15,
+                "points": 8,
+                "gain": 6
+              }
+            ],
+            "winsAdded": 2
+          },
+          {
             "playerId": 4568263,
             "player": "Ryan Fitzgerald",
             "position": "K",
@@ -7090,37 +7128,6 @@
                 "week": 15,
                 "points": 10,
                 "gain": 8
-              }
-            ],
-            "winsAdded": 2
-          },
-          {
-            "playerId": 3124084,
-            "player": "Joey Slye",
-            "position": "K",
-            "boost": 38,
-            "h2hWinsAdded": 1,
-            "medianWinsAdded": 1,
-            "weeks": [
-              {
-                "week": 2,
-                "points": 8,
-                "gain": 1
-              },
-              {
-                "week": 6,
-                "points": 18,
-                "gain": 11
-              },
-              {
-                "week": 8,
-                "points": 10,
-                "gain": 8
-              },
-              {
-                "week": 10,
-                "points": 20,
-                "gain": 18
               }
             ],
             "winsAdded": 2
@@ -9090,32 +9097,27 @@
             "winsAdded": 4
           },
           {
-            "playerId": -16018,
-            "player": "Saints D/ST",
-            "position": "DST",
-            "boost": 19,
+            "playerId": 4367209,
+            "player": "Greg Dulcich",
+            "position": "TE",
+            "boost": 18.1,
             "h2hWinsAdded": 1,
             "medianWinsAdded": 2,
             "weeks": [
               {
-                "week": 2,
-                "points": 8,
-                "gain": 4
-              },
-              {
                 "week": 5,
-                "points": 11,
-                "gain": 2
+                "points": 9.7,
+                "gain": 2.3
               },
               {
-                "week": 6,
-                "points": 8,
-                "gain": 3
+                "week": 7,
+                "points": 13.6,
+                "gain": 5.2
               },
               {
-                "week": 15,
-                "points": 15,
-                "gain": 10
+                "week": 12,
+                "points": 17.8,
+                "gain": 10.6
               }
             ],
             "winsAdded": 3
@@ -10418,14 +10420,14 @@
               "medianWinsAdded": 0,
               "winsAdded": 0,
               "mutualTrade": {
-                "playerId": 4685278,
-                "player": "Luther Burden III",
-                "position": "WR",
-                "startRate": 73.33,
-                "boost": 40.1,
+                "playerId": 4832955,
+                "player": "Emmett Johnson",
+                "position": "RB",
+                "startRate": 27.27,
+                "boost": 33,
                 "h2hWinsAdded": 1,
-                "medianWinsAdded": 1,
-                "winsAdded": 2
+                "medianWinsAdded": 0,
+                "winsAdded": 1
               },
               "otherNeeds": [
                 {
@@ -10461,14 +10463,14 @@
               "medianWinsAdded": 0,
               "winsAdded": 0,
               "mutualTrade": {
-                "playerId": 4360310,
-                "player": "Trevor Lawrence",
+                "playerId": 4688380,
+                "player": "Cam Ward",
                 "position": "QB",
-                "startRate": 53.33,
-                "boost": 60.2,
-                "h2hWinsAdded": 1,
+                "startRate": 66.67,
+                "boost": 16.3,
+                "h2hWinsAdded": 0,
                 "medianWinsAdded": 1,
-                "winsAdded": 2
+                "winsAdded": 1
               },
               "otherNeeds": [
                 {
@@ -10498,14 +10500,14 @@
               "medianWinsAdded": 0,
               "winsAdded": 0,
               "mutualTrade": {
-                "playerId": 4360310,
-                "player": "Trevor Lawrence",
+                "playerId": 4688380,
+                "player": "Cam Ward",
                 "position": "QB",
-                "startRate": 53.33,
-                "boost": 25.1,
-                "h2hWinsAdded": 0,
+                "startRate": 66.67,
+                "boost": 4.94,
+                "h2hWinsAdded": 1,
                 "medianWinsAdded": 0,
-                "winsAdded": 0
+                "winsAdded": 1
               },
               "otherNeeds": [
                 {
