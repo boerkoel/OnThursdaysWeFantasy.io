@@ -1,7 +1,7 @@
 {
  "source": "FantasyPros Are They Playing?",
  "url": "https://www.fantasypros.com/nfl/myplaybook/are-they-playing.php",
- "fetchedAt": "2026-12-26T14:52:20.067Z",
+ "fetchedAt": "2026-12-27T11:31:10.025Z",
  "players": [
   {
    "name": "Christian McCaffrey",
@@ -164,11 +164,11 @@
    "team": "DET",
    "position": "WR",
    "status": "Q",
-   "chance": 0.90523,
+   "chance": 0.84052,
    "practices": [
     "DNP",
     "Limit",
-    null
+    "Limit"
    ]
   },
   {
@@ -188,11 +188,11 @@
    "team": "NYG",
    "position": "RB",
    "status": "",
-   "chance": 0.97944,
+   "chance": 1,
    "practices": [
     "Full",
     "Full",
-    null
+    "Full"
    ]
   },
   {
@@ -223,7 +223,7 @@
    "name": "Chase Brown",
    "team": "CIN",
    "position": "RB",
-   "status": "Q",
+   "status": "O",
    "chance": 0.93635,
    "practices": [
     "Limit",
@@ -511,8 +511,8 @@
    "name": "Pat Freiermuth",
    "team": "PIT",
    "position": "TE",
-   "status": "Q",
-   "chance": 0.43069,
+   "status": "O",
+   "chance": 0,
    "practices": [
     "DNP",
     "DNP",
@@ -692,23 +692,23 @@
    "team": "DET",
    "position": "RB",
    "status": "",
-   "chance": 0.94703,
+   "chance": 1,
    "practices": [
     "Full",
     "Full",
-    null
+    "Full"
    ]
   },
   {
    "name": "Darnell Mooney",
    "team": "NYG",
    "position": "WR",
-   "status": "Q",
-   "chance": 0.08182,
+   "status": "O",
+   "chance": 0,
    "practices": [
     "DNP",
     "DNP",
-    null
+    "Limit"
    ]
   },
   {
@@ -872,7 +872,7 @@
    "team": "NE",
    "position": "QB",
    "status": "Q",
-   "chance": 0.93007,
+   "chance": 0.95,
    "practices": [
     "Limit",
     "Limit",
@@ -968,11 +968,11 @@
    "team": "DET",
    "position": "RB",
    "status": "Q",
-   "chance": 0.62761,
+   "chance": 0.58828,
    "practices": [
     "Limit",
     "Limit",
-    null
+    "Limit"
    ]
   },
   {
@@ -1015,7 +1015,7 @@
    "name": "Colbie Young",
    "team": "CIN",
    "position": "WR",
-   "status": "Q",
+   "status": "O",
    "chance": 0.64225,
    "practices": [
     "Limit",
@@ -1159,12 +1159,12 @@
    "name": "Chris Manhertz",
    "team": "NYG",
    "position": "TE",
-   "status": "Q",
-   "chance": 0.90952,
+   "status": "",
+   "chance": 1,
    "practices": [
     "Limit",
     "Limit",
-    null
+    "Full"
    ]
   },
   {
@@ -1183,7 +1183,7 @@
    "name": "Carson Wentz",
    "team": "MIN",
    "position": "QB",
-   "status": "",
+   "status": "O",
    "chance": 1,
    "practices": [
     "Limit",
@@ -1516,6 +1516,18 @@
    ]
   },
   {
+   "name": "Shane Buechele",
+   "team": "IND",
+   "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Trey Sermon",
    "team": "ATL",
    "position": "RB",
@@ -1567,7 +1579,7 @@
    "name": "Reggie Gilliam",
    "team": "NE",
    "position": "RB",
-   "status": "O",
+   "status": "IR",
    "chance": 0,
    "practices": [
     "DNP",
@@ -2251,7 +2263,7 @@
    "name": "Camden Brown",
    "team": "DAL",
    "position": "WR",
-   "status": "O",
+   "status": "IR",
    "chance": 0,
    "practices": [
     "Limit",
@@ -2323,12 +2335,24 @@
    "name": "Isaac Guerendo",
    "team": "SF",
    "position": "RB",
-   "status": "Q",
-   "chance": 0.51939,
+   "status": "O",
+   "chance": 0,
    "practices": [
     "Limit",
     "Limit",
     "Limit"
+   ]
+  },
+  {
+   "name": "Jeshaun Jones",
+   "team": "MIN",
+   "position": "WR",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
    ]
   },
   {
@@ -2536,6 +2560,18 @@
    ]
   },
   {
+   "name": "Max Brosmer",
+   "team": "MIN",
+   "position": "QB",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "name": "Ke'Shawn Williams",
    "team": "ARI",
    "position": "WR",
@@ -2576,6 +2612,18 @@
    "team": "CAR",
    "position": "WR",
    "status": "IR",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Athan Kaliakmanis",
+   "team": "WAS",
+   "position": "QB",
+   "status": "O",
    "chance": null,
    "practices": [
     null,
@@ -2671,6 +2719,18 @@
    "name": "Dallen Bentley",
    "team": "DEN",
    "position": "TE",
+   "status": "O",
+   "chance": null,
+   "practices": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "name": "Robert Henry Jr.",
+   "team": "WAS",
+   "position": "RB",
    "status": "O",
    "chance": null,
    "practices": [
