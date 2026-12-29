@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "currentWeek": 16,
+  "currentWeek": 17,
   "playoffTeamCount": 6,
   "playoffReseed": false,
   "playoffSeedingRule": "TOTAL_POINTS_SCORED",
@@ -162,7 +162,7 @@
   "ultimateLoser": {
     "format": "Losers' Cup (6 teams, Weeks 15-17) + Ultimate Loser (win once and you're safe, Weeks 16-18)",
     "advancementRule": "LOWER_SCORE_ADVANCES",
-    "currentWeek": 16,
+    "currentWeek": 17,
     "status": "ACTIVE",
     "entrants": [
       {
@@ -256,7 +256,11 @@
         "homeSeed": 1,
         "awaySeed": 8,
         "homeTeam": "Kirbo Crushers",
-        "awayTeam": "49er Faith-Fool"
+        "awayTeam": "49er Faith-Fool",
+        "homeScore": 108.52,
+        "awayScore": 163.68,
+        "loser": "Kirbo Crushers",
+        "winner": "49er Faith-Fool"
       },
       {
         "id": "ul-r1-2",
@@ -265,34 +269,20 @@
         "homeSeed": 3,
         "awaySeed": 7,
         "homeTeam": "Ramosverse",
+        "awayTeam": "The Mahomies",
+        "homeScore": 118.26,
+        "awayScore": 115.04,
+        "loser": "The Mahomies",
+        "winner": "Ramosverse"
+      },
+      {
+        "id": "ul-r2-",
+        "week": 17,
+        "round": "Round 2",
+        "homeSeed": 1,
+        "awaySeed": 7,
+        "homeTeam": "Kirbo Crushers",
         "awayTeam": "The Mahomies"
-      },
-      {
-        "id": "ul-r2-1",
-        "week": 17,
-        "round": "Round 2",
-        "homeSeed": null,
-        "awaySeed": null,
-        "homeTeam": "Still winless",
-        "awayTeam": "Still winless"
-      },
-      {
-        "id": "ul-r2-2",
-        "week": 17,
-        "round": "Round 2",
-        "homeSeed": null,
-        "awaySeed": null,
-        "homeTeam": "If 7th and 8th",
-        "awayTeam": "both lose semis"
-      },
-      {
-        "id": "ul-final",
-        "week": 18,
-        "round": "Final",
-        "homeSeed": null,
-        "awaySeed": null,
-        "homeTeam": "Wk 17 loser",
-        "awayTeam": "Wk 17 loser"
       }
     ],
     "losersCup": {
@@ -332,7 +322,11 @@
           "homeSeed": 2,
           "awaySeed": 6,
           "homeTeam": "TDsMaGee",
-          "awayTeam": "Mr. Action Jackson"
+          "awayTeam": "Mr. Action Jackson",
+          "homeScore": 119.24,
+          "awayScore": 119.34,
+          "loser": "TDsMaGee",
+          "winner": "Mr. Action Jackson"
         },
         {
           "id": "lc-sf2",
@@ -341,16 +335,20 @@
           "homeSeed": 4,
           "awaySeed": 5,
           "homeTeam": "Beautiful Dark Twisted Fantasy",
-          "awayTeam": "Claremont In Yo Stace!"
+          "awayTeam": "Claremont In Yo Stace!",
+          "homeScore": 103.78,
+          "awayScore": 109.84,
+          "loser": "Beautiful Dark Twisted Fantasy",
+          "winner": "Claremont In Yo Stace!"
         },
         {
           "id": "lc-final",
           "week": 17,
           "round": "Championship",
-          "homeSeed": null,
-          "awaySeed": null,
-          "homeTeam": "Semi winner",
-          "awayTeam": "Semi winner"
+          "homeSeed": 5,
+          "awaySeed": 6,
+          "homeTeam": "Claremont In Yo Stace!",
+          "awayTeam": "Mr. Action Jackson"
         }
       ],
       "champion": null

@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "currentWeek": 16,
+  "currentWeek": 17,
   "weeks": [
     {
       "week": 1,
@@ -2221,6 +2221,217 @@
         "winnerScore": 155.58,
         "loserScore": 92.7,
         "margin": 62.88
+      }
+    },
+    {
+      "week": 16,
+      "recap": [
+        {
+          "type": "HIGH SCORE",
+          "text": "🔥 49er Faith-Fool dropped 163.68 points — the week's highest score."
+        },
+        {
+          "type": "CLOSEST MATCHUP",
+          "text": "⚔️ Mr. Action Jackson edged TDsMaGee by just 0.10 points."
+        },
+        {
+          "type": "INSTANT REGRET",
+          "text": "🤦 Gibb it to Me Baby would have won and finished above the median by starting Tyler Allgeier (15.50) over Stefon Diggs (1.70)."
+        },
+        {
+          "type": "BIGGEST REGRET",
+          "text": "🪑 TDsMaGee left 32.60 points on the bench with Samaje Perine."
+        },
+        {
+          "type": "TOUGH LUCK",
+          "text": "😬 TDsMaGee scored 119.24 and still took the L."
+        },
+        {
+          "type": "BLOWOUT",
+          "text": "💥 49er Faith-Fool beat Kirbo Crushers 163.68-108.52 (55.16 points)."
+        }
+      ],
+      "regrets": [
+        {
+          "teamId": 11,
+          "team": "Brock You Like a Hurricane",
+          "matchupId": 92,
+          "benchPlayer": "Jordyn Tyson",
+          "benchPoints": 14.6,
+          "starter": "Luther Burden III",
+          "starterPoints": 5.2,
+          "gain": 9.4,
+          "flips": [
+            "median"
+          ]
+        },
+        {
+          "teamId": 10,
+          "team": "Gibb it to Me Baby",
+          "matchupId": 93,
+          "benchPlayer": "Tyler Allgeier",
+          "benchPoints": 15.5,
+          "starter": "Stefon Diggs",
+          "starterPoints": 1.7,
+          "gain": 13.8,
+          "flips": [
+            "win",
+            "median"
+          ]
+        },
+        {
+          "teamId": 9,
+          "team": "The Mahomies",
+          "matchupId": 94,
+          "benchPlayer": "Omar Cooper Jr.",
+          "benchPoints": 16.2,
+          "starter": "DK Metcalf",
+          "starterPoints": 8.7,
+          "gain": 7.5,
+          "flips": [
+            "win",
+            "median"
+          ]
+        },
+        {
+          "teamId": 2,
+          "team": "TDsMaGee",
+          "matchupId": 95,
+          "benchPlayer": "Samaje Perine",
+          "benchPoints": 32.6,
+          "starter": "Kyren Williams",
+          "starterPoints": 10.6,
+          "gain": 22,
+          "flips": [
+            "win"
+          ]
+        },
+        {
+          "teamId": 6,
+          "team": "Claremont In Yo Stace!",
+          "matchupId": 96,
+          "benchPlayer": "Audric Estime",
+          "benchPoints": 23.7,
+          "starter": "Gunnar Helm",
+          "starterPoints": 2.7,
+          "gain": 21,
+          "flips": [
+            "median"
+          ]
+        },
+        {
+          "teamId": 12,
+          "team": "Beautiful Dark Twisted Fantasy",
+          "matchupId": 96,
+          "benchPlayer": "Ted Hurst III",
+          "benchPoints": 10.1,
+          "starter": "Courtland Sutton",
+          "starterPoints": 1.8,
+          "gain": 8.3,
+          "flips": [
+            "win"
+          ]
+        },
+        {
+          "teamId": 4,
+          "team": "Kirbo Crushers",
+          "matchupId": 97,
+          "benchPlayer": "Emanuel Wilson",
+          "benchPoints": 14.9,
+          "starter": "Derrick Henry",
+          "starterPoints": 0.4,
+          "gain": 14.5,
+          "flips": [
+            "median"
+          ]
+        }
+      ],
+      "matchups": [
+        {
+          "id": 92,
+          "week": 16,
+          "homeTeamId": 11,
+          "awayTeamId": 3,
+          "homeScore": 109,
+          "awayScore": 148.3,
+          "margin": 39.30000000000001,
+          "winner": "AWAY",
+          "completed": true
+        },
+        {
+          "id": 93,
+          "week": 16,
+          "homeTeamId": 10,
+          "awayTeamId": 7,
+          "homeScore": 107.94,
+          "awayScore": 116.6,
+          "margin": 8.659999999999997,
+          "winner": "AWAY",
+          "completed": true
+        },
+        {
+          "id": 94,
+          "week": 16,
+          "homeTeamId": 1,
+          "awayTeamId": 9,
+          "homeScore": 118.26,
+          "awayScore": 115.04,
+          "margin": 3.219999999999999,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 95,
+          "week": 16,
+          "homeTeamId": 8,
+          "awayTeamId": 2,
+          "homeScore": 119.34,
+          "awayScore": 119.24,
+          "margin": 0.10000000000000853,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 96,
+          "week": 16,
+          "homeTeamId": 6,
+          "awayTeamId": 12,
+          "homeScore": 109.84,
+          "awayScore": 103.78,
+          "margin": 6.060000000000002,
+          "winner": "HOME",
+          "completed": true
+        },
+        {
+          "id": 97,
+          "week": 16,
+          "homeTeamId": 5,
+          "awayTeamId": 4,
+          "homeScore": 163.68,
+          "awayScore": 108.52,
+          "margin": 55.16000000000001,
+          "winner": "HOME",
+          "completed": true
+        }
+      ],
+      "highestScore": {
+        "week": 16,
+        "teamId": 5,
+        "team": "49er Faith-Fool",
+        "opponentId": 4,
+        "opponent": "Kirbo Crushers",
+        "score": 163.68,
+        "result": "W"
+      },
+      "largestBlowout": {
+        "week": 16,
+        "winnerTeamId": 5,
+        "winner": "49er Faith-Fool",
+        "loserTeamId": 4,
+        "loser": "Kirbo Crushers",
+        "winnerScore": 163.68,
+        "loserScore": 108.52,
+        "margin": 55.16
       }
     }
   ]

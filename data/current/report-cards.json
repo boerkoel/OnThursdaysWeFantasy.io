@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T19:03:48.828Z",
-  "throughWeek": 15,
+  "updatedAt": "2026-12-29T16:38:41.072Z",
+  "throughWeek": 16,
   "weights": {
     "season": "scoring 35%, start/sit 20%, draft 15%, waivers 15%, record 15% (trades shown, not weighted)",
     "weekly": "score rank 60%, lineup efficiency 40%",
@@ -11,22 +11,22 @@
       "teamId": 11,
       "team": "Brock You Like a Hurricane",
       "grade": "A-",
-      "score": 81.4,
+      "score": 83.2,
       "parts": {
         "scoring": {
           "grade": "A+",
-          "value": 150.58,
+          "value": 147.61,
           "label": "pts / week"
         },
         "startSit": {
-          "grade": "D+",
+          "grade": "C-",
           "value": 90.1,
           "label": "% of the best lineup",
-          "pointsLeft": 216.24
+          "pointsLeft": 228.24
         },
         "draft": {
           "grade": "A-",
-          "value": 109.88,
+          "value": 103.42,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -41,7 +41,7 @@
         },
         "waivers": {
           "grade": "A",
-          "value": 40.4,
+          "value": 38.02,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -57,8 +57,8 @@
         "trades": {
           "grade": "C+",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +1 win (a contender: little need to deal)",
-          "missedWins": 1,
+          "label": "no trades, but passed up a swap worth +2 wins (a contender: little need to deal)",
+          "missedWins": 2,
           "need": 0
         },
         "record": {
@@ -66,7 +66,7 @@
           "value": "26-2"
         }
       },
-      "luck": 1.91,
+      "luck": 1.64,
       "weekly": [
         {
           "week": 2,
@@ -184,29 +184,38 @@
           "efficiency": 93.85,
           "pointsLeft": 8.6,
           "lostToMistake": false
+        },
+        {
+          "week": 16,
+          "grade": "C",
+          "score": 38.2,
+          "points": 109,
+          "efficiency": 90.08,
+          "pointsLeft": 12,
+          "lostToMistake": false
         }
       ]
     },
     {
       "teamId": 7,
       "team": "Ruffing the Passer",
-      "grade": "B+",
-      "score": 76.4,
+      "grade": "A-",
+      "score": 78.2,
       "parts": {
         "scoring": {
           "grade": "A-",
-          "value": 135.77,
+          "value": 134.57,
           "label": "pts / week"
         },
         "startSit": {
-          "grade": "A-",
-          "value": 93.3,
+          "grade": "A",
+          "value": 93.6,
           "label": "% of the best lineup",
           "pointsLeft": 147.32
         },
         "draft": {
           "grade": "A",
-          "value": 111.95,
+          "value": 106.33,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -215,13 +224,13 @@
             },
             {
               "player": "Amon-Ra St. Brown",
-              "points": 267.4
+              "points": 283.8
             }
           ]
         },
         "waivers": {
           "grade": "C-",
-          "value": 21.6,
+          "value": 20.33,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -246,7 +255,7 @@
           "value": "16-12"
         }
       },
-      "luck": -1.15,
+      "luck": -0.7,
       "weekly": [
         {
           "week": 1,
@@ -382,6 +391,15 @@
           "efficiency": 90.55,
           "pointsLeft": 12.8,
           "lostToMistake": false
+        },
+        {
+          "week": 16,
+          "grade": "B+",
+          "score": 72.7,
+          "points": 116.6,
+          "efficiency": 100,
+          "pointsLeft": 0,
+          "lostToMistake": false
         }
       ]
     },
@@ -393,23 +411,23 @@
       "parts": {
         "scoring": {
           "grade": "A",
-          "value": 143.64,
+          "value": 141.26,
           "label": "pts / week"
         },
         "startSit": {
           "grade": "B+",
-          "value": 92,
+          "value": 91.2,
           "label": "% of the best lineup",
-          "pointsLeft": 175.06
+          "pointsLeft": 203.62
         },
         "draft": {
           "grade": "A+",
-          "value": 126.2,
+          "value": 122.48,
           "label": "pts / week started from draft picks",
           "top": [
             {
               "player": "Jahmyr Gibbs",
-              "points": 391.1
+              "points": 415.5
             },
             {
               "player": "Chris Olave",
@@ -419,24 +437,24 @@
         },
         "waivers": {
           "grade": "D-",
-          "value": 11.64,
+          "value": 11.6,
           "label": "pts / week started from pickups",
           "top": [
             {
               "player": "Lions D/ST",
-              "points": 70
+              "points": 77
             },
             {
               "player": "Jake Bates",
-              "points": 50
+              "points": 54
             }
           ]
         },
         "trades": {
           "grade": "C+",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +2 wins (a contender: little need to deal)",
-          "missedWins": 2,
+          "label": "no trades, but passed up a swap worth +5 wins (a contender: little need to deal)",
+          "missedWins": 5,
           "need": 0
         },
         "record": {
@@ -444,7 +462,7 @@
           "value": "18-10"
         }
       },
-      "luck": -0.09,
+      "luck": -0.18,
       "weekly": [
         {
           "week": 1,
@@ -571,6 +589,15 @@
           "efficiency": 100,
           "pointsLeft": 0,
           "lostToMistake": false
+        },
+        {
+          "week": 16,
+          "grade": "D-",
+          "score": 9.1,
+          "points": 107.94,
+          "efficiency": 79.08,
+          "pointsLeft": 28.56,
+          "lostToMistake": true
         }
       ]
     },
@@ -578,22 +605,22 @@
       "teamId": 3,
       "team": "Kyle Tucker",
       "grade": "B+",
-      "score": 72.7,
+      "score": 71.4,
       "parts": {
         "scoring": {
           "grade": "B+",
-          "value": 129.54,
+          "value": 130.71,
           "label": "pts / week"
         },
         "startSit": {
           "grade": "A+",
-          "value": 94.2,
+          "value": 93.9,
           "label": "% of the best lineup",
-          "pointsLeft": 119.1
+          "pointsLeft": 136.7
         },
         "draft": {
-          "grade": "B",
-          "value": 105.46,
+          "grade": "B-",
+          "value": 99.26,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -608,7 +635,7 @@
         },
         "waivers": {
           "grade": "B-",
-          "value": 25.25,
+          "value": 23.76,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -624,8 +651,8 @@
         "trades": {
           "grade": "C+",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +4 wins (a contender: little need to deal)",
-          "missedWins": 4,
+          "label": "no trades, but passed up a swap worth +7 wins (a contender: little need to deal)",
+          "missedWins": 7,
           "need": 0
         },
         "record": {
@@ -633,7 +660,7 @@
           "value": "14-14"
         }
       },
-      "luck": 1.31,
+      "luck": 1.4,
       "weekly": [
         {
           "week": 1,
@@ -769,6 +796,15 @@
           "efficiency": 99.62,
           "pointsLeft": 0.5,
           "lostToMistake": false
+        },
+        {
+          "week": 16,
+          "grade": "B+",
+          "score": 69.1,
+          "points": 148.3,
+          "efficiency": 89.39,
+          "pointsLeft": 17.6,
+          "lostToMistake": false
         }
       ]
     },
@@ -776,22 +812,22 @@
       "teamId": 8,
       "team": "Mr. Action Jackson",
       "grade": "B-",
-      "score": 55.2,
+      "score": 53.4,
       "parts": {
         "scoring": {
           "grade": "C+",
-          "value": 123.35,
+          "value": 123.1,
           "label": "pts / week"
         },
         "startSit": {
-          "grade": "A",
-          "value": 93.8,
+          "grade": "A-",
+          "value": 93.5,
           "label": "% of the best lineup",
-          "pointsLeft": 122.9
+          "pointsLeft": 136.6
         },
         "draft": {
           "grade": "D+",
-          "value": 94.41,
+          "value": 88.85,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -806,7 +842,7 @@
         },
         "waivers": {
           "grade": "B+",
-          "value": 28.57,
+          "value": 27,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -820,10 +856,10 @@
           ]
         },
         "trades": {
-          "grade": "D-",
+          "grade": "D",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +2 wins (and needed the help)",
-          "missedWins": 2,
+          "label": "no trades, but passed up a swap worth +1 win (and needed the help)",
+          "missedWins": 1,
           "need": 100
         },
         "record": {
@@ -831,7 +867,7 @@
           "value": "13-15"
         }
       },
-      "luck": 1.02,
+      "luck": 1.2,
       "weekly": [
         {
           "week": 1,
@@ -967,6 +1003,15 @@
           "efficiency": 95.68,
           "pointsLeft": 6.2,
           "lostToMistake": false
+        },
+        {
+          "week": 16,
+          "grade": "B",
+          "score": 67.3,
+          "points": 119.34,
+          "efficiency": 89.7,
+          "pointsLeft": 13.7,
+          "lostToMistake": false
         }
       ]
     },
@@ -978,18 +1023,18 @@
       "parts": {
         "scoring": {
           "grade": "B-",
-          "value": 125.59,
+          "value": 124.93,
           "label": "pts / week"
         },
         "startSit": {
           "grade": "B-",
-          "value": 90.6,
+          "value": 90.8,
           "label": "% of the best lineup",
-          "pointsLeft": 195
+          "pointsLeft": 203.5
         },
         "draft": {
           "grade": "C+",
-          "value": 99.89,
+          "value": 94.01,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -1004,7 +1049,7 @@
         },
         "waivers": {
           "grade": "C+",
-          "value": 24.17,
+          "value": 22.75,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -1019,7 +1064,7 @@
         },
         "trades": {
           "grade": "B+",
-          "value": 0.86,
+          "value": 0.81,
           "label": "pts / week started from trade acquisitions",
           "top": [
             {
@@ -1033,7 +1078,7 @@
           "value": "14-14"
         }
       },
-      "luck": -1.4,
+      "luck": -1.86,
       "weekly": [
         {
           "week": 1,
@@ -1169,6 +1214,15 @@
           "efficiency": 94.14,
           "pointsLeft": 7.4,
           "lostToMistake": true
+        },
+        {
+          "week": 16,
+          "grade": "B-",
+          "score": 60,
+          "points": 115.04,
+          "efficiency": 93.12,
+          "pointsLeft": 8.5,
+          "lostToMistake": true
         }
       ]
     },
@@ -1180,18 +1234,18 @@
       "parts": {
         "scoring": {
           "grade": "B",
-          "value": 126.62,
+          "value": 128.94,
           "label": "pts / week"
         },
         "startSit": {
           "grade": "D-",
-          "value": 88,
+          "value": 88.3,
           "label": "% of the best lineup",
-          "pointsLeft": 259.64
+          "pointsLeft": 274.44
         },
         "draft": {
           "grade": "B+",
-          "value": 108.19,
+          "value": 101.83,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -1206,7 +1260,7 @@
         },
         "waivers": {
           "grade": "D+",
-          "value": 20.74,
+          "value": 19.52,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -1222,8 +1276,8 @@
         "trades": {
           "grade": "C+",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +2 wins (a contender: little need to deal)",
-          "missedWins": 2,
+          "label": "no trades, but passed up a swap worth +3 wins (a contender: little need to deal)",
+          "missedWins": 3,
           "need": 0
         },
         "record": {
@@ -1367,6 +1421,15 @@
           "efficiency": 91.79,
           "pointsLeft": 11.64,
           "lostToMistake": true
+        },
+        {
+          "week": 16,
+          "grade": "A",
+          "score": 89.1,
+          "points": 163.68,
+          "efficiency": 91.71,
+          "pointsLeft": 14.8,
+          "lostToMistake": false
         }
       ]
     },
@@ -1378,18 +1441,18 @@
       "parts": {
         "scoring": {
           "grade": "C-",
-          "value": 121.82,
+          "value": 121.66,
           "label": "pts / week"
         },
         "startSit": {
           "grade": "B",
-          "value": 91.7,
+          "value": 91,
           "label": "% of the best lineup",
-          "pointsLeft": 165.56
+          "pointsLeft": 193.64
         },
         "draft": {
           "grade": "D-",
-          "value": 90.3,
+          "value": 84.99,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -1404,7 +1467,7 @@
         },
         "waivers": {
           "grade": "A-",
-          "value": 31.36,
+          "value": 29.52,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -1418,10 +1481,10 @@
           ]
         },
         "trades": {
-          "grade": "D",
+          "grade": "D-",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +1 win (and needed the help)",
-          "missedWins": 1,
+          "label": "no trades, but passed up a swap worth +2 wins (and needed the help)",
+          "missedWins": 2,
           "need": 100
         },
         "record": {
@@ -1429,7 +1492,7 @@
           "value": "9-19"
         }
       },
-      "luck": -0.45,
+      "luck": -1.18,
       "weekly": [
         {
           "week": 1,
@@ -1565,6 +1628,15 @@
           "efficiency": 100,
           "pointsLeft": 0,
           "lostToMistake": false
+        },
+        {
+          "week": 16,
+          "grade": "C+",
+          "score": 50.9,
+          "points": 119.24,
+          "efficiency": 80.94,
+          "pointsLeft": 28.08,
+          "lostToMistake": true
         }
       ]
     },
@@ -1572,22 +1644,22 @@
       "teamId": 6,
       "team": "Claremont In Yo Stace!",
       "grade": "D+",
-      "score": 28,
+      "score": 27.5,
       "parts": {
         "scoring": {
           "grade": "D",
-          "value": 117.65,
+          "value": 117.16,
           "label": "pts / week"
         },
         "startSit": {
-          "grade": "C-",
-          "value": 90.2,
+          "grade": "D+",
+          "value": 89.4,
           "label": "% of the best lineup",
-          "pointsLeft": 191.8
+          "pointsLeft": 221.7
         },
         "draft": {
-          "grade": "B-",
-          "value": 105.01,
+          "grade": "B",
+          "value": 99.41,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -1602,7 +1674,7 @@
         },
         "waivers": {
           "grade": "F",
-          "value": 11.53,
+          "value": 10.85,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -1618,8 +1690,8 @@
         "trades": {
           "grade": "F",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +5 wins (and needed the help)",
-          "missedWins": 5,
+          "label": "no trades, but passed up a swap worth +6 wins (and needed the help)",
+          "missedWins": 6,
           "need": 100
         },
         "record": {
@@ -1627,7 +1699,7 @@
           "value": "13-15"
         }
       },
-      "luck": 2.62,
+      "luck": 3.25,
       "weekly": [
         {
           "week": 1,
@@ -1763,6 +1835,15 @@
           "efficiency": 76.04,
           "pointsLeft": 32.6,
           "lostToMistake": false
+        },
+        {
+          "week": 16,
+          "grade": "D+",
+          "score": 21.8,
+          "points": 109.84,
+          "efficiency": 78.6,
+          "pointsLeft": 29.9,
+          "lostToMistake": false
         }
       ]
     },
@@ -1774,18 +1855,18 @@
       "parts": {
         "scoring": {
           "grade": "D+",
-          "value": 117.68,
+          "value": 117.72,
           "label": "pts / week"
         },
         "startSit": {
           "grade": "F",
-          "value": 87.2,
+          "value": 87.7,
           "label": "% of the best lineup",
-          "pointsLeft": 258.2
+          "pointsLeft": 264.68
         },
         "draft": {
           "grade": "F",
-          "value": 75.66,
+          "value": 71.21,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -1800,7 +1881,7 @@
         },
         "waivers": {
           "grade": "A+",
-          "value": 42.06,
+          "value": 39.59,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -1814,10 +1895,10 @@
           ]
         },
         "trades": {
-          "grade": "F",
+          "grade": "D-",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +3 wins (and needed the help)",
-          "missedWins": 3,
+          "label": "no trades, but passed up a swap worth +2 wins (and needed the help)",
+          "missedWins": 2,
           "need": 100
         },
         "record": {
@@ -1825,7 +1906,7 @@
           "value": "10-18"
         }
       },
-      "luck": -0.73,
+      "luck": -0.36,
       "weekly": [
         {
           "week": 1,
@@ -1961,6 +2042,15 @@
           "efficiency": 78.93,
           "pointsLeft": 24.74,
           "lostToMistake": false
+        },
+        {
+          "week": 16,
+          "grade": "B+",
+          "score": 74.5,
+          "points": 118.26,
+          "efficiency": 94.81,
+          "pointsLeft": 6.48,
+          "lostToMistake": false
         }
       ]
     },
@@ -1972,18 +2062,18 @@
       "parts": {
         "scoring": {
           "grade": "F",
-          "value": 116.71,
+          "value": 115.9,
           "label": "pts / week"
         },
         "startSit": {
           "grade": "C+",
-          "value": 90.4,
+          "value": 90.5,
           "label": "% of the best lineup",
-          "pointsLeft": 185.3
+          "pointsLeft": 195
         },
         "draft": {
           "grade": "C-",
-          "value": 98.01,
+          "value": 92.64,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -1998,7 +2088,7 @@
         },
         "waivers": {
           "grade": "D",
-          "value": 17.47,
+          "value": 16.45,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2012,10 +2102,10 @@
           ]
         },
         "trades": {
-          "grade": "D-",
+          "grade": "D",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +2 wins (and needed the help)",
-          "missedWins": 2,
+          "label": "no trades, but passed up a swap worth +1 win (and needed the help)",
+          "missedWins": 1,
           "need": 100
         },
         "record": {
@@ -2159,6 +2249,15 @@
           "efficiency": 97.75,
           "pointsLeft": 3,
           "lostToMistake": false
+        },
+        {
+          "week": 16,
+          "grade": "D+",
+          "score": 25.5,
+          "points": 103.78,
+          "efficiency": 91.45,
+          "pointsLeft": 9.7,
+          "lostToMistake": true
         }
       ]
     },
@@ -2170,18 +2269,18 @@
       "parts": {
         "scoring": {
           "grade": "D-",
-          "value": 116.78,
+          "value": 116.26,
           "label": "pts / week"
         },
         "startSit": {
           "grade": "D",
-          "value": 89.5,
+          "value": 89.4,
           "label": "% of the best lineup",
-          "pointsLeft": 205.9
+          "pointsLeft": 220.4
         },
         "draft": {
           "grade": "D",
-          "value": 90.59,
+          "value": 85.26,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2196,7 +2295,7 @@
         },
         "waivers": {
           "grade": "B",
-          "value": 25.67,
+          "value": 24.16,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2210,10 +2309,10 @@
           ]
         },
         "trades": {
-          "grade": "D-",
+          "grade": "F",
           "value": 0,
-          "label": "no trades, but passed up a swap worth +2 wins (and needed the help)",
-          "missedWins": 2,
+          "label": "no trades, but passed up a swap worth +3 wins (and needed the help)",
+          "missedWins": 3,
           "need": 100
         },
         "record": {
@@ -2221,7 +2320,7 @@
           "value": "9-19"
         }
       },
-      "luck": -4.54,
+      "luck": -4.72,
       "weekly": [
         {
           "week": 1,
@@ -2357,6 +2456,15 @@
           "efficiency": 90.64,
           "pointsLeft": 12.7,
           "lostToMistake": true
+        },
+        {
+          "week": 16,
+          "grade": "D+",
+          "score": 21.8,
+          "points": 108.52,
+          "efficiency": 88.21,
+          "pointsLeft": 14.5,
+          "lostToMistake": false
         }
       ]
     }
@@ -2375,7 +2483,7 @@
         "seasons": 3,
         "draft": {
           "grade": "A",
-          "value": 111.08,
+          "value": 108.56,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2392,7 +2500,7 @@
         },
         "waivers": {
           "grade": "A+",
-          "value": 35.97,
+          "value": 35.16,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2409,7 +2517,7 @@
         },
         "trades": {
           "grade": "A+",
-          "value": 2.5,
+          "value": 2.44,
           "label": "pts / week started from trade acquisitions",
           "top": [
             {
@@ -2438,8 +2546,8 @@
       "categories": {
         "seasons": 3,
         "draft": {
-          "grade": "A-",
-          "value": 107.42,
+          "grade": "B+",
+          "value": 105.2,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2456,7 +2564,7 @@
         },
         "waivers": {
           "grade": "C-",
-          "value": 21.89,
+          "value": 21.4,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2490,7 +2598,7 @@
         "seasons": 3,
         "draft": {
           "grade": "B-",
-          "value": 104.15,
+          "value": 101.78,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2507,7 +2615,7 @@
         },
         "waivers": {
           "grade": "D-",
-          "value": 21.18,
+          "value": 20.7,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2524,7 +2632,7 @@
         },
         "trades": {
           "grade": "B+",
-          "value": 2.04,
+          "value": 2,
           "label": "pts / week started from trade acquisitions",
           "top": [
             {
@@ -2554,7 +2662,7 @@
         "seasons": 3,
         "draft": {
           "grade": "C",
-          "value": 101.25,
+          "value": 98.95,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2571,7 +2679,7 @@
         },
         "waivers": {
           "grade": "B+",
-          "value": 32.27,
+          "value": 31.54,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2588,7 +2696,7 @@
         },
         "trades": {
           "grade": "C+",
-          "value": 0.32,
+          "value": 0.31,
           "label": "pts / week started from trade acquisitions",
           "top": [
             {
@@ -2613,12 +2721,12 @@
         "seasons": 3,
         "draft": {
           "grade": "A+",
-          "value": 113.59,
+          "value": 112.44,
           "label": "pts / week started from draft picks",
           "top": [
             {
               "player": "Jahmyr Gibbs",
-              "points": 391.1,
+              "points": 415.5,
               "season": "this season"
             },
             {
@@ -2630,24 +2738,24 @@
         },
         "waivers": {
           "grade": "F",
-          "value": 19.98,
+          "value": 19.78,
           "label": "pts / week started from pickups",
           "top": [
             {
               "player": "Lions D/ST",
-              "points": 70,
+              "points": 77,
               "season": "this season"
             },
             {
-              "player": "Taysom Hill",
-              "points": 52.22,
-              "season": 2024
+              "player": "Jake Bates",
+              "points": 54,
+              "season": "this season"
             }
           ]
         },
         "trades": {
           "grade": "B-",
-          "value": 1.65,
+          "value": 1.62,
           "label": "pts / week started from trade acquisitions",
           "top": [
             {
@@ -2672,7 +2780,7 @@
         "seasons": 3,
         "draft": {
           "grade": "D",
-          "value": 97.06,
+          "value": 94.86,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2689,7 +2797,7 @@
         },
         "waivers": {
           "grade": "A-",
-          "value": 32.69,
+          "value": 31.99,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2723,7 +2831,7 @@
         "seasons": 3,
         "draft": {
           "grade": "D-",
-          "value": 90.91,
+          "value": 88.84,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2740,7 +2848,7 @@
         },
         "waivers": {
           "grade": "A",
-          "value": 35.34,
+          "value": 34.53,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2774,7 +2882,7 @@
         "seasons": 3,
         "draft": {
           "grade": "C+",
-          "value": 103.8,
+          "value": 101.44,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2791,7 +2899,7 @@
         },
         "waivers": {
           "grade": "D",
-          "value": 21.61,
+          "value": 21.11,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2825,7 +2933,7 @@
         "seasons": 3,
         "draft": {
           "grade": "B",
-          "value": 106.22,
+          "value": 104.18,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2842,7 +2950,7 @@
         },
         "waivers": {
           "grade": "D+",
-          "value": 21.73,
+          "value": 21.23,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2876,7 +2984,7 @@
         "seasons": 3,
         "draft": {
           "grade": "C-",
-          "value": 101.02,
+          "value": 98.72,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2893,7 +3001,7 @@
         },
         "waivers": {
           "grade": "B",
-          "value": 30.98,
+          "value": 30.28,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2927,7 +3035,7 @@
         "seasons": 3,
         "draft": {
           "grade": "F",
-          "value": 84.77,
+          "value": 83,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -2944,7 +3052,7 @@
         },
         "waivers": {
           "grade": "B-",
-          "value": 29.81,
+          "value": 29.13,
           "label": "pts / week started from pickups",
           "top": [
             {
@@ -2961,7 +3069,7 @@
         },
         "trades": {
           "grade": "A",
-          "value": 2.49,
+          "value": 2.44,
           "label": "pts / week started from trade acquisitions",
           "top": [
             {
@@ -2991,7 +3099,7 @@
         "seasons": 2,
         "draft": {
           "grade": "D+",
-          "value": 98.03,
+          "value": 94.87,
           "label": "pts / week started from draft picks",
           "top": [
             {
@@ -3008,7 +3116,7 @@
         },
         "waivers": {
           "grade": "C",
-          "value": 25.82,
+          "value": 24.98,
           "label": "pts / week started from pickups",
           "top": [
             {
