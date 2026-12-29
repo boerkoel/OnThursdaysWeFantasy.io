@@ -1,11 +1,16 @@
-import { currentScores, fit, listNames, liveTeams, money, pct, possessive, pts } from "./context.js";
+import { currentScores, currentWeek, fit, listNames, liveTeams, money, pct, possessive, pts, readJson, DATA } from "./context.js";
 
 // League Wire: the raffle ticket race.
 // Stories from this week's win-odds history (the swing charts): the biggest
 // comeback, and games whose odds keep flipping.
 // Raffle race (the week's highest score earns a ticket): a new favorite, a
 // live threat to the leader, or a near-lock.
+// Regular season only: playoff weeks earn no ticket (Jim, 2026-12-29).
+const settings = await readJson(`${DATA}/mSettings.json`).catch(() => null);
+const regularSeasonWeeks = Number(settings?.settings?.scheduleSettings?.matchupPeriodCount || 14);
+
 export function addRaffleStories(add, previousScores) {
+  if (currentWeek > regularSeasonWeeks) return;
   const withOdds = currentScores.filter(s => Number.isFinite(Number(s.topScoreProbability)));
   if (!withOdds.length || withOdds.every(s => Number(s.score) === 0)) return;
   const leader = [...withOdds].sort((a, b) => Number(b.score) - Number(a.score))[0];

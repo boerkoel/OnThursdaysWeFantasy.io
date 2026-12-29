@@ -129,7 +129,8 @@ const bench = [...benchByTeam.values()]
   }))
   .sort((a,b) => b.points - a.points || a.team.localeCompare(b.team));
 
-const raffleWinners = completedWeeks.map(week => {
+// Regular season only: playoff weeks earn no ticket (Jim, 2026-12-29).
+const raffleWinners = completedWeeks.filter(week => week <= regularSeasonWeeks).map(week => {
   const weekRows = rows.filter(x => x.week === week);
   return maxBy(weekRows, x => x.score);
 }).filter(Boolean);

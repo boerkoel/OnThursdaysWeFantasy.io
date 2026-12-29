@@ -1121,9 +1121,9 @@ function App() {
       <section className="section" id="raffle">
         <div className="section-heading">
           <div><span className="section-kicker">SEASON RAFFLE</span><h2>Raffle Tickets</h2></div>
-          <span className="record-count">{raffle.completedWeeks?.length || 0} TICKET WEEKS COMPLETE</span>
+          <span className="record-count">{raffle.winners?.length || 0} TICKET WEEKS COMPLETE</span>
         </div>
-        <p className="raffle-intro">Each week's highest-scoring team earns one entry into the end-of-season raffle for the $100 prize!</p>
+        <p className="raffle-intro">Each regular-season week's highest-scoring team earns one entry into the end-of-season raffle for the $100 prize!</p>
         <div className="raffle-board">
           {raffle.tickets?.map((t, i) => <div className="raffle-row" key={t.teamId}>
             <span className="rank">{i + 1}</span>
