@@ -1,6 +1,6 @@
 {
   "week": 17,
-  "lastUpdated": "2026-12-30T22:53:48.577Z",
+  "lastUpdated": "2026-12-31T16:20:34.372Z",
   "scores": [
     {
       "teamId": 7,
@@ -12,18 +12,18 @@
       "opponent": "Kyle Tucker",
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7659cbc0-a1cd-11f1-9afc-5feb43d211a1",
       "projection": {
-        "espn": 135.18,
-        "otwf": 126.33,
+        "espn": 135.08,
+        "otwf": 127.29,
         "dist": {
-          "mean": 126.33,
-          "p10": 90.58,
-          "p25": 106.75,
-          "p50": 125.91,
-          "p75": 145.39,
-          "p90": 162.81
+          "mean": 127.29,
+          "p10": 91.52,
+          "p25": 108.01,
+          "p50": 126.74,
+          "p75": 146.34,
+          "p90": 163.95
         }
       },
-      "projectionAverage": 126.33,
+      "projectionAverage": 127.29,
       "projectionTrend": "up",
       "status": "LIVE",
       "lineup": {
@@ -35,12 +35,12 @@
             "proTeamId": 8,
             "slot": 4,
             "actual": 0,
-            "projection": 18.6,
+            "projection": 18.62,
             "injury": null,
             "owned": 100,
             "usage": {
               "touches": 0,
-              "expected": 10.4
+              "expected": 10.5
             }
           },
           {
@@ -67,7 +67,7 @@
             "actual": 0,
             "projection": 11.78,
             "injury": null,
-            "owned": 91,
+            "owned": 92,
             "usage": {
               "touches": 0,
               "expected": 5.7
@@ -155,7 +155,7 @@
             "proTeamId": 4,
             "slot": 16,
             "actual": 0,
-            "projection": 6.29,
+            "projection": 6.17,
             "injury": null,
             "owned": 29
           },
@@ -227,7 +227,7 @@
             "actual": 0,
             "projection": 6.93,
             "injury": null,
-            "owned": 38,
+            "owned": 37,
             "usage": {
               "touches": 0,
               "expected": 4.3
@@ -251,31 +251,27 @@
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 28.21,
+      "projectionSd": 28.15,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": true,
         "openSlots": 10,
         "atRisk": [
           {
-            "name": "Amon-Ra St. Brown",
-            "chance": 0.93
-          },
-          {
             "name": "Carnell Tate",
-            "chance": 0.23
+            "chance": 0.09
           }
         ],
-        "gain": 4.1,
-        "reset": 0.09
+        "gain": 6.2,
+        "reset": 0.06
       },
-      "aboveMedianProbability": 55.23,
-      "topScoreProbability": 8.78,
-      "belowMedianProbability": 44.77,
-      "medianDistanceSd": 0.12,
+      "aboveMedianProbability": 53.63,
+      "topScoreProbability": 8.22,
+      "belowMedianProbability": 46.37,
+      "medianDistanceSd": 0.1,
       "closeToMedian": true,
       "nearMedian": true,
-      "winProbability": 45.65
+      "winProbability": 49.97
     },
     {
       "teamId": 3,
@@ -287,18 +283,18 @@
       "opponent": "Ruffing the Passer",
       "logo": "https://i.pinimg.com/280x280_RS/3a/d0/a9/3ad0a90c0e668da81c4e76e3fa51fbd0.jpg",
       "projection": {
-        "espn": 124.36,
-        "otwf": 130.9,
+        "espn": 126.09,
+        "otwf": 127.18,
         "dist": {
-          "mean": 130.9,
-          "p10": 94.51,
-          "p25": 111.19,
-          "p50": 130.47,
-          "p75": 149.86,
-          "p90": 167.76
+          "mean": 127.18,
+          "p10": 91.53,
+          "p25": 108,
+          "p50": 126.47,
+          "p75": 146.03,
+          "p90": 163.74
         }
       },
-      "projectionAverage": 130.9,
+      "projectionAverage": 127.18,
       "projectionTrend": "down",
       "status": "LIVE",
       "lineup": {
@@ -310,7 +306,7 @@
             "proTeamId": 26,
             "slot": 4,
             "actual": 0,
-            "projection": 21.87,
+            "projection": 21.86,
             "injury": null,
             "owned": 100,
             "usage": {
@@ -387,7 +383,7 @@
             "actual": 0,
             "projection": 5.41,
             "injury": null,
-            "owned": 21,
+            "owned": 20,
             "usage": {
               "touches": 0,
               "expected": 8.5
@@ -409,17 +405,6 @@
             }
           },
           {
-            "id": -16018,
-            "name": "Saints D/ST",
-            "pos": "D/ST",
-            "proTeamId": 18,
-            "slot": 16,
-            "actual": 0,
-            "projection": 6.69,
-            "injury": null,
-            "owned": 44
-          },
-          {
             "id": 3929645,
             "name": "J. Johnson",
             "pos": "TE",
@@ -428,7 +413,7 @@
             "actual": 0,
             "projection": 8.29,
             "injury": null,
-            "owned": 37,
+            "owned": 39,
             "usage": {
               "touches": 0,
               "expected": 4.4
@@ -443,7 +428,18 @@
             "actual": 0,
             "projection": 10.84,
             "injury": null,
-            "owned": 57
+            "owned": 58
+          },
+          {
+            "id": -16012,
+            "name": "Chiefs D/ST",
+            "pos": "D/ST",
+            "proTeamId": 12,
+            "slot": 16,
+            "actual": 0,
+            "projection": 8.41,
+            "injury": null,
+            "owned": 78
           }
         ],
         "regretBench": [],
@@ -479,7 +475,7 @@
             "actual": 0,
             "projection": 12.12,
             "injury": null,
-            "owned": 65,
+            "owned": 66,
             "usage": {
               "touches": 0,
               "expected": 5.9
@@ -501,38 +497,35 @@
             }
           },
           {
-            "id": -16012,
-            "name": "Chiefs D/ST",
+            "id": -16018,
+            "name": "Saints D/ST",
             "pos": "D/ST",
-            "proTeamId": 12,
+            "proTeamId": 18,
             "slot": 20,
             "actual": 0,
-            "projection": 8.41,
+            "projection": 6.69,
             "injury": null,
-            "owned": 75
+            "owned": 42
           }
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 28.6,
+      "projectionSd": 27.99,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": true,
         "openSlots": 10,
         "atRisk": [],
-        "gain": 6,
-        "newClaims": [
-          "Chiefs D/ST"
-        ],
-        "reset": 0.84
+        "gain": 5,
+        "reset": 0.12
       },
-      "aboveMedianProbability": 61,
-      "topScoreProbability": 11.01,
-      "belowMedianProbability": 39,
-      "medianDistanceSd": 0.28,
+      "aboveMedianProbability": 52.63,
+      "topScoreProbability": 8.28,
+      "belowMedianProbability": 47.37,
+      "medianDistanceSd": 0.1,
       "closeToMedian": true,
       "nearMedian": true,
-      "winProbability": 54.35
+      "winProbability": 50.03
     },
     {
       "teamId": 11,
@@ -544,19 +537,19 @@
       "opponent": "Gibb it to Me Baby",
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/add1ddb0-a2f7-11f1-8ef0-19c1af2548f8",
       "projection": {
-        "espn": 144.75,
-        "otwf": 146.95,
+        "espn": 144.76,
+        "otwf": 147.39,
         "dist": {
-          "mean": 146.95,
-          "p10": 106.75,
-          "p25": 125.26,
-          "p50": 146.31,
-          "p75": 167.6,
-          "p90": 188.17
+          "mean": 147.39,
+          "p10": 106.9,
+          "p25": 125.12,
+          "p50": 147.04,
+          "p75": 169.31,
+          "p90": 188.81
         }
       },
-      "projectionAverage": 146.95,
-      "projectionTrend": "down",
+      "projectionAverage": 147.39,
+      "projectionTrend": null,
       "status": "LIVE",
       "lineup": {
         "starters": [
@@ -597,7 +590,7 @@
             "proTeamId": 4,
             "slot": 23,
             "actual": 0,
-            "projection": 14.45,
+            "projection": 14.46,
             "injury": null,
             "owned": 98,
             "usage": {
@@ -700,7 +693,7 @@
             "actual": 0,
             "projection": 9.02,
             "injury": null,
-            "owned": 29
+            "owned": 30
           }
         ],
         "regretBench": [],
@@ -744,7 +737,7 @@
             "actual": 0,
             "projection": 5.25,
             "injury": null,
-            "owned": 37,
+            "owned": 35,
             "usage": {
               "touches": 0,
               "expected": 6.8
@@ -759,7 +752,7 @@
             "actual": 0,
             "projection": 10.91,
             "injury": null,
-            "owned": 32,
+            "owned": 34,
             "usage": {
               "touches": 0,
               "expected": 6.8
@@ -774,30 +767,30 @@
             "actual": 0,
             "projection": 7.47,
             "injury": null,
-            "owned": 59
+            "owned": 62
           }
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 31.48,
+      "projectionSd": 32.02,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": true,
         "openSlots": 10,
         "atRisk": [],
-        "gain": 1.3,
+        "gain": 1.2,
         "newClaims": [
           "Bills D/ST"
         ],
-        "reset": 0.63
+        "reset": 0.54
       },
-      "aboveMedianProbability": 77.62,
-      "topScoreProbability": 27.4,
-      "belowMedianProbability": 22.38,
-      "medianDistanceSd": 0.77,
+      "aboveMedianProbability": 76.27,
+      "topScoreProbability": 26.52,
+      "belowMedianProbability": 23.73,
+      "medianDistanceSd": 0.72,
       "closeToMedian": false,
       "nearMedian": false,
-      "winProbability": 60.65
+      "winProbability": 57.48
     },
     {
       "teamId": 10,
@@ -809,19 +802,19 @@
       "opponent": "Brock You Like a Hurricane",
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/a17151a0-a1ca-11f1-9afc-5feb43d211a1",
       "projection": {
-        "espn": 142.14,
-        "otwf": 134.19,
+        "espn": 142.16,
+        "otwf": 139.33,
         "dist": {
-          "mean": 134.19,
-          "p10": 94.07,
-          "p25": 112.36,
-          "p50": 133.7,
-          "p75": 155.31,
-          "p90": 175.02
+          "mean": 139.33,
+          "p10": 99.68,
+          "p25": 117.97,
+          "p50": 138.72,
+          "p75": 159.96,
+          "p90": 180.4
         }
       },
-      "projectionAverage": 134.19,
-      "projectionTrend": "down",
+      "projectionAverage": 139.33,
+      "projectionTrend": "up",
       "status": "LIVE",
       "lineup": {
         "starters": [
@@ -832,7 +825,7 @@
             "proTeamId": 8,
             "slot": 2,
             "actual": 0,
-            "projection": 25.02,
+            "projection": 25.03,
             "injury": null,
             "owned": 100,
             "usage": {
@@ -877,7 +870,7 @@
             "proTeamId": 8,
             "slot": 4,
             "actual": 0,
-            "projection": 12.86,
+            "projection": 12.88,
             "injury": null,
             "owned": 94,
             "usage": {
@@ -954,7 +947,7 @@
             "actual": 0,
             "projection": 4.53,
             "injury": null,
-            "owned": 54
+            "owned": 53
           },
           {
             "id": 4689936,
@@ -1048,35 +1041,31 @@
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 31.27,
+      "projectionSd": 31.2,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": false,
         "openSlots": 10,
         "atRisk": [
           {
-            "name": "Jahmyr Gibbs",
-            "chance": 0.91
-          },
-          {
             "name": "Rhamondre Stevenson",
-            "chance": 0.6
+            "chance": 0.91
           },
           {
             "name": "Stefon Diggs",
-            "chance": 0.91
+            "chance": 0.72
           }
         ],
-        "gain": 2.1,
-        "reset": 0.64
+        "gain": 3.9,
+        "reset": 0.53
       },
-      "aboveMedianProbability": 64.02,
-      "topScoreProbability": 14.93,
-      "belowMedianProbability": 35.98,
-      "medianDistanceSd": 0.36,
+      "aboveMedianProbability": 68.23,
+      "topScoreProbability": 17.1,
+      "belowMedianProbability": 31.77,
+      "medianDistanceSd": 0.48,
       "closeToMedian": true,
       "nearMedian": true,
-      "winProbability": 39.35
+      "winProbability": 42.52
     },
     {
       "teamId": 1,
@@ -1089,17 +1078,17 @@
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg",
       "projection": {
         "espn": 127.57,
-        "otwf": 105.69,
+        "otwf": 113,
         "dist": {
-          "mean": 105.69,
-          "p10": 72.82,
-          "p25": 86.83,
-          "p50": 104.53,
-          "p75": 123.12,
-          "p90": 140.61
+          "mean": 113,
+          "p10": 80.61,
+          "p25": 95.47,
+          "p50": 112.31,
+          "p75": 129.89,
+          "p90": 145.84
         }
       },
-      "projectionAverage": 105.69,
+      "projectionAverage": 113,
       "projectionTrend": "down",
       "status": "LIVE",
       "lineup": {
@@ -1173,7 +1162,7 @@
             "actual": 0,
             "projection": 6.81,
             "injury": null,
-            "owned": 84
+            "owned": 85
           },
           {
             "id": 4036133,
@@ -1184,7 +1173,7 @@
             "actual": 0,
             "projection": 12.18,
             "injury": null,
-            "owned": 91,
+            "owned": 92,
             "usage": {
               "touches": 0,
               "expected": 7.3
@@ -1199,7 +1188,7 @@
             "actual": 0,
             "projection": 12.44,
             "injury": null,
-            "owned": 43,
+            "owned": 45,
             "usage": {
               "touches": 0,
               "expected": 7.7
@@ -1240,7 +1229,7 @@
             "actual": 0,
             "projection": 13.34,
             "injury": "Q",
-            "owned": 83,
+            "owned": 84,
             "usage": {
               "touches": 0,
               "expected": 18.5
@@ -1258,7 +1247,7 @@
             "actual": 0,
             "projection": 17.22,
             "injury": null,
-            "owned": 72,
+            "owned": 73,
             "usage": {
               "touches": 0,
               "expected": 38.3
@@ -1273,7 +1262,7 @@
             "actual": 0,
             "projection": 13.67,
             "injury": "Q",
-            "owned": 82,
+            "owned": 83,
             "usage": {
               "touches": 0,
               "expected": 7
@@ -1327,7 +1316,7 @@
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 26.45,
+      "projectionSd": 25.74,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": false,
@@ -1335,27 +1324,27 @@
         "atRisk": [
           {
             "name": "Trey McBride",
-            "chance": 0.6
+            "chance": 0.92
           },
           {
             "name": "DeVonta Smith",
-            "chance": 0.6
+            "chance": 0.42
           },
           {
             "name": "Ollie Gordon II",
-            "chance": 0.6
+            "chance": 0.95
           }
         ],
-        "gain": 0.3,
-        "reset": 0.64
+        "gain": 2.6,
+        "reset": 0.53
       },
-      "aboveMedianProbability": 25.62,
-      "topScoreProbability": 2.37,
-      "belowMedianProbability": 74.38,
-      "medianDistanceSd": -0.65,
-      "closeToMedian": false,
-      "nearMedian": false,
-      "winProbability": 32.08
+      "aboveMedianProbability": 32.36,
+      "topScoreProbability": 3.01,
+      "belowMedianProbability": 67.64,
+      "medianDistanceSd": -0.44,
+      "closeToMedian": true,
+      "nearMedian": true,
+      "winProbability": 40.33
     },
     {
       "teamId": 9,
@@ -1367,18 +1356,18 @@
       "opponent": "Ramosverse",
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/CrazyHelmets-ToddDetwiler/Helmets_09.svg",
       "projection": {
-        "espn": 130.88,
-        "otwf": 123.27,
+        "espn": 130.74,
+        "otwf": 122.94,
         "dist": {
-          "mean": 123.27,
-          "p10": 87.72,
-          "p25": 104.18,
-          "p50": 122.67,
-          "p75": 141.98,
-          "p90": 159.48
+          "mean": 122.94,
+          "p10": 86.17,
+          "p25": 103.24,
+          "p50": 122.55,
+          "p75": 141.96,
+          "p90": 159.41
         }
       },
-      "projectionAverage": 123.27,
+      "projectionAverage": 122.94,
       "projectionTrend": "down",
       "status": "LIVE",
       "lineup": {
@@ -1390,7 +1379,7 @@
             "proTeamId": 4,
             "slot": 4,
             "actual": 0,
-            "projection": 21.38,
+            "projection": 21.39,
             "injury": null,
             "owned": 100,
             "usage": {
@@ -1452,7 +1441,7 @@
             "actual": 0,
             "projection": 14.12,
             "injury": null,
-            "owned": 95,
+            "owned": 96,
             "usage": {
               "touches": 0,
               "expected": 7.6
@@ -1497,7 +1486,7 @@
             "actual": 0,
             "projection": 9.21,
             "injury": "Q",
-            "owned": 48
+            "owned": 47
           },
           {
             "id": 4432708,
@@ -1521,7 +1510,7 @@
             "proTeamId": 5,
             "slot": 16,
             "actual": 0,
-            "projection": 6.35,
+            "projection": 6.2,
             "injury": null,
             "owned": 61
           }
@@ -1567,7 +1556,7 @@
             "actual": 0,
             "projection": 6.18,
             "injury": null,
-            "owned": 24,
+            "owned": 23,
             "usage": {
               "touches": 0,
               "expected": 3.6
@@ -1602,7 +1591,7 @@
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 28.04,
+      "projectionSd": 28.54,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": false,
@@ -1614,15 +1603,15 @@
           }
         ],
         "gain": 0,
-        "reset": 0.36
+        "reset": 0.26
       },
-      "aboveMedianProbability": 49.81,
-      "topScoreProbability": 7.28,
-      "belowMedianProbability": 50.19,
-      "medianDistanceSd": 0.02,
+      "aboveMedianProbability": 47.45,
+      "topScoreProbability": 6.39,
+      "belowMedianProbability": 52.55,
+      "medianDistanceSd": -0.05,
       "closeToMedian": true,
       "nearMedian": true,
-      "winProbability": 67.92
+      "winProbability": 59.67
     },
     {
       "teamId": 8,
@@ -1634,19 +1623,19 @@
       "opponent": "Claremont In Yo Stace!",
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/Blockparty-RobbHars/blockplayers-01.svg",
       "projection": {
-        "espn": 111.66,
-        "otwf": 114.41,
+        "espn": 136.08,
+        "otwf": 125.77,
         "dist": {
-          "mean": 114.41,
-          "p10": 80.07,
-          "p25": 96.16,
-          "p50": 113.96,
-          "p75": 132.47,
-          "p90": 149.36
+          "mean": 125.77,
+          "p10": 90.74,
+          "p25": 106.15,
+          "p50": 125.17,
+          "p75": 144.29,
+          "p90": 162.2
         }
       },
-      "projectionAverage": 114.41,
-      "projectionTrend": "down",
+      "projectionAverage": 125.77,
+      "projectionTrend": "up",
       "status": "LIVE",
       "lineup": {
         "starters": [
@@ -1672,7 +1661,7 @@
             "proTeamId": 33,
             "slot": 4,
             "actual": 0,
-            "projection": 15.33,
+            "projection": 15.35,
             "injury": null,
             "owned": 97,
             "usage": {
@@ -1711,26 +1700,34 @@
             }
           },
           {
-            "id": 4608686,
-            "name": "K. Monangai",
-            "pos": "RB",
-            "proTeamId": 3,
-            "slot": 2,
+            "id": 16737,
+            "name": "M. Evans",
+            "pos": "WR",
+            "proTeamId": 25,
+            "slot": 4,
             "actual": 0,
-            "projection": 0,
-            "injury": "O",
-            "owned": 76
+            "projection": 13.29,
+            "injury": "Q",
+            "owned": 92,
+            "usage": {
+              "touches": 0,
+              "expected": 5.9
+            }
           },
           {
-            "id": -16034,
-            "name": "Texans D/ST",
-            "pos": "D/ST",
-            "proTeamId": 34,
-            "slot": 16,
+            "id": 4426385,
+            "name": "Z. Charbonnet",
+            "pos": "RB",
+            "proTeamId": 26,
+            "slot": 2,
             "actual": 0,
-            "projection": 4.89,
-            "injury": null,
-            "owned": 76
+            "projection": 16.53,
+            "injury": "Q",
+            "owned": 90,
+            "usage": {
+              "touches": 0,
+              "expected": 20.3
+            }
           },
           {
             "id": 4571557,
@@ -1741,22 +1738,7 @@
             "actual": 0,
             "projection": 8.59,
             "injury": null,
-            "owned": 65
-          },
-          {
-            "id": 4682648,
-            "name": "M. Fields",
-            "pos": "WR",
-            "proTeamId": 19,
-            "slot": 4,
-            "actual": 0,
-            "projection": 7.55,
-            "injury": null,
-            "owned": 29,
-            "usage": {
-              "touches": 0,
-              "expected": 4.6
-            }
+            "owned": 64
           },
           {
             "id": 4699354,
@@ -1782,30 +1764,26 @@
             "actual": 0,
             "projection": 19.53,
             "injury": null,
-            "owned": 67,
+            "owned": 68,
             "usage": {
               "touches": 0,
               "expected": 35
             }
+          },
+          {
+            "id": -16013,
+            "name": "Raiders D/ST",
+            "pos": "D/ST",
+            "proTeamId": 13,
+            "slot": 16,
+            "actual": 0,
+            "projection": 7.01,
+            "injury": null,
+            "owned": 14
           }
         ],
         "regretBench": [],
         "bench": [
-          {
-            "id": 16737,
-            "name": "M. Evans",
-            "pos": "WR",
-            "proTeamId": 25,
-            "slot": 20,
-            "actual": 0,
-            "projection": 13.29,
-            "injury": "Q",
-            "owned": 91,
-            "usage": {
-              "touches": 0,
-              "expected": 5.9
-            }
-          },
           {
             "id": 4710855,
             "name": "K. Mumpfield",
@@ -1815,10 +1793,25 @@
             "actual": 0,
             "projection": 11.49,
             "injury": null,
-            "owned": 26,
+            "owned": 27,
             "usage": {
               "touches": 0,
               "expected": 7
+            }
+          },
+          {
+            "id": 4682648,
+            "name": "M. Fields",
+            "pos": "WR",
+            "proTeamId": 19,
+            "slot": 20,
+            "actual": 0,
+            "projection": 7.55,
+            "injury": null,
+            "owned": 28,
+            "usage": {
+              "touches": 0,
+              "expected": 4.6
             }
           },
           {
@@ -1860,7 +1853,7 @@
             "actual": 0,
             "projection": 10.02,
             "injury": null,
-            "owned": 8,
+            "owned": 9,
             "usage": {
               "touches": 0,
               "expected": 12.1
@@ -1869,31 +1862,35 @@
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 26.79,
+      "projectionSd": 28.1,
       "startersLeft": 10,
       "lineupOutlook": {
-        "set": false,
+        "set": true,
         "openSlots": 10,
         "atRisk": [
           {
             "name": "DJ Moore",
-            "chance": 0.61
+            "chance": 0.62
           },
           {
-            "name": "Kyle Monangai",
-            "chance": 0
+            "name": "Mike Evans",
+            "chance": 0.14
+          },
+          {
+            "name": "Zach Charbonnet",
+            "chance": 0.95
           }
         ],
-        "gain": 13.7,
-        "reset": 0.36
+        "gain": 10.6,
+        "reset": 0.06
       },
-      "aboveMedianProbability": 37.35,
-      "topScoreProbability": 3.57,
-      "belowMedianProbability": 62.65,
-      "medianDistanceSd": -0.31,
+      "aboveMedianProbability": 50.85,
+      "topScoreProbability": 7.43,
+      "belowMedianProbability": 49.15,
+      "medianDistanceSd": 0.05,
       "closeToMedian": true,
       "nearMedian": true,
-      "winProbability": 50.76
+      "winProbability": 60.72
     },
     {
       "teamId": 6,
@@ -1905,19 +1902,19 @@
       "opponent": "Mr. Action Jackson",
       "logo": "https://g.espncdn.com/lm-static/logo-packs/core/BobsBurgers/Bob_OnModel.svg",
       "projection": {
-        "espn": 108.89,
-        "otwf": 113.73,
+        "espn": 108.87,
+        "otwf": 115.3,
         "dist": {
-          "mean": 113.73,
-          "p10": 79.36,
-          "p25": 95.28,
-          "p50": 113.23,
-          "p75": 131.91,
-          "p90": 147.9
+          "mean": 115.3,
+          "p10": 81.12,
+          "p25": 96.75,
+          "p50": 114.43,
+          "p75": 133.05,
+          "p90": 150.27
         }
       },
-      "projectionAverage": 113.73,
-      "projectionTrend": "down",
+      "projectionAverage": 115.3,
+      "projectionTrend": null,
       "status": "LIVE",
       "lineup": {
         "starters": [
@@ -1943,7 +1940,7 @@
             "proTeamId": 6,
             "slot": 23,
             "actual": 0,
-            "projection": 16.52,
+            "projection": 16.5,
             "injury": null,
             "owned": 98,
             "usage": {
@@ -1973,12 +1970,12 @@
             "proTeamId": 8,
             "slot": 6,
             "actual": 0,
-            "projection": 9.66,
+            "projection": 9.67,
             "injury": null,
             "owned": 94,
             "usage": {
               "touches": 0,
-              "expected": 5.8
+              "expected": 5.9
             }
           },
           {
@@ -2020,7 +2017,7 @@
             "actual": 0,
             "projection": 11.11,
             "injury": null,
-            "owned": 95
+            "owned": 96
           },
           {
             "id": -16020,
@@ -2042,7 +2039,7 @@
             "actual": 0,
             "projection": 6.33,
             "injury": null,
-            "owned": 20,
+            "owned": 18,
             "usage": {
               "touches": 0,
               "expected": 4
@@ -2088,9 +2085,9 @@
             "proTeamId": 33,
             "slot": 20,
             "actual": 0,
-            "projection": 5.9,
+            "projection": 5.91,
             "injury": null,
-            "owned": 42,
+            "owned": 43,
             "usage": {
               "touches": 0,
               "expected": 4.3
@@ -2131,7 +2128,7 @@
             "actual": 0,
             "projection": 10.64,
             "injury": "Q",
-            "owned": 29,
+            "owned": 31,
             "usage": {
               "touches": 0,
               "expected": 12.5
@@ -2140,22 +2137,22 @@
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 26.66,
+      "projectionSd": 27.09,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": false,
         "openSlots": 10,
         "atRisk": [],
-        "gain": 4.3,
-        "reset": 0.64
+        "gain": 8.4,
+        "reset": 0.53
       },
-      "aboveMedianProbability": 36.12,
-      "topScoreProbability": 3.46,
-      "belowMedianProbability": 63.88,
-      "medianDistanceSd": -0.34,
+      "aboveMedianProbability": 35.95,
+      "topScoreProbability": 3.7,
+      "belowMedianProbability": 64.05,
+      "medianDistanceSd": -0.33,
       "closeToMedian": true,
       "nearMedian": true,
-      "winProbability": 49.24
+      "winProbability": 39.28
     },
     {
       "teamId": 5,
@@ -2168,18 +2165,18 @@
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/TeamKinny-MartinLaksman/TeamKinny-31.svg",
       "projection": {
         "espn": 138.15,
-        "otwf": 131.44,
+        "otwf": 134.08,
         "dist": {
-          "mean": 131.44,
-          "p10": 94.93,
-          "p25": 111.64,
-          "p50": 131.02,
-          "p75": 151.11,
-          "p90": 168.48
+          "mean": 134.08,
+          "p10": 96.73,
+          "p25": 114.19,
+          "p50": 133.81,
+          "p75": 153.79,
+          "p90": 171.83
         }
       },
-      "projectionAverage": 131.44,
-      "projectionTrend": "down",
+      "projectionAverage": 134.08,
+      "projectionTrend": "up",
       "status": "LIVE",
       "lineup": {
         "starters": [
@@ -2222,7 +2219,7 @@
             "actual": 0,
             "projection": 19.37,
             "injury": null,
-            "owned": 97,
+            "owned": 98,
             "usage": {
               "touches": 0,
               "expected": 20.5
@@ -2267,7 +2264,7 @@
             "actual": 0,
             "projection": 9.05,
             "injury": "Q",
-            "owned": 75,
+            "owned": 76,
             "usage": {
               "touches": 0,
               "expected": 4.4
@@ -2297,7 +2294,7 @@
             "actual": 0,
             "projection": 7.81,
             "injury": null,
-            "owned": 82
+            "owned": 83
           },
           {
             "id": 4600981,
@@ -2308,7 +2305,7 @@
             "actual": 0,
             "projection": 13.91,
             "injury": null,
-            "owned": 76,
+            "owned": 77,
             "usage": {
               "touches": 0,
               "expected": 7.3
@@ -2323,7 +2320,7 @@
             "actual": 0,
             "projection": 11.76,
             "injury": null,
-            "owned": 77
+            "owned": 78
           }
         ],
         "regretBench": [],
@@ -2397,7 +2394,7 @@
             "actual": 0,
             "projection": 15.44,
             "injury": null,
-            "owned": 43,
+            "owned": 42,
             "usage": {
               "touches": 0,
               "expected": 37.6
@@ -2406,7 +2403,7 @@
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 28.72,
+      "projectionSd": 29.07,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": true,
@@ -2414,19 +2411,19 @@
         "atRisk": [
           {
             "name": "Dalton Kincaid",
-            "chance": 0.67
+            "chance": 0.95
           }
         ],
-        "gain": 1.8,
+        "gain": 1.9,
         "reset": 0.15
       },
-      "aboveMedianProbability": 61.91,
-      "topScoreProbability": 11.83,
-      "belowMedianProbability": 38.09,
-      "medianDistanceSd": 0.3,
+      "aboveMedianProbability": 63.11,
+      "topScoreProbability": 12.08,
+      "belowMedianProbability": 36.89,
+      "medianDistanceSd": 0.33,
       "closeToMedian": true,
       "nearMedian": true,
-      "winProbability": 58.84
+      "winProbability": 61.94
     },
     {
       "teamId": 2,
@@ -2438,19 +2435,19 @@
       "opponent": "49er Faith-Fool",
       "logo": "https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/Boom-10.svg",
       "projection": {
-        "espn": 126.81,
-        "otwf": 122.37,
+        "espn": 126.82,
+        "otwf": 121.97,
         "dist": {
-          "mean": 122.37,
-          "p10": 87.77,
-          "p25": 104.16,
-          "p50": 121.98,
-          "p75": 140.52,
-          "p90": 156.86
+          "mean": 121.97,
+          "p10": 87.93,
+          "p25": 103.54,
+          "p50": 121.56,
+          "p75": 139.91,
+          "p90": 156.69
         }
       },
-      "projectionAverage": 122.37,
-      "projectionTrend": "down",
+      "projectionAverage": 121.97,
+      "projectionTrend": null,
       "status": "LIVE",
       "lineup": {
         "starters": [
@@ -2523,7 +2520,7 @@
             "actual": 0,
             "projection": 13.87,
             "injury": null,
-            "owned": 74,
+            "owned": 75,
             "usage": {
               "touches": 0,
               "expected": 12.4
@@ -2538,7 +2535,7 @@
             "actual": 0,
             "projection": 7.4,
             "injury": null,
-            "owned": 65
+            "owned": 66
           },
           {
             "id": 14880,
@@ -2564,7 +2561,7 @@
             "actual": 0,
             "projection": 12.72,
             "injury": null,
-            "owned": 49,
+            "owned": 51,
             "usage": {
               "touches": 0,
               "expected": 13.5
@@ -2590,7 +2587,7 @@
             "actual": 0,
             "projection": 6.95,
             "injury": null,
-            "owned": 39,
+            "owned": 38,
             "usage": {
               "touches": 0,
               "expected": 4.2
@@ -2673,22 +2670,22 @@
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 26.91,
+      "projectionSd": 26.7,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": false,
         "openSlots": 10,
         "atRisk": [],
-        "gain": 0.1,
-        "reset": 0.36
+        "gain": 0.2,
+        "reset": 0.26
       },
-      "aboveMedianProbability": 48.93,
-      "topScoreProbability": 5.83,
-      "belowMedianProbability": 51.07,
-      "medianDistanceSd": -0.02,
+      "aboveMedianProbability": 45.86,
+      "topScoreProbability": 5.24,
+      "belowMedianProbability": 54.14,
+      "medianDistanceSd": -0.09,
       "closeToMedian": true,
       "nearMedian": true,
-      "winProbability": 41.16
+      "winProbability": 38.06
     },
     {
       "teamId": 12,
@@ -2700,19 +2697,19 @@
       "opponent": "Kirbo Crushers",
       "logo": "https://g.espncdn.com/lm-static/logo-packs/core/OldTimeMickeyAndFriends/Football_Mickey.svg",
       "projection": {
-        "espn": 120.17,
-        "otwf": 119.95,
+        "espn": 120.22,
+        "otwf": 120.05,
         "dist": {
-          "mean": 119.95,
-          "p10": 85.59,
-          "p25": 101.84,
-          "p50": 119.49,
-          "p75": 137.71,
+          "mean": 120.05,
+          "p10": 86.64,
+          "p25": 101.94,
+          "p50": 119.5,
+          "p75": 137.42,
           "p90": 154.59
         }
       },
-      "projectionAverage": 119.95,
-      "projectionTrend": "down",
+      "projectionAverage": 120.05,
+      "projectionTrend": "up",
       "status": "LIVE",
       "lineup": {
         "starters": [
@@ -2783,7 +2780,7 @@
             "proTeamId": 4,
             "slot": 0,
             "actual": 0,
-            "projection": 20.85,
+            "projection": 20.9,
             "injury": null,
             "owned": 99,
             "usage": {
@@ -2815,7 +2812,7 @@
             "actual": 0,
             "projection": 6.12,
             "injury": null,
-            "owned": 93
+            "owned": 92
           },
           {
             "id": 4429059,
@@ -2826,7 +2823,7 @@
             "actual": 0,
             "projection": 10.04,
             "injury": null,
-            "owned": 61,
+            "owned": 62,
             "usage": {
               "touches": 0,
               "expected": 14.4
@@ -2870,7 +2867,7 @@
             "actual": 0,
             "projection": 0,
             "injury": "IR",
-            "owned": 82
+            "owned": 81
           },
           {
             "id": 4360248,
@@ -2905,7 +2902,7 @@
             "proTeamId": 3,
             "slot": 20,
             "actual": 0,
-            "projection": 3.83,
+            "projection": 3.63,
             "injury": null,
             "owned": 47
           },
@@ -2927,22 +2924,22 @@
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 26.84,
+      "projectionSd": 26.48,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": false,
         "openSlots": 10,
         "atRisk": [],
         "gain": 4.1,
-        "reset": 0.36
+        "reset": 0.26
       },
-      "aboveMedianProbability": 45.75,
-      "topScoreProbability": 5.37,
-      "belowMedianProbability": 54.25,
-      "medianDistanceSd": -0.11,
+      "aboveMedianProbability": 42.86,
+      "topScoreProbability": 4.78,
+      "belowMedianProbability": 57.14,
+      "medianDistanceSd": -0.16,
       "closeToMedian": true,
       "nearMedian": true,
-      "winProbability": 56.66
+      "winProbability": 58.28
     },
     {
       "teamId": 4,
@@ -2954,19 +2951,19 @@
       "opponent": "Beautiful Dark Twisted Fantasy",
       "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/8ee3dcb0-8150-11f0-8306-0b32d1884cc7",
       "projection": {
-        "espn": 124.77,
-        "otwf": 114.35,
+        "espn": 124.76,
+        "otwf": 112.28,
         "dist": {
-          "mean": 114.35,
-          "p10": 81.56,
-          "p25": 96.92,
-          "p50": 113.81,
-          "p75": 130.93,
-          "p90": 147.72
+          "mean": 112.28,
+          "p10": 81.06,
+          "p25": 95.19,
+          "p50": 111.86,
+          "p75": 128.89,
+          "p90": 143.84
         }
       },
-      "projectionAverage": 114.35,
-      "projectionTrend": null,
+      "projectionAverage": 112.28,
+      "projectionTrend": "down",
       "status": "LIVE",
       "lineup": {
         "starters": [
@@ -2977,7 +2974,7 @@
             "proTeamId": 6,
             "slot": 23,
             "actual": 0,
-            "projection": 19.91,
+            "projection": 19.88,
             "injury": "Q",
             "owned": 100,
             "usage": {
@@ -3084,7 +3081,7 @@
             "actual": 0,
             "projection": 7.35,
             "injury": null,
-            "owned": 62
+            "owned": 63
           },
           {
             "id": 3917232,
@@ -3104,7 +3101,7 @@
             "proTeamId": 26,
             "slot": 0,
             "actual": 0,
-            "projection": 14.66,
+            "projection": 14.67,
             "injury": null,
             "owned": 38,
             "usage": {
@@ -3167,9 +3164,9 @@
             "proTeamId": 26,
             "slot": 20,
             "actual": 0,
-            "projection": 9.18,
-            "injury": null,
-            "owned": 56,
+            "projection": 9.17,
+            "injury": "Q",
+            "owned": 55,
             "usage": {
               "touches": 0,
               "expected": 11.9
@@ -3182,14 +3179,14 @@
             "proTeamId": 27,
             "slot": 20,
             "actual": 0,
-            "projection": 4.94,
+            "projection": 4.9,
             "injury": null,
-            "owned": 61
+            "owned": 59
           }
         ],
         "pointsLeft": 0
       },
-      "projectionSd": 25.39,
+      "projectionSd": 24.65,
       "startersLeft": 10,
       "lineupOutlook": {
         "set": true,
@@ -3197,23 +3194,23 @@
         "atRisk": [
           {
             "name": "CeeDee Lamb",
-            "chance": 0.4
+            "chance": 0.15
           }
         ],
-        "gain": 1.7,
-        "reset": 0.09
+        "gain": 6.3,
+        "reset": 0.06
       },
-      "aboveMedianProbability": 36.65,
-      "topScoreProbability": 3.26,
-      "belowMedianProbability": 63.35,
-      "medianDistanceSd": -0.33,
+      "aboveMedianProbability": 30.78,
+      "topScoreProbability": 2.35,
+      "belowMedianProbability": 69.22,
+      "medianDistanceSd": -0.49,
       "closeToMedian": true,
       "nearMedian": true,
-      "winProbability": 43.34
+      "winProbability": 41.72
     }
   ],
   "median": 0,
-  "projectedMedian": 122.82,
+  "projectedMedian": 124.35,
   "projectionSources": [
     "ESPN live team projections, with ESPN player projections as fallback"
   ],
@@ -3242,7 +3239,7 @@
           "home": true,
           "record": "10-5",
           "playoffOdds": 99.9,
-          "winChance": 0.819
+          "winChance": 0.829
         },
         {
           "id": 33,
@@ -3251,7 +3248,7 @@
           "home": false,
           "record": "5-9-1",
           "playoffOdds": 0,
-          "winChance": 0.181
+          "winChance": 0.171
         }
       ]
     },
@@ -3277,7 +3274,7 @@
           "home": true,
           "record": "11-4",
           "playoffOdds": 100,
-          "winChance": 0.724
+          "winChance": 0.727
         },
         {
           "id": 28,
@@ -3285,8 +3282,8 @@
           "score": 0,
           "home": false,
           "record": "7-7-1",
-          "playoffOdds": 14.8,
-          "winChance": 0.276
+          "playoffOdds": 13.8,
+          "winChance": 0.273
         }
       ]
     },
@@ -3312,7 +3309,7 @@
           "home": true,
           "record": "3-12",
           "playoffOdds": 0,
-          "winChance": 0.229
+          "winChance": 0.232
         },
         {
           "id": 12,
@@ -3321,7 +3318,7 @@
           "home": false,
           "record": "10-5",
           "playoffOdds": 100,
-          "winChance": 0.771
+          "winChance": 0.768
         }
       ]
     },
@@ -3347,7 +3344,7 @@
           "home": true,
           "record": "4-11",
           "playoffOdds": 0,
-          "winChance": 0.437
+          "winChance": 0.451
         },
         {
           "id": 18,
@@ -3356,7 +3353,7 @@
           "home": false,
           "record": "5-10",
           "playoffOdds": 0,
-          "winChance": 0.563
+          "winChance": 0.549
         }
       ]
     },
@@ -3381,8 +3378,8 @@
           "score": 0,
           "home": true,
           "record": "8-7",
-          "playoffOdds": 29,
-          "winChance": 0.702
+          "playoffOdds": 26.1,
+          "winChance": 0.717
         },
         {
           "id": 11,
@@ -3391,7 +3388,7 @@
           "home": false,
           "record": "4-11",
           "playoffOdds": 0,
-          "winChance": 0.298
+          "winChance": 0.283
         }
       ]
     },
@@ -3417,7 +3414,7 @@
           "home": true,
           "record": "5-10",
           "playoffOdds": 0,
-          "winChance": 0.591
+          "winChance": 0.59
         },
         {
           "id": 19,
@@ -3425,8 +3422,8 @@
           "score": 0,
           "home": false,
           "record": "8-6-1",
-          "playoffOdds": 85.2,
-          "winChance": 0.409
+          "playoffOdds": 86.2,
+          "winChance": 0.41
         }
       ]
     },
@@ -3452,7 +3449,7 @@
           "home": true,
           "record": "3-12",
           "playoffOdds": 0,
-          "winChance": 0.443
+          "winChance": 0.442
         },
         {
           "id": 23,
@@ -3460,8 +3457,8 @@
           "score": 0,
           "home": false,
           "record": "8-6-1",
-          "playoffOdds": 80.8,
-          "winChance": 0.557
+          "playoffOdds": 84.8,
+          "winChance": 0.558
         }
       ]
     },
@@ -3487,7 +3484,7 @@
           "home": true,
           "record": "1-14",
           "playoffOdds": 0,
-          "winChance": 0.103
+          "winChance": 0.1
         },
         {
           "id": 2,
@@ -3496,7 +3493,7 @@
           "home": false,
           "record": "13-2",
           "playoffOdds": 100,
-          "winChance": 0.897
+          "winChance": 0.9
         }
       ]
     },
@@ -3522,7 +3519,7 @@
           "home": true,
           "record": "6-9",
           "playoffOdds": 0,
-          "winChance": 0.358
+          "winChance": 0.363
         },
         {
           "id": 16,
@@ -3530,8 +3527,8 @@
           "score": 0,
           "home": false,
           "record": "10-5",
-          "playoffOdds": 95.7,
-          "winChance": 0.642
+          "playoffOdds": 95.8,
+          "winChance": 0.637
         }
       ]
     },
@@ -3557,7 +3554,7 @@
           "home": true,
           "record": "6-9",
           "playoffOdds": 0,
-          "winChance": 0.365
+          "winChance": 0.364
         },
         {
           "id": 14,
@@ -3565,8 +3562,8 @@
           "score": 0,
           "home": false,
           "record": "8-7",
-          "playoffOdds": 4.4,
-          "winChance": 0.635
+          "playoffOdds": 4.2,
+          "winChance": 0.636
         }
       ]
     },
@@ -3592,7 +3589,7 @@
           "home": true,
           "record": "9-6",
           "playoffOdds": 100,
-          "winChance": 0.378
+          "winChance": 0.365
         },
         {
           "id": 26,
@@ -3600,8 +3597,8 @@
           "score": 0,
           "home": false,
           "record": "10-5",
-          "playoffOdds": 93.6,
-          "winChance": 0.622
+          "playoffOdds": 93.4,
+          "winChance": 0.635
         }
       ]
     },
@@ -3627,7 +3624,7 @@
           "home": true,
           "record": "4-11",
           "playoffOdds": 0,
-          "winChance": 0.303
+          "winChance": 0.3
         },
         {
           "id": 13,
@@ -3636,7 +3633,7 @@
           "home": false,
           "record": "6-9",
           "playoffOdds": 0,
-          "winChance": 0.697
+          "winChance": 0.7
         }
       ]
     },
@@ -3662,7 +3659,7 @@
           "home": true,
           "record": "12-3",
           "playoffOdds": 100,
-          "winChance": 0.675
+          "winChance": 0.678
         },
         {
           "id": 8,
@@ -3671,7 +3668,7 @@
           "home": false,
           "record": "12-3",
           "playoffOdds": 100,
-          "winChance": 0.325
+          "winChance": 0.322
         }
       ]
     },
@@ -3697,7 +3694,7 @@
           "home": true,
           "record": "13-2",
           "playoffOdds": 100,
-          "winChance": 0.909
+          "winChance": 0.911
         },
         {
           "id": 21,
@@ -3706,7 +3703,7 @@
           "home": false,
           "record": "4-11",
           "playoffOdds": 0,
-          "winChance": 0.091
+          "winChance": 0.089
         }
       ]
     },
@@ -3731,8 +3728,8 @@
           "score": 0,
           "home": true,
           "record": "8-7",
-          "playoffOdds": 90.4,
-          "winChance": 0.427
+          "playoffOdds": 89.2,
+          "winChance": 0.435
         },
         {
           "id": 7,
@@ -3741,7 +3738,7 @@
           "home": false,
           "record": "11-4",
           "playoffOdds": 100,
-          "winChance": 0.573
+          "winChance": 0.565
         }
       ]
     },
@@ -3766,7 +3763,7 @@
           "score": 0,
           "home": true,
           "record": "8-7",
-          "playoffOdds": 6.4,
+          "playoffOdds": 6.6,
           "winChance": 0.609
         },
         {
@@ -3851,6 +3848,23 @@
           "11": 60.65,
           "12": 56.66
         }
+      },
+      {
+        "t": "2026-12-31T16:20:34.356Z",
+        "p": {
+          "1": 40.33,
+          "2": 38.06,
+          "3": 50.03,
+          "4": 41.72,
+          "5": 61.94,
+          "6": 39.28,
+          "7": 49.97,
+          "8": 60.72,
+          "9": 59.67,
+          "10": 42.52,
+          "11": 57.48,
+          "12": 58.28
+        }
       }
     ]
   },
@@ -3923,6 +3937,23 @@
           "10": 14.93,
           "11": 27.4,
           "12": 5.37
+        }
+      },
+      {
+        "t": "2026-12-31T16:20:34.356Z",
+        "p": {
+          "1": 3.01,
+          "2": 5.24,
+          "3": 8.28,
+          "4": 2.35,
+          "5": 12.08,
+          "6": 3.7,
+          "7": 8.22,
+          "8": 7.43,
+          "9": 6.39,
+          "10": 17.1,
+          "11": 26.52,
+          "12": 4.78
         }
       }
     ]
@@ -3997,64 +4028,27 @@
           "11": 77.62,
           "12": 45.75
         }
+      },
+      {
+        "t": "2026-12-31T16:20:34.356Z",
+        "p": {
+          "1": 32.36,
+          "2": 45.86,
+          "3": 52.63,
+          "4": 30.78,
+          "5": 63.11,
+          "6": 35.95,
+          "7": 53.63,
+          "8": 50.85,
+          "9": 47.45,
+          "10": 68.23,
+          "11": 76.27,
+          "12": 42.86
+        }
       }
     ]
   },
   "projectionHistory": [
-    {
-      "timestamp": "2026-12-29T16:30:04.713Z",
-      "week": 17,
-      "scores": [
-        {
-          "teamId": 7,
-          "projection": 124.35
-        },
-        {
-          "teamId": 3,
-          "projection": 132.98
-        },
-        {
-          "teamId": 11,
-          "projection": 149.6
-        },
-        {
-          "teamId": 10,
-          "projection": 133.7
-        },
-        {
-          "teamId": 1,
-          "projection": 123.02
-        },
-        {
-          "teamId": 9,
-          "projection": 130.26
-        },
-        {
-          "teamId": 8,
-          "projection": 119.74
-        },
-        {
-          "teamId": 6,
-          "projection": 119.63
-        },
-        {
-          "teamId": 5,
-          "projection": 134.98
-        },
-        {
-          "teamId": 2,
-          "projection": 124.72
-        },
-        {
-          "teamId": 12,
-          "projection": 123.33
-        },
-        {
-          "teamId": 4,
-          "projection": 114.44
-        }
-      ]
-    },
     {
       "timestamp": "2026-12-30T16:00:41.682Z",
       "week": 17,
@@ -4216,6 +4210,60 @@
           "projection": 114.35
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-31T16:20:34.356Z",
+      "week": 17,
+      "scores": [
+        {
+          "teamId": 7,
+          "projection": 127.29
+        },
+        {
+          "teamId": 3,
+          "projection": 127.18
+        },
+        {
+          "teamId": 11,
+          "projection": 147.39
+        },
+        {
+          "teamId": 10,
+          "projection": 139.33
+        },
+        {
+          "teamId": 1,
+          "projection": 113
+        },
+        {
+          "teamId": 9,
+          "projection": 122.94
+        },
+        {
+          "teamId": 8,
+          "projection": 125.77
+        },
+        {
+          "teamId": 6,
+          "projection": 115.3
+        },
+        {
+          "teamId": 5,
+          "projection": 134.08
+        },
+        {
+          "teamId": 2,
+          "projection": 121.97
+        },
+        {
+          "teamId": 12,
+          "projection": 120.05
+        },
+        {
+          "teamId": 4,
+          "projection": 112.28
+        }
+      ]
     }
   ],
   "lineupBaseline": {
@@ -4240,6 +4288,7 @@
       "4": "2026-12-30T16:00:41.464Z",
       "5": "2026-12-30T16:00:41.464Z",
       "7": "2026-12-30T16:00:41.464Z",
+      "8": "2026-12-31T16:20:34.156Z",
       "11": "2026-12-30T16:00:41.464Z"
     }
   },
