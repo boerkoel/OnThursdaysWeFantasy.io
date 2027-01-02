@@ -699,21 +699,6 @@
             "winsAdded": 2
           },
           {
-            "playerId": 3126486,
-            "player": "Deebo Samuel Sr.",
-            "position": "WR",
-            "startedWeeks": 8,
-            "rosteredWeeks": 16,
-            "weeks": [
-              1,
-              10
-            ],
-            "points": 39.9,
-            "h2hWins": 0,
-            "medianWins": 1,
-            "winsAdded": 1
-          },
-          {
             "playerId": 4427095,
             "player": "DeMario Douglas",
             "position": "WR",
@@ -1994,10 +1979,15 @@
             "playerId": 2985659,
             "player": "Wil Lutz",
             "position": "K",
-            "boost": 42,
+            "boost": 45,
             "h2hWinsAdded": 0,
             "medianWinsAdded": 3,
             "weeks": [
+              {
+                "week": 1,
+                "points": 4,
+                "gain": 3
+              },
               {
                 "week": 2,
                 "points": 9,
@@ -6326,37 +6316,52 @@
             "winsAdded": 5
           },
           {
-            "playerId": 4363538,
-            "player": "Chad Ryland",
-            "position": "K",
-            "boost": 38,
+            "playerId": 4429086,
+            "player": "Michael Mayer",
+            "position": "TE",
+            "boost": 38.5,
             "h2hWinsAdded": 2,
             "medianWinsAdded": 2,
             "weeks": [
               {
-                "week": 1,
-                "points": 15,
-                "gain": 5
+                "week": 3,
+                "points": 12.2,
+                "gain": 4.8
               },
               {
-                "week": 3,
-                "points": 14,
-                "gain": 9
+                "week": 4,
+                "points": 16.2,
+                "gain": 2.5
               },
               {
                 "week": 6,
-                "points": 19,
-                "gain": 7
+                "points": 17.5,
+                "gain": 10.6
+              },
+              {
+                "week": 7,
+                "points": 6.2,
+                "gain": 0.9
               },
               {
                 "week": 8,
-                "points": 10,
-                "gain": 4
+                "points": 10.3,
+                "gain": 5.9
               },
               {
-                "week": 13,
-                "points": 16,
-                "gain": 13
+                "week": 9,
+                "points": 4.7,
+                "gain": 0.5
+              },
+              {
+                "week": 12,
+                "points": 18.3,
+                "gain": 9.4
+              },
+              {
+                "week": 14,
+                "points": 5.7,
+                "gain": 3.9
               }
             ],
             "winsAdded": 4
@@ -7864,16 +7869,7 @@
               "h2hWinsAdded": 0,
               "medianWinsAdded": 2,
               "winsAdded": 2,
-              "mutualTrade": {
-                "playerId": 4710855,
-                "player": "Konata Mumpfield",
-                "position": "WR",
-                "startRate": 71.43,
-                "boost": 5.9,
-                "h2hWinsAdded": 0,
-                "medianWinsAdded": 0,
-                "winsAdded": 0
-              },
+              "mutualTrade": null,
               "otherNeeds": [],
               "needsMatch": []
             },
